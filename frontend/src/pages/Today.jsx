@@ -90,6 +90,7 @@ export default function Today({
           <span className="mb-1 rounded-full bg-[#eee7e3] px-3 py-1 text-xs font-semibold capitalize text-slate-600">{currentContext}</span>
         </div>
         {primary ? <>
+          {primary.fitWarning ? <p role="status" className="rounded-2xl border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900">Most of what you own runs very big or small on you, so this is the best of it. Check your sizes, or add pieces closer to your usual size.</p> : null}
           <OutfitCard featured outfit={primary.outfit} score={primary.score} breakdown={primary.breakdown} templates={primary.templates} onSave={() => onSaveOutfit(primary)} />
           <OutfitDetails outfit={primary.outfit} breakdown={primary.breakdown} />
         </> : <div className="rounded-[24px] border border-dashed border-[#d9cec5] bg-white px-5 py-10 text-center">

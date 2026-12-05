@@ -32,6 +32,8 @@ export function createDefaultProfile(overrides = {}) {
     heightUnit: "cm",
     weight: 62,
     weightUnit: "kg",
+  usualSize: "",
+  usualBottomSize: "",
     fitNotes:
       "Balanced proportions, prefers softly tailored silhouettes and easy layering.",
     measurements: resolvedMeasurements,

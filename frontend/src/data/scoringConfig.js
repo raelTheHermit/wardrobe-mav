@@ -8,7 +8,7 @@ export const scoringConfig = {
     context: 0.18,
     personal: 0.12,
     silhouette: 0.08,
-    fit: 0.08,
+    fit: 0.16,
     template: 0.06,
     novelty: 0.04,
   },
@@ -352,13 +352,40 @@ export const scoringConfig = {
     uncertain: null,
   },
 
+  // ---- fit estimate from low-effort input (see engine/fitEstimate.js) ----------
+  fit: {
+    // Body chest (cm) each letter size is cut for: midpoints of Nike's men's tops chart (XS-XXL).
+    // XXS and XXXL are extrapolated. Brands differ, so a per-garment "feel" tap overrides this.
+    sizeChestMid: { XXS: 77, XS: 84.5, S: 92, M: 99.5, L: 108, XL: 117.5, XXL: 129.5, XXXL: 142 },
+    // Ease = garment minus body, in cm. Adapted from published chest-ease tables (jackets/knitwear
+    // disagree by a few cm). Starting values to calibrate against real feedback, not facts.
+    bands: {
+      top: { slim: [8, 10], regular: [10, 14], relaxed: [14, 20], oversized: [20, 30] },
+      bottom: { slim: [0, 4], regular: [4, 12], relaxed: [12, 22], oversized: [22, 34] },
+    },
+    outerwearExtra: 6,
+    // What each "how does it feel on you?" tap means, as ease in cm.
+    feelEase: {
+      top: { tight: 2, close: 8, comfortable: 13, roomy: 20, baggy: 32 },
+      bottom: { tight: 0, close: 3, comfortable: 8, roomy: 17, baggy: 30 },
+    },
+    // Where the hem lands on the wearer.
+    hemScore: {
+      top: { cropped: 0.6, waist: 1, hip: 1, thigh: 0.45, knee: 0.2 },
+      bottom: { short: 0.7, ankle: 1, break: 0.9, pooling: 0.35 },
+    },
+    tolerance: 8, // cm outside the wanted band at which the ease score reaches 0
+    hardMargin: 12, // cm outside the band at which a piece counts as far too big or too small
+  },
+
   // ---- keyword inference for sparse garment data --------------------------
   formalityKeywords: [
     [/\b(tuxedo)\b/, 1],
     [/\b(suit)\b/, 0.95],
     [/blazer/, 0.85],
     [/dress shirt|oxford/, 0.78],
-    [/\bslacks\b|trouser/, 0.75],
+    [/dress (trouser|pant)s?|\bslacks\b/, 0.78],
+    [/trouser/, 0.6], // plain "trousers" spans casual to smart, so stay mid-range
     [/loafer|derby|brogue/, 0.75],
     [/\bheels?\b|pumps?/, 0.8],
     [/button.?(up|down)/, 0.55],
