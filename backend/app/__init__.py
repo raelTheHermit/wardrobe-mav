@@ -26,6 +26,7 @@ def create_app(test_config=None):
     cloud_name = os.getenv('CLOUDINARY_CLOUD_NAME')
     api_key = os.getenv('CLOUDINARY_API_KEY')
     api_secret = os.getenv('CLOUDINARY_API_SECRET')
+    cloudinary_url = os.getenv('CLOUDINARY_URL')
     media_dir = os.getenv('MEDIA_DIR', str(Path(__file__).resolve().parents[1] / 'media'))
     if not os.path.isabs(media_dir):
         media_dir = str((Path(__file__).resolve().parents[1] / media_dir).resolve())
@@ -41,29 +42,36 @@ def create_app(test_config=None):
         SESSION_COOKIE_HTTPONLY=True,
         MEDIA_DIR=media_dir,
         MAX_CONTENT_LENGTH=int(os.getenv('MAX_UPLOAD_BYTES', 10 * 1024 * 1024)),
-        USE_CLOUDINARY=bool(cloud_name and api_key and api_secret and cloudinary is not None),
+        USE_CLOUDINARY=bool(
+            (cloudinary_url or (cloud_name and api_key and api_secret))
+            and cloudinary is not None
+        ),
     )
     if app.config['USE_CLOUDINARY']:
-        cloudinary.config(
-            cloud_name=cloud_name,
-            api_key=api_key,
-            api_secret=api_secret,
-            secure=True,
-        )
+        if cloudinary_url:
+            cloudinary.config(secure=True)
+        else:
+            cloudinary.config(
+                cloud_name=cloud_name,
+                api_key=api_key,
+                api_secret=api_secret,
+                secure=True,
+            )
     if test_config:
         app.config.update(test_config)
-    allowed_origins = [
-        origin.strip()
-        for origin in os.getenv(
-            'FRONTEND_ORIGIN',
-            'http://localhost:5173,https://fitzii.vercel.app,https://www.fitzii.vercel.app'
-        ).split(',')
-        if origin.strip()
-    ]
+    allowed_origins = list(dict.fromkeys([
+        'http://localhost:5173',
+        'https://fitzii.vercel.app',
+        'https://www.fitzii.vercel.app',
+        *(origin.strip() for origin in os.getenv('FRONTEND_ORIGIN', '').split(',') if origin.strip()),
+    ]))
 
     CORS(
         app,
-        resources={r"/api/*": {"origins": allowed_origins}},
+        resources={
+            r"/api/.*": {"origins": allowed_origins},
+            r"/media/.*": {"origins": allowed_origins},
+        },
         supports_credentials=True,
         allow_headers=['Content-Type', 'Authorization'],
         methods=['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],

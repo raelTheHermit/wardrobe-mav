@@ -127,6 +127,14 @@ python import_images.py
 
 This copies approved images into `backend/media/`, keeps the originals untouched, and adds media links to the matching garments in the database. It skips already imported hash matches and preserves records that were manually edited.
 
+For production, configure `CLOUDINARY_URL` or all three of `CLOUDINARY_CLOUD_NAME`,
+`CLOUDINARY_API_KEY`, and `CLOUDINARY_API_SECRET` in the backend service environment.
+Uploads are sent from the API to Cloudinary and the returned Cloudinary URL is saved with
+the garment; Render's ephemeral filesystem is never used as an upload fallback. Check
+`GET /api/health` and confirm `imageStorage` is `cloudinary` after deployment. Existing
+garments whose image paths are `/media/...` still depend on their original local files;
+they must be re-uploaded from their source images to move them to Cloudinary.
+
 ## API overview
 
 - `GET/POST /api/wardrobe`

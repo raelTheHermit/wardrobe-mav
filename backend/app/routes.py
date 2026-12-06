@@ -70,7 +70,14 @@ def apply_garment(g, data):
     if 'status' not in data and not g.status: g.status = 'available'
 
 @api.get('/health')
-def health(): return jsonify(status='ok', imageStorage='cloudinary' if current_app.config.get('USE_CLOUDINARY') else 'local-disk')
+def health():
+    if current_app.config.get('USE_CLOUDINARY'):
+        image_storage = 'cloudinary'
+    elif os.getenv('RENDER') or current_app.config.get('REQUIRE_CLOUD_IMAGES'):
+        image_storage = 'unavailable'
+    else:
+        image_storage = 'local-disk'
+    return jsonify(status='ok', imageStorage=image_storage)
 
 @api.get('/wardrobe')
 def list_garments():
