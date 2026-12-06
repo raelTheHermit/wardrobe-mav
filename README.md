@@ -29,7 +29,7 @@ The engine builds candidates from the available garments, removes incoherent com
 
 ```text
 compatibility × 0.26 + aesthetic × 0.18 + context × 0.18
-+ personal × 0.12 + silhouette × 0.08 + fit × 0.08
++ personal × 0.12 + silhouette × 0.08 + fit × 0.16
 + template × 0.06 + novelty × 0.04
 ```
 
@@ -49,6 +49,18 @@ Compatibility combines color, pattern, formality, and style scores for garment p
 `bodyProfile.js` supplies the fit score when the profile has measurements. The vibe selector offers Day Ease, City Formal, Weekend Creative, Alté, Old Money, and One Piece. Each template can constrain formality, exclude items, control color and pattern mixing, and contribute a template-fit score. “All vibes” generates candidates across templates.
 
 Garment data can come from form fields or AI/API tagging. The feature normalizer infers missing family, color, pattern, formality, and climate details from garment names where possible. Unavailable details remain unknown and are excluded from factors that need them.
+
+## Fit without a tape measure
+
+Fitzii estimates how a piece fits from two cheap inputs instead of body measurements:
+
+1. **Usual size** on the profile (what you normally buy), compared with each garment's size label.
+2. **Fit check** on the garment: how it feels (tight to very baggy) and where the hem lands.
+
+`engine/fitEstimate.js` turns these into an ease estimate (garment minus body, in cm) and scores it against
+the band for the fit you want. Pieces that are far too big or small are dropped when better options exist; if
+everything is off, the best of them is returned with `fitWarning: true`. The size chart and bands live in
+`scoringConfig.fit` and are starting values to calibrate, not facts. Tape measurements still work as before.
 
 ## Project layout
 

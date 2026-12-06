@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react'
 import WardrobeGrid from '../components/WardrobeGrid.jsx'
 import PageHeader from '../components/PageHeader.jsx'
 import { wardrobeApi } from '../utils/api.js'
+import { snapToPalette } from '../utils/colorSnap.js'
 
 const COLOR_OPTIONS = [
   { value: 'unknown', label: 'Not specified', hex: '#e8e2dc' },
@@ -25,9 +26,9 @@ const COLOR_OPTIONS = [
 const SIZE_OPTIONS = ['Not specified', 'XXS', 'XS', 'S', 'M', 'L', 'XL', 'XXL', 'XXXL', 'Custom']
 const STYLE_OPTIONS = ['minimal', 'classic', 'street', 'boho', 'romantic', 'creative', 'edgy', 'preppy', 'athleisure', 'modern']
 const TYPE_OPTIONS = {
-  top: ['tee', 'shirt', 'knit', 'sweater', 'blouse', 'polo', 'tank', 'dress'],
-  bottom: ['jeans', 'trouser', 'skirt', 'short', 'legging', 'chino'],
-  outerwear: ['blazer', 'jacket', 'coat', 'cardigan', 'vest', 'parka'],
+  top: ['tee', 'shirt', 'polo', 'hoodie', 'sweatshirt', 'knit', 'sweater', 'blouse', 'tank', 'dress'],
+  bottom: ['jeans', 'trouser', 'chino', 'sweatpants', 'joggers', 'cargo', 'short', 'skirt', 'legging'],
+  outerwear: ['jacket', 'bomber', 'overshirt', 'blazer', 'coat', 'cardigan', 'vest', 'parka'],
   accessory: ['bag', 'belt', 'scarf', 'hat', 'jewellery', 'sunglasses'],
   shoe: ['sneaker', 'loafer', 'heel', 'boot', 'sandals'],
 }
@@ -37,6 +38,35 @@ const SUBTYPE_OPTIONS = {
   outerwear: ['structured', 'relaxed', 'cropped', 'oversized', 'tailored', 'layering'],
   accessory: ['leather', 'canvas', 'wool', 'metal', 'structured', 'minimal'],
   shoe: ['low-profile', 'chunky', 'sleek', 'ankle-height', 'workwear', 'dress'],
+}
+
+const CATEGORY_LABELS = { top: 'Tops', bottom: 'Bottoms', outerwear: 'Outerwear', accessory: 'Accessories', shoe: 'Shoes' }
+const CATEGORY_BY_TYPE = Object.fromEntries(
+  Object.entries(TYPE_OPTIONS).flatMap(([category, types]) => types.map((type) => [type, category])),
+)
+const FEEL_OPTIONS = [['tight', 'Tight'], ['close', 'Close fit'], ['comfortable', 'Comfortable'], ['roomy', 'Roomy'], ['baggy', 'Very baggy']]
+const TOP_HEM_OPTIONS = [['cropped', 'Above waist'], ['waist', 'Waist'], ['hip', 'Hip'], ['thigh', 'Thigh'], ['knee', 'Knee or lower']]
+const BOTTOM_HEM_OPTIONS = [['short', 'Above ankle'], ['ankle', 'At the ankle'], ['break', 'Touches shoes'], ['pooling', 'Pools on the floor']]
+// Not 0.5, which the engine reads as "unknown".
+const FORMALITY_OPTIONS = [['', 'Let Fitzii decide'], [0.15, 'Very relaxed'], [0.35, 'Easygoing'], [0.55, 'Smart casual'], [0.75, 'Polished'], [0.95, 'Dressy']]
+
+const titleCase = (value) => value.charAt(0).toUpperCase() + value.slice(1)
+function autoName(draft) {
+  const colour = draft.color && draft.color !== 'unknown' ? `${titleCase(draft.color)} ` : ''
+  return `${colour}${draft.type || 'garment'}`
+}
+
+function ChipRow({ legend, options, value, onChange }) {
+  return (
+    <div role="group" aria-label={legend}>
+      <p className="mb-1 text-xs font-medium uppercase tracking-[0.08em] text-slate-500">{legend}</p>
+      <div className="flex flex-wrap gap-2">
+        {options.map(([key, label]) => (
+          <button type="button" key={key} aria-pressed={value === key} className={value === key ? 'pill active' : 'pill'} onClick={() => onChange(value === key ? '' : key)}>{label}</button>
+        ))}
+      </div>
+    </div>
+  )
 }
 
 const blankDraft = {
@@ -50,6 +80,7 @@ const blankDraft = {
   sizeSystem: 'us',
   status: 'available',
   color: 'unknown',
+  hex: '',
   fit: '',
   style: '',
   aesthetic: '',
@@ -58,6 +89,7 @@ const blankDraft = {
   visual_attributes: { primary_colors: [], secondary_colors: [], pattern: 'unknown', texture: '' },
   attributes: { formality_estimate: null, visual_weight_estimate: null, seasonal_suitability: [], functional_tags: [] },
   fit_and_proportions: { apparent_fit: '', silhouette: '', relative_volume: '', relative_length: '' },
+  fit_check: { feel: '', hem: '' },
 }
 
 function buildGarmentFromDraft(draft) {
@@ -80,6 +112,7 @@ function buildGarmentFromDraft(draft) {
     fit: draft.fit || '',
     silhouette: draft.fit_and_proportions?.silhouette || '',
     season: draft.season || 'all',
+    fit_check: { feel: draft.fit_check?.feel || '', hem: draft.fit_check?.hem || '' },
     visual_attributes: {
       primary_colors: draft.visual_attributes?.primary_colors || [draft.color || 'unknown'],
       secondary_colors: draft.visual_attributes?.secondary_colors || [],
@@ -167,12 +200,7 @@ export default function Wardrobe({ garments, onSelectGarment, onAddGarment, onUp
 
   const handleSubmit = async (event) => {
     event.preventDefault()
-    if (!draft.name.trim()) {
-      setFormError('Add a name so you can find this piece later.')
-      return
-    }
-
-    const garment = buildGarmentFromDraft(draft)
+    const garment = buildGarmentFromDraft(draft.name.trim() ? draft : { ...draft, name: autoName(draft) })
     const file = imageFile
     const targetId = editingId
     setIsSaving(true)
@@ -209,15 +237,28 @@ export default function Wardrobe({ garments, onSelectGarment, onAddGarment, onUp
     setFormError('')
   }
   const text = (field) => ({ className: 'input', value: draft[field] ?? '', onChange: (e) => handleDraftChange(field, e.target.value) })
-  const score = (field) => ({
-    className: 'input',
-    type: 'number', min: '0', max: '1', step: '0.1',
-    value: draft.attributes?.[field] ?? '',
-    onChange: (e) => handleDraftChange('attributes', { ...draft.attributes, [field]: e.target.value === '' ? null : Number(e.target.value) }),
-  })
-
-  const activeColor = COLOR_OPTIONS.find((option) => option.value === draft.color) || COLOR_OPTIONS[0]
-  const typeChoices = TYPE_OPTIONS[draft.category] || TYPE_OPTIONS.top
+  const handleTypeChange = (nextType) => {
+    const nextCategory = CATEGORY_BY_TYPE[nextType] || 'top'
+    setDraft((current) => ({
+      ...current,
+      type: nextType,
+      category: nextCategory,
+      subtype: nextCategory === current.category ? current.subtype : SUBTYPE_OPTIONS[nextCategory][0],
+    }))
+    setFormError('')
+  }
+  const applyColor = (name, hex) => {
+    setDraft((current) => ({ ...current, color: name, hex, visual_attributes: { ...current.visual_attributes, primary_colors: [name] } }))
+    setFormError('')
+  }
+  // The engine's colour rules are keyed by name, so a picked hex is snapped to the closest named colour.
+  const handleColorPick = (hex) => applyColor(snapToPalette(hex)?.name || 'unknown', hex)
+  const setFitCheck = (field, value) => handleDraftChange('fit_check', { ...draft.fit_check, [field]: value })
+  const formality = draft.attributes?.formality_estimate ?? ''
+  const fitCheckApplies = ['top', 'bottom', 'outerwear'].includes(draft.category)
+  const colorLabel = draft.color && draft.color !== 'unknown'
+    ? COLOR_OPTIONS.find((option) => option.value === draft.color)?.label || titleCase(draft.color)
+    : 'Not picked yet'
   const subtypeChoices = SUBTYPE_OPTIONS[draft.category] || SUBTYPE_OPTIONS.top
 
   return (
@@ -274,100 +315,73 @@ export default function Wardrobe({ garments, onSelectGarment, onAddGarment, onUp
                 />
               </Field>
 
-              <div className="sm:col-span-2 flex items-center gap-3 rounded-xl border border-slate-200 bg-slate-50 p-3">
-                <span className="h-7 w-7 shrink-0 rounded-full border border-slate-200" style={{ background: activeColor.hex }} />
-                <div>
-                  <p className="text-xs font-medium uppercase tracking-[0.08em] text-slate-500">Quick summary</p>
-                  <p className="text-sm font-semibold text-slate-800">{draft.name || 'Untitled garment'} · {activeColor.label}</p>
-                </div>
-              </div>
-
-              <Field label="Garment name" className="sm:col-span-2"><input {...text('name')} required placeholder="e.g. Navy linen shirt" /></Field>
-              <Field label="Category">
-                <select className="input" value={draft.category} onChange={(e) => {
-                  const nextCategory = e.target.value
-                  const nextType = TYPE_OPTIONS[nextCategory]?.[0] || 'tee'
-                  const nextSubtype = SUBTYPE_OPTIONS[nextCategory]?.[0] || 'basic'
-                  handleDraftChange('category', nextCategory)
-                  handleDraftChange('type', nextType)
-                  handleDraftChange('subtype', nextSubtype)
-                }}>
-                  <option value="top">Top</option>
-                  <option value="bottom">Bottom</option>
-                  <option value="outerwear">Outerwear</option>
-                  <option value="accessory">Accessory</option>
-                  <option value="shoe">Shoe</option>
-                </select>
-              </Field>
-              <Field label="Type">
-                <select className="input" value={draft.type} onChange={(e) => handleDraftChange('type', e.target.value)}>
-                  {typeChoices.map((option) => <option key={option} value={option}>{option}</option>)}
-                </select>
-              </Field>
-              <Field label="Subtype">
-                <select className="input" value={draft.subtype} onChange={(e) => handleDraftChange('subtype', e.target.value)}>
-                  {subtypeChoices.map((option) => <option key={option} value={option}>{option}</option>)}
-                </select>
-              </Field>
-              <Field label="Brand"><input {...text('brand')} /></Field>
-              <Field label="Size">
-                <select className="input" value={draft.size || ''} onChange={(e) => handleDraftChange('size', e.target.value)}>
-                  <option value="">Not specified</option>
-                  {SIZE_OPTIONS.filter((option) => option !== 'Not specified').map((option) => <option key={option} value={option}>{option}</option>)}
-                </select>
-              </Field>
-              <Field label="Size system">
-                <select className="input" value={draft.sizeSystem} onChange={(e) => handleDraftChange('sizeSystem', e.target.value)}>
-                  <option value="us">US</option>
-                  <option value="uk">UK</option>
-                  <option value="eu">EU</option>
-                  <option value="fr">FR</option>
-                  <option value="custom">Custom</option>
-                </select>
-              </Field>
-              <Field label="Availability">
-                <select className="input" value={draft.status} onChange={(e) => handleDraftChange('status', e.target.value)}>
-                  <option value="available">Available</option>
-                  <option value="unavailable">Unavailable</option>
-                </select>
-              </Field>
-              <Field label="Primary color">
-                <select className="input" value={draft.color} onChange={(e) => {
-                  const nextColor = e.target.value
-                  handleDraftChange('color', nextColor)
-                  handleDraftChange('visual_attributes', {
-                    ...draft.visual_attributes,
-                    primary_colors: [nextColor],
-                  })
-                }}>
-                  <option value="unknown">Not specified</option>
-                  {COLOR_OPTIONS.map((option) => (
-                    option.value !== 'unknown' ? <option key={option.value} value={option.value}>{option.label}</option> : null
+              <Field label="What is it?">
+                <select className="input" value={draft.type} onChange={(e) => handleTypeChange(e.target.value)}>
+                  {Object.entries(TYPE_OPTIONS).map(([category, types]) => (
+                    <optgroup key={category} label={CATEGORY_LABELS[category]}>
+                      {types.map((option) => <option key={option} value={option}>{option}</option>)}
+                    </optgroup>
                   ))}
                 </select>
               </Field>
-              <Field label="Fit">
-                <select className="input" value={draft.fit} onChange={(e) => handleDraftChange('fit', e.target.value)}>
-                  <option value="">Not specified</option>
-                  <option value="fitted">Fitted</option>
-                  <option value="regular">Regular</option>
-                  <option value="relaxed">Relaxed</option>
-                  <option value="oversized">Oversized</option>
+              <Field label="Size on the label">
+                <select className="input" value={draft.size} onChange={(e) => handleDraftChange('size', e.target.value)}>
+                  {SIZE_OPTIONS.map((option) => <option key={option} value={option === 'Not specified' ? '' : option}>{option}</option>)}
                 </select>
               </Field>
-              <Field label="Style">
-                <select className="input" value={draft.style} onChange={(e) => handleDraftChange('style', e.target.value)}>
-                  <option value="">Not specified</option>
-                  {STYLE_OPTIONS.map((option) => <option key={option} value={option}>{option}</option>)}
-                </select>
-              </Field>
-              <Field label="Aesthetic"><input {...text('aesthetic')} placeholder="e.g. classic, street" /></Field>
+
+              <div className="field sm:col-span-2">
+                Colour
+                <div className="flex flex-wrap items-center gap-2">
+                  <input type="color" aria-label="Pick the exact colour" value={draft.hex || '#808080'} onChange={(e) => handleColorPick(e.target.value)} className="h-10 w-14 cursor-pointer rounded-lg border border-[#e8e2dc] bg-white p-1" />
+                  {COLOR_OPTIONS.filter((option) => option.value !== 'unknown').map((option) => (
+                    <button type="button" key={option.value} title={option.label} aria-label={option.label} aria-pressed={draft.color === option.value} onClick={() => applyColor(option.value, option.hex)} className={`h-8 w-8 rounded-full border-2 ${draft.color === option.value ? 'border-slate-900' : 'border-white shadow-[0_0_0_1px_#e8e2dc]'}`} style={{ background: option.hex }} />
+                  ))}
+                  <span className="text-sm font-medium text-slate-700">{colorLabel}</span>
+                </div>
+                <p className="text-xs font-normal text-slate-500">Pick a swatch, or use the picker for the exact shade. Fitzii matches it to the closest named colour.</p>
+              </div>
+
+              {fitCheckApplies ? (
+                <div className="sm:col-span-2 space-y-3 rounded-xl border border-[#e8e2dc] bg-[#fbfaf8] p-3">
+                  <p className="text-sm font-semibold">How does it fit you? <span className="font-normal text-slate-500">(optional, two taps)</span></p>
+                  <ChipRow legend="On your body it feels" options={FEEL_OPTIONS} value={draft.fit_check?.feel} onChange={(value) => setFitCheck('feel', value)} />
+                  <ChipRow legend={draft.category === 'bottom' ? 'The hem (length) is' : 'The hem hits'} options={draft.category === 'bottom' ? BOTTOM_HEM_OPTIONS : TOP_HEM_OPTIONS} value={draft.fit_check?.hem} onChange={(value) => setFitCheck('hem', value)} />
+                </div>
+              ) : null}
+
               {mode === 'detailed' ? (
                 <>
-                  <Field label="Pattern"><input {...text('pattern')} /></Field>
-                  <Field label="Material"><input {...text('material')} /></Field>
-                  <Field label="Formality (0 to 1)"><input {...score('formality_estimate')} /></Field>
-                  <Field label="Visual weight (0 to 1)"><input {...score('visual_weight_estimate')} /></Field>
+                  <Field label="Name (we name it for you if left empty)"><input {...text('name')} placeholder="e.g. Grey heavyweight hoodie" /></Field>
+                  <Field label="Brand"><input {...text('brand')} placeholder="Optional" /></Field>
+                  <Field label="Style">
+                    <select className="input" value={draft.style} onChange={(e) => handleDraftChange('style', e.target.value)}>
+                      {['', ...STYLE_OPTIONS].map((option) => <option key={option} value={option}>{option || 'Not sure'}</option>)}
+                    </select>
+                  </Field>
+                  <Field label="How dressy is it?">
+                    <select className="input" value={formality} onChange={(e) => handleDraftChange('attributes', { ...draft.attributes, formality_estimate: e.target.value === '' ? null : Number(e.target.value) })}>
+                      {FORMALITY_OPTIONS.map(([value, label]) => <option key={label} value={value}>{label}</option>)}
+                    </select>
+                  </Field>
+                  <Field label="Cut it was designed with">
+                    <select className="input" value={draft.fit} onChange={(e) => handleDraftChange('fit', e.target.value)}>
+                      {['', 'fitted', 'regular', 'relaxed', 'oversized'].map((option) => <option key={option} value={option}>{option || 'Not sure'}</option>)}
+                    </select>
+                  </Field>
+                  <Field label="Subtype">
+                    <select className="input" value={draft.subtype} onChange={(e) => handleDraftChange('subtype', e.target.value)}>
+                      {subtypeChoices.map((option) => <option key={option} value={option}>{option}</option>)}
+                    </select>
+                  </Field>
+                  <Field label="Availability">
+                    <select className="input" value={draft.status} onChange={(e) => handleDraftChange('status', e.target.value)}>
+                      <option value="available">Available</option>
+                      <option value="unavailable">Unavailable</option>
+                    </select>
+                  </Field>
+                  <Field label="Pattern"><input {...text('pattern')} placeholder="solid, stripe, check…" /></Field>
+                  <Field label="Material"><input {...text('material')} placeholder="cotton, denim, linen…" /></Field>
                 </>
               ) : null}
             </div>

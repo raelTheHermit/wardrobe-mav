@@ -72,8 +72,14 @@ export function generateOutfits({
     )
     .sort((a, b) => b.score - a.score || a.id.localeCompare(b.id));
 
-  return diversify(ranked, limit).map(
-    ({ id, outfit, score, breakdown, weights, evidenceCoverage, templates }) => ({
+  // Prefer outfits whose pieces fit the wearer. If every candidate runs far too big or too small,
+  // keep the best of them and say so, instead of returning nothing.
+  const fitting = ranked.filter((entry) => !entry.fitBlocked);
+  const pool = fitting.length ? fitting : ranked;
+  const fitWarning = ranked.length > 0 && !fitting.length;
+
+  return diversify(pool, limit).map(
+    ({ id, outfit, score, breakdown, weights, evidenceCoverage, templates, fitDetail }) => ({
       id,
       outfit,
       score,
@@ -81,6 +87,8 @@ export function generateOutfits({
       weights,
       evidenceCoverage,
       templates,
+      fit: fitDetail || null,
+      fitWarning,
     }),
   );
 }

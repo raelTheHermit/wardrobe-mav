@@ -295,7 +295,10 @@ function formalityOf(item, text) {
   let value = attrs.formality_estimate ?? attrs.formality ?? item.formality;
   value =
     typeof value === "number" && Number.isFinite(value)
-      ? clamp01(value > 1 ? value / 5 : value)
+      ? clamp01(
+          // Old 1-5 ratings: 1 = very casual ... 5 = very formal (1 used to be read as fully formal).
+          Number.isInteger(value) && value >= 1 && value <= 5 ? (value - 1) / 4 : value > 1 ? value / 5 : value,
+        )
       : null;
   // 0.5 is what the add form writes when nobody chose, so treat it as "unknown" and infer.
   if (value === null || value === 0.5)

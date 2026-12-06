@@ -121,6 +121,21 @@ export default function MyProfile({ profile, onProfileChange, onClearProfile, on
                 <option value="lb">Pounds</option>
               </select>
             </label>
+            <label className="field">
+              Usual top size
+              <select className="input" value={current.usualSize || ''} onChange={(e) => updateField('usualSize', e.target.value)}>
+                <option value="">Not set</option>
+                {['XXS','XS','S','M','L','XL','XXL','XXXL'].map((size) => <option key={size} value={size}>{size}</option>)}
+              </select>
+            </label>
+            <label className="field">
+              Usual bottom size <span className="font-normal text-slate-500">(optional)</span>
+              <select className="input" value={current.usualBottomSize || ''} onChange={(e) => updateField('usualBottomSize', e.target.value)}>
+                <option value="">Same as tops</option>
+                {['XXS','XS','S','M','L','XL','XXL','XXXL'].map((size) => <option key={size} value={size}>{size}</option>)}
+              </select>
+            </label>
+            <p className="text-sm text-slate-500 sm:col-span-2">The size you normally buy in a shop. Fitzii compares it with each piece's size to judge fit, so you never need a tape measure.</p>
             <label className="field sm:col-span-2">
               Fit notes
               <textarea className="input" rows="3" value={current.fitNotes || ''} onChange={(e) => updateField('fitNotes', e.target.value)} />

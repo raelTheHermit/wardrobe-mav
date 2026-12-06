@@ -8,6 +8,7 @@ import { silhouettePreferenceScore } from "./silhouette.js";
 import { styleMatchDetail } from "./styleMatch.js";
 import { templateFitDetail } from "./templateFit.js";
 import { outfitCompatibility } from "./outfitCompatibility.js";
+import { outfitFit } from "./fitEstimate.js";
 
 function safeFit(outfit, profile) {
   try {
@@ -36,6 +37,7 @@ export function rankOutfit(
     : null;
   const personal = personalPreferenceDetail(outfit, preferences, context);
   const hist = noveltyDetail(outfit, history);
+  const fitDetail = outfitFit(outfit, profile);
 
   // null = "no evidence for this factor". It is left out of the score and the breakdown shows it
   // as unavailable, instead of counting it as 0%.
@@ -45,7 +47,7 @@ export function rankOutfit(
     silhouette: silhouettePreferenceScore(outfit, preferences, profile),
     aesthetic: style && style.coverage > 0 ? style.score : null,
     personal: personal.active ? personal.score : null,
-    fit: hasProfileData(profile) ? safeFit(outfit, profile) : null,
+    fit: fitDetail ? fitDetail.score : hasProfileData(profile) ? safeFit(outfit, profile) : null,
     novelty: hist.hasHistory ? hist.score : null,
     template: template ? templateFitDetail(outfit, template).score : null,
   };
@@ -71,5 +73,7 @@ export function rankOutfit(
       2,
     ),
     blocked: ctx.worst < scoringConfig.thresholds.hardFail,
+    fitBlocked: Boolean(fitDetail?.blocked),
+    fitDetail,
   };
 }

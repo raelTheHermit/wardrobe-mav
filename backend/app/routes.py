@@ -70,7 +70,7 @@ def apply_garment(g, data):
     if 'status' not in data and not g.status: g.status = 'available'
 
 @api.get('/health')
-def health(): return jsonify(status='ok')
+def health(): return jsonify(status='ok', imageStorage='cloudinary' if current_app.config.get('USE_CLOUDINARY') else 'local-disk')
 
 @api.get('/wardrobe')
 def list_garments():
@@ -139,7 +139,11 @@ def _save_uploaded_image(image, garment_id):
     payload = image.read()
     image_hash = hashlib.sha256(payload).hexdigest()
 
-    if current_app.config.get('USE_CLOUDINARY') and cloudinary is not None and cloudinary_uploader is not None:
+    cloud_ready = current_app.config.get('USE_CLOUDINARY') and cloudinary is not None and cloudinary_uploader is not None
+    # Render's disk is wiped on every deploy and restart, so a local fallback there "succeeds" and then
+    # loses the photo. Fail loudly instead; local disk is for development only.
+    ephemeral_host = bool(os.getenv('RENDER')) or current_app.config.get('REQUIRE_CLOUD_IMAGES', False)
+    if cloud_ready:
         try:
             result = cloudinary_uploader.upload(
                 payload,
@@ -151,7 +155,12 @@ def _save_uploaded_image(image, garment_id):
             if image_url:
                 return image_url, image_url, image_hash
         except Exception:
-            current_app.logger.warning('Cloudinary upload failed; falling back to local media storage.', exc_info=True)
+            current_app.logger.exception('Cloudinary upload failed.')
+        if ephemeral_host:
+            raise RuntimeError('Photo storage is unavailable right now. Please try again in a moment.')
+    elif ephemeral_host:
+        current_app.logger.error('Cloudinary is not configured; refusing to store photos on an ephemeral disk.')
+        raise RuntimeError('Photo storage is not configured on the server.')
 
     safe = f'{uuid.uuid4().hex}.{ext}'
     target = Path(current_app.config['MEDIA_DIR']) / safe
@@ -170,6 +179,8 @@ def upload_image(garment_id):
         image_path, thumbnail_path, image_hash = _save_uploaded_image(image, garment_id)
     except ValueError as exc:
         return error(str(exc))
+    except RuntimeError as exc:
+        return error(str(exc), 'image_storage_unavailable', 503)
 
     g.image_path = image_path
     g.thumbnail_path = thumbnail_path
