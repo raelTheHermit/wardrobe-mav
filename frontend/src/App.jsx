@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import AuthFlow from './components/AuthFlow.jsx'
 import Onboarding from './components/Onboarding.jsx'
 import Today from './pages/Today.jsx'
@@ -9,6 +9,7 @@ import MyProfile from './pages/MyProfile.jsx'
 import { loadFromStorage, saveToStorage, storageKeys } from './utils/storage.js'
 import { createDefaultProfile, normalizeProfile } from './utils/bodyProfile.js'
 import { generateOutfits } from './engine/index.js'
+import { applyTap, emptyTaps, pickOutfits } from './engine/picker.js'
 import guestWardrobeSeed from './data/guestWardrobe.json'
 import { exportWardrobePayload, importWardrobeRecords } from './utils/wardrobeStorage.js'
 import { apiRequest, authApi, setUnauthorizedHandler } from './utils/api.js'
@@ -68,6 +69,9 @@ function App() {
   const [recommendedOutfits, setRecommendedOutfits] = useState([])
   const [aestheticOutfits, setAestheticOutfits] = useState([])
   const [template, setTemplate] = useState(null)
+  const [occasion, setOccasion] = useState('everyday')
+  const [style, setStyle] = useState(() => loadFromStorage('fitzii.style', null))
+  const [taps, setTaps] = useState(() => loadFromStorage('fitzii.taps', emptyTaps()))
 
   const hydrateAuthenticatedSession = async (activeAccount) => {
     if (!activeAccount) return
@@ -193,6 +197,18 @@ function App() {
   useEffect(() => {
     saveToStorage(storageKeys.outfits, savedOutfits)
   }, [savedOutfits])
+
+  const picks = useMemo(
+    () => pickOutfits({ garments, occasion, style, styleLabel: style, taps, profile, preferences, history }),
+    [garments, occasion, style, taps, profile, preferences, history],
+  )
+  const handleTap = (entry, direction) => {
+    const next = applyTap(taps, entry.outfit, direction)
+    setTaps(next)
+    saveToStorage('fitzii.taps', next)
+  }
+  const handleStyle = (value) => { setStyle(value); saveToStorage('fitzii.style', value) }
+  const handleResetTaps = () => { const fresh = emptyTaps(); setTaps(fresh); saveToStorage('fitzii.taps', fresh) }
 
   useEffect(() => {
     if (!garments.length) return
@@ -607,19 +623,15 @@ function App() {
               </div>
             </div>
             <Today
-              outfits={recommendedOutfits}
-              aestheticOutfits={aestheticOutfits}
-              currentContext={context}
-              currentAesthetic={aesthetic}
-              templates={outfitTemplates}
-              currentTemplate={template}
-              onTemplateChange={setTemplate}
-              formalityBias={preferences.formalityBias || 3}
-              onContextChange={setContext}
-              onAestheticChange={setAesthetic}
-              onFormalityChange={(value) => persistPreferences({ ...preferences, formalityBias: value })}
+              picks={picks}
+              occasion={occasion}
+              onOccasionChange={setOccasion}
+              style={style}
+              onStyleChange={handleStyle}
+              onTap={handleTap}
+              onResetTaps={handleResetTaps}
               onSaveOutfit={handleSaveOutfit}
-              savedCount={savedOutfits.length}
+              unavailableCount={garments.filter((g) => g.status === 'unavailable').length}
             />
           </>
         ) : null}

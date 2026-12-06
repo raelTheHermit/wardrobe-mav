@@ -50,6 +50,30 @@ export const scoringConfig = {
       weather: null,
       tags: ["formal", "evening", "workday", "smart_casual"],
     },
+    work: {
+      formality: 0.6,
+      tolerance: 0.25,
+      weather: null,
+      tags: ["workday", "smart_casual"],
+    },
+    goingout: {
+      formality: 0.55,
+      tolerance: 0.3,
+      weather: null,
+      tags: ["evening", "smart_casual", "weekend"],
+    },
+    event: {
+      formality: 0.75,
+      tolerance: 0.25,
+      weather: null,
+      tags: ["formal", "smart_casual", "evening"],
+    },
+    lounge: {
+      formality: 0.1,
+      tolerance: 0.3,
+      weather: null,
+      tags: ["casual", "loungewear", "everyday_wear"],
+    },
     warm: {
       formality: 0.4,
       tolerance: 0.45,
