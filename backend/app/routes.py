@@ -154,10 +154,15 @@ def _save_uploaded_image(image, garment_id):
             image_url = result.get('secure_url') or result.get('url')
             if image_url:
                 return image_url, image_url, image_hash
-        except Exception:
+        except Exception as exc:
             current_app.logger.exception('Cloudinary upload failed.')
+            # Cloudinary's messages ("Invalid Signature ...", "Must supply api_key", "Unknown API key")
+            # name the problem without exposing the secret, so they are safe to hand back for debugging.
+            upload_error = f'{type(exc).__name__}: {str(exc)[:160]}'
+        else:
+            upload_error = 'Cloudinary returned no image URL.'
         if ephemeral_host:
-            raise RuntimeError('Photo storage is unavailable right now. Please try again in a moment.')
+            raise RuntimeError(f'Photo storage is unavailable right now. ({upload_error})')
     elif ephemeral_host:
         current_app.logger.error('Cloudinary is not configured; refusing to store photos on an ephemeral disk.')
         raise RuntimeError('Photo storage is not configured on the server.')
