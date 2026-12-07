@@ -380,9 +380,15 @@ function App() {
     setPage('today')
   }
 
-  const handleOnboardingFinish = ({ aesthetic: nextAesthetic, preferences: nextPrefs }) => {
-    setAesthetic(nextAesthetic)
+  const handleOnboardingFinish = ({ aesthetic: nextAesthetic, preferences: nextPrefs, profilePatch }) => {
+    if (nextAesthetic) { setAesthetic(nextAesthetic) }
+    handleStyle(nextAesthetic || null)
     persistPreferences(nextPrefs)
+    if (profilePatch) {
+      const nextProfile = { ...profile, ...profilePatch, fitPreferences: { ...profile.fitPreferences, ...profilePatch.fitPreferences } }
+      setProfile(nextProfile)
+      saveToStorage(storageKeys.profile, nextProfile)
+    }
     setStage('app')
     setShowTutorial(true)
     setPage('today')
@@ -510,7 +516,8 @@ function App() {
       <Onboarding
         name={account?.name || 'there'}
         initialPreferences={preferences}
-        initialAesthetic={aesthetic}
+        initialAesthetic={style}
+        initialProfile={profile}
         onFinish={handleOnboardingFinish}
         onSkip={() => {
           setStage('app')
