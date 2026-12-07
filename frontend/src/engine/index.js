@@ -79,7 +79,7 @@ export function generateOutfits({
   const fitWarning = ranked.length > 0 && !fitting.length;
 
   return diversify(pool, limit).map(
-    ({ id, outfit, score, breakdown, weights, evidenceCoverage, templates, fitDetail }) => ({
+    ({ id, outfit, score, breakdown, weights, evidenceCoverage, templates, fitDetail, lookDetail, craftDetail }) => ({
       id,
       outfit,
       score,
@@ -88,6 +88,8 @@ export function generateOutfits({
       evidenceCoverage,
       templates,
       fit: fitDetail || null,
+      look: lookDetail || null,
+      craft: craftDetail || null,
       fitWarning,
     }),
   );

@@ -6,6 +6,7 @@ const LABELS = {
   silhouette: "proportions",
   fit: "body fit",
   template: "the chosen vibe",
+  craft: "outfit-building rules",
   novelty: "freshness",
 };
 

@@ -9,6 +9,7 @@ import MyProfile from './pages/MyProfile.jsx'
 import { loadFromStorage, saveToStorage, storageKeys } from './utils/storage.js'
 import { createDefaultProfile, normalizeProfile } from './utils/bodyProfile.js'
 import { generateOutfits } from './engine/index.js'
+import { aestheticOptions } from './data/aesthetics.js'
 import { applyTap, emptyTaps, pickOutfits } from './engine/picker.js'
 import guestWardrobeSeed from './data/guestWardrobe.json'
 import { exportWardrobePayload, importWardrobeRecords } from './utils/wardrobeStorage.js'
@@ -199,7 +200,7 @@ function App() {
   }, [savedOutfits])
 
   const picks = useMemo(
-    () => pickOutfits({ garments, occasion, style, styleLabel: style, taps, profile, preferences, history }),
+    () => pickOutfits({ garments, occasion, style, styleLabel: aestheticOptions.find((o) => o.id === style)?.label || null, taps, profile, preferences, history }),
     [garments, occasion, style, taps, profile, preferences, history],
   )
   const handleTap = (entry, direction) => {

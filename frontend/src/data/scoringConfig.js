@@ -10,6 +10,7 @@ export const scoringConfig = {
     silhouette: 0.08,
     fit: 0.16,
     template: 0.06,
+    craft: 0.08,
     novelty: 0.04,
   },
 

@@ -1,13 +1,9 @@
-export const aestheticOptions = [
-  { id: 'clean', label: 'Clean Minimal', description: 'Neutral, refined, and easy layers.' },
-  { id: 'classic', label: 'Classic', description: 'Timeless shapes and dependable staples.' },
-  { id: 'warm', label: 'Warm Earth', description: 'Organic tones and casual ease.' },
-  { id: 'romantic', label: 'Romantic', description: 'Soft contrasts and elegant mood.' },
-  { id: 'edgy', label: 'Edgy', description: 'Sharper silhouettes with darker accents.' },
-  { id: 'creative', label: 'Creative', description: 'Playful and expressive combinations.' },
-]
+import { LOOKS, LOOK_GROUPS } from './looks.js'
+
+// The "style lens" choices shown to the user. Each one is a named look with its own rule card (data/looks.js).
+export const aestheticOptions = LOOKS.map((look) => ({ id: look.id, label: look.label, description: look.blurb, group: look.group }))
+export const aestheticGroups = LOOK_GROUPS.map((group) => ({ ...group, options: aestheticOptions.filter((o) => o.group === group.id) }))
 
 export function getAestheticSummary(aestheticId) {
-  const match = aestheticOptions.find((option) => option.id === aestheticId)
-  return match || aestheticOptions[0]
+  return aestheticOptions.find((option) => option.id === aestheticId) || aestheticOptions[0]
 }

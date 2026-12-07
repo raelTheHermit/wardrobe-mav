@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { OCCASIONS } from '../engine/picker.js'
-import { aestheticOptions } from '../data/aesthetics.js'
+import { aestheticOptions, aestheticGroups } from '../data/aesthetics.js'
 import { mediaUrl } from '../utils/api.js'
 import { useResolvedImageSource } from '../utils/imageCache.js'
 
@@ -76,9 +76,17 @@ export default function Today({ picks, occasion, onOccasionChange, style, onStyl
       </div>
 
       {lensOpen ? (
-        <div className="flex flex-wrap gap-2 rounded-2xl border border-[#e8e2dc] bg-white p-3">
+        <div className="space-y-3 rounded-2xl border border-[#e8e2dc] bg-white p-3">
           <button type="button" aria-pressed={!style} onClick={() => onStyleChange?.(null)} className={`min-h-10 rounded-full border px-4 text-sm ${!style ? 'border-accent bg-accent text-white' : 'border-[#e8e2dc] bg-white text-slate-700'}`}>Any style</button>
-          {aestheticOptions.map((o) => <button key={o.id} type="button" aria-pressed={style === o.id} onClick={() => onStyleChange?.(o.id)} title={o.description} className={`min-h-10 rounded-full border px-4 text-sm ${style === o.id ? 'border-accent bg-accent text-white' : 'border-[#e8e2dc] bg-white text-slate-700'}`}>{o.label}</button>)}
+          {aestheticGroups.map((group) => (
+            <div key={group.id}>
+              <p className="mb-1.5 text-xs font-semibold uppercase tracking-wide text-slate-500">{group.label}</p>
+              <div className="flex flex-wrap gap-2">
+                {group.options.map((o) => <button key={o.id} type="button" aria-pressed={style === o.id} onClick={() => onStyleChange?.(o.id)} title={o.description} className={`min-h-10 rounded-full border px-4 text-sm ${style === o.id ? 'border-accent bg-accent text-white' : 'border-[#e8e2dc] bg-white text-slate-700'}`}>{o.label}</button>)}
+              </div>
+            </div>
+          ))}
+          {style ? <p className="text-sm text-slate-600">{aestheticOptions.find((o) => o.id === style)?.description}</p> : null}
         </div>
       ) : null}
 

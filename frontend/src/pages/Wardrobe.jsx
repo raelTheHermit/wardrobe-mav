@@ -24,7 +24,6 @@ const COLOR_OPTIONS = [
 ]
 
 const SIZE_OPTIONS = ['Not specified', 'XXS', 'XS', 'S', 'M', 'L', 'XL', 'XXL', 'XXXL', 'Custom']
-const STYLE_OPTIONS = ['minimal', 'classic', 'street', 'boho', 'romantic', 'creative', 'edgy', 'preppy', 'athleisure', 'modern']
 const TYPE_OPTIONS = {
   top: ['tee', 'shirt', 'polo', 'hoodie', 'sweatshirt', 'knit', 'sweater', 'blouse', 'tank', 'dress'],
   bottom: ['jeans', 'trouser', 'chino', 'sweatpants', 'joggers', 'cargo', 'short', 'skirt', 'legging'],
@@ -48,6 +47,9 @@ const FEEL_OPTIONS = [['tight', 'Tight'], ['close', 'Close fit'], ['comfortable'
 const TOP_HEM_OPTIONS = [['cropped', 'Above waist'], ['waist', 'Waist'], ['hip', 'Hip'], ['thigh', 'Thigh'], ['knee', 'Knee or lower']]
 const BOTTOM_HEM_OPTIONS = [['short', 'Above ankle'], ['ankle', 'At the ankle'], ['break', 'Touches shoes'], ['pooling', 'Pools on the floor']]
 // Not 0.5, which the engine reads as "unknown".
+const PATTERN_OPTIONS = [['', 'Not sure'], ['solid', 'Plain'], ['striped', 'Striped'], ['checked', 'Checked or plaid'], ['print', 'Printed (including Ankara)'], ['floral', 'Floral'], ['textured', 'Textured (knit, ribbed)']]
+const MATERIAL_OPTIONS = [['', 'Not sure'], ['cotton', 'Cotton'], ['linen', 'Linen'], ['wool', 'Wool'], ['cashmere', 'Cashmere'], ['denim', 'Denim'], ['leather', 'Leather'], ['suede', 'Suede'], ['polyester', 'Polyester'], ['nylon', 'Nylon'], ['fleece', 'Fleece'], ['knit', 'Knit'], ['silk', 'Silk'], ['corduroy', 'Corduroy'], ['canvas', 'Canvas'], ['jersey', 'Jersey (t-shirt fabric)'], ['lace', 'Lace or brocade'], ['other', 'Other']]
+const GOOD_FOR_OPTIONS = [['hot_weather', 'Hot weather'], ['cold_weather', 'Cold weather'], ['rain_protection', 'Rain'], ['workday', 'Work'], ['smart_casual', 'Smart casual'], ['evening', 'Evening'], ['formal', 'Church or event'], ['weekend', 'Weekend'], ['loungewear', 'Lounge']]
 const FORMALITY_OPTIONS = [['', 'Let Fitzii decide'], [0.15, 'Very relaxed'], [0.35, 'Easygoing'], [0.55, 'Smart casual'], [0.75, 'Polished'], [0.95, 'Dressy']]
 
 const titleCase = (value) => value.charAt(0).toUpperCase() + value.slice(1)
@@ -354,11 +356,6 @@ export default function Wardrobe({ garments, onSelectGarment, onAddGarment, onUp
                 <>
                   <Field label="Name (we name it for you if left empty)"><input {...text('name')} placeholder="e.g. Grey heavyweight hoodie" /></Field>
                   <Field label="Brand"><input {...text('brand')} placeholder="Optional" /></Field>
-                  <Field label="Style">
-                    <select className="input" value={draft.style} onChange={(e) => handleDraftChange('style', e.target.value)}>
-                      {['', ...STYLE_OPTIONS].map((option) => <option key={option} value={option}>{option || 'Not sure'}</option>)}
-                    </select>
-                  </Field>
                   <Field label="How dressy is it?">
                     <select className="input" value={formality} onChange={(e) => handleDraftChange('attributes', { ...draft.attributes, formality_estimate: e.target.value === '' ? null : Number(e.target.value) })}>
                       {FORMALITY_OPTIONS.map(([value, label]) => <option key={label} value={value}>{label}</option>)}
@@ -380,8 +377,27 @@ export default function Wardrobe({ garments, onSelectGarment, onAddGarment, onUp
                       <option value="unavailable">Unavailable</option>
                     </select>
                   </Field>
-                  <Field label="Pattern"><input {...text('pattern')} placeholder="solid, stripe, check…" /></Field>
-                  <Field label="Material"><input {...text('material')} placeholder="cotton, denim, linen…" /></Field>
+                  <Field label="Pattern">
+                    <select className="input" value={draft.pattern || ''} onChange={(e) => handleDraftChange('pattern', e.target.value)}>
+                      {PATTERN_OPTIONS.map(([value, label]) => <option key={value} value={value}>{label}</option>)}
+                    </select>
+                  </Field>
+                  <Field label="Material">
+                    <select className="input" value={draft.material || ''} onChange={(e) => handleDraftChange('material', e.target.value)}>
+                      {MATERIAL_OPTIONS.map(([value, label]) => <option key={value} value={value}>{label}</option>)}
+                    </select>
+                  </Field>
+                  <div className="field sm:col-span-2">
+                    Good for
+                    <div className="flex flex-wrap gap-2">
+                      {GOOD_FOR_OPTIONS.map(([value, label]) => {
+                        const tags = draft.attributes?.functional_tags || []
+                        const on = tags.includes(value)
+                        return <button type="button" key={value} aria-pressed={on} onClick={() => handleDraftChange('attributes', { ...draft.attributes, functional_tags: on ? tags.filter((t) => t !== value) : [...tags, value] })} className={`min-h-10 rounded-full border px-3 text-sm ${on ? 'border-accent bg-accent text-white' : 'border-[#e8e2dc] bg-white text-slate-700'}`}>{label}</button>
+                      })}
+                    </div>
+                    <p className="text-xs font-normal text-slate-500">Optional. Leave empty and Fitzii works it out from the type and material.</p>
+                  </div>
                 </>
               ) : null}
             </div>

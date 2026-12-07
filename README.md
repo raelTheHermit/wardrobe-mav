@@ -62,6 +62,23 @@ the band for the fit you want. Pieces that are far too big or small are dropped 
 everything is off, the best of them is returned with `fitWarning: true`. The size chart and bands live in
 `scoringConfig.fit` and are starting values to calibrate, not facts. Tape measurements still work as before.
 
+## Looks and craft rules
+
+A **look** is a named way of dressing (old money, streetwear, alté, 70s, Japanese casual...). The catalogue is
+`frontend/src/data/looks.js`; each look has a rule card: dressiness range, core and accent colours, materials,
+patterns, piece and shoe words it likes or avoids, and a fit-volume range. Garments carry **no style tags**: a
+look is scored from what a garment already has (colour, material, pattern, type, fit, dressiness) by
+`engine/lookMatch.js`, which also says in words why an outfit does or does not match.
+
+**Craft rules** (`engine/craft.js`) apply whatever the look: one statement piece at a time, shoes that match the
+dressiness, pale shoes not under dark trousers in smarter outfits, and layers of similar size. They feed the
+`craft` factor (weight 0.08).
+
+Starting points, not gospel: the rule cards were drawn from public guides (Luxe Digital and The Vou on old money,
+Dazed, Svelte and OkayAfrica on alté and Nigerian menswear, Gentleman's Gazette on Japanese, Korean and
+Scandinavian menswear, Mr Porter on streetwear, Real Men Real Style on Ivy, Who What Wear on decade aesthetics,
+Westwood Hart and D-Marge on proportion). Tune them in `looks.js` as you learn what works.
+
 ## Project layout
 
 - backend/ — Flask API, SQLAlchemy models, recommendation bridge, media serving
