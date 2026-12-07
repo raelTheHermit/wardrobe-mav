@@ -1,5 +1,8 @@
 import { useState } from 'react'
-import { aestheticOptions } from '../data/aesthetics.js'
+import { aestheticGroups, aestheticOptions } from '../data/aesthetics.js'
+
+const SIZES = ['XS', 'S', 'M', 'L', 'XL', 'XXL', 'XXXL']
+const LOOSE = [['fitted', 'Fitted'], ['regular', 'Regular'], ['relaxed', 'Relaxed'], ['oversized', 'Oversized, on purpose']]
 
 const palette = [
     ['ivory', '#f4f1e8'], ['white', '#ffffff'], ['black', '#17161d'], ['grey', '#8b8e94'],
@@ -7,14 +10,16 @@ const palette = [
     ['olive', '#6b7340'], ['green', '#2f6b4f'], ['burgundy', '#7a2236'], ['yellow', '#e8c547'],
 ]
 
-const formalityLabels = ['Very relaxed', 'Easygoing', 'Balanced', 'Polished', 'Dressy']
-
-export default function Onboarding({ name, initialPreferences, initialAesthetic, onFinish, onSkip }) {
+export default function Onboarding({ name, initialPreferences, initialAesthetic, initialProfile, onFinish, onSkip }) {
     const [step, setStep] = useState(0)
-    const [aesthetic, setAesthetic] = useState(initialAesthetic || aestheticOptions[0]?.id)
+    const [looks, setLooks] = useState(initialAesthetic ? [initialAesthetic] : [])
+    const [topSize, setTopSize] = useState(initialProfile?.usualSize || '')
+    const [bottomSize, setBottomSize] = useState(initialProfile?.usualBottomSize || '')
+    const [loose, setLoose] = useState(initialProfile?.fitPreferences?.tops || 'regular')
     const [colors, setColors] = useState(initialPreferences?.colors || [])
-    const [formality, setFormality] = useState(initialPreferences?.formalityBias || 3)
     const total = 3
+
+    const toggleLook = (id) => setLooks((current) => (current.includes(id) ? current.filter((x) => x !== id) : [...current, id].slice(-2)))
 
     const toggleColor = (color) => {
         setColors((current) => (
@@ -24,12 +29,16 @@ export default function Onboarding({ name, initialPreferences, initialAesthetic,
 
     const finish = () => {
         onFinish({
-            aesthetic,
+            aesthetic: looks[0] || null,
             preferences: {
                 ...initialPreferences,
-                styles: [aesthetic],
+                styles: looks,
                 colors: colors.length ? colors : initialPreferences?.colors,
-                formalityBias: formality,
+            },
+            profilePatch: {
+                usualSize: topSize,
+                usualBottomSize: bottomSize,
+                fitPreferences: { tops: loose, bottoms: loose === 'oversized' ? 'relaxed' : loose },
             },
         })
     }
@@ -50,32 +59,22 @@ export default function Onboarding({ name, initialPreferences, initialAesthetic,
                 {step === 0 ? (
                     <section className="space-y-4">
                         <div>
-                            <div className="flex items-center gap-2">
-                                <h2 className="text-xl font-semibold leading-snug tracking-tight text-ink sm:text-2xl">{name ? `Nice to meet you, ${name}.` : 'Nice to meet you.'} What’s your style?</h2>
-                                <button
-                                    type="button"
-                                    className="inline-flex h-5 w-5 items-center justify-center rounded-full border border-slate-300 bg-white text-[10px] font-bold text-slate-600"
-                                    aria-label="Style helps the app suggest outfits that feel like you."
-                                    title="Style helps the app suggest outfits that feel like you."
-                                >
-                                    ?
-                                </button>
+                            <h2 className="text-xl font-semibold leading-snug tracking-tight text-ink sm:text-2xl">{name ? `Nice to meet you, ${name}.` : 'Nice to meet you.'} How do you like to dress?</h2>
+                            <p className="mt-1 text-slate-600">Pick one or two looks. Not sure? Skip it and Fitzii will suggest from what you own.</p>
+                        </div>
+                        {aestheticGroups.map((group) => (
+                            <div key={group.id}>
+                                <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-slate-500">{group.label}</p>
+                                <div className="grid grid-cols-1 gap-2 min-[420px]:grid-cols-2">
+                                    {group.options.map((option) => (
+                                        <button key={option.id} type="button" aria-pressed={looks.includes(option.id)} onClick={() => toggleLook(option.id)} className={`min-h-16 rounded-2xl border-2 p-3 text-left transition ${looks.includes(option.id) ? 'border-accent bg-accent-soft' : 'border-[#e8e2dc] bg-white'}`}>
+                                            <span className="block text-[15px] font-semibold text-ink">{option.label}</span>
+                                            <span className="mt-0.5 block text-xs leading-snug text-slate-600">{option.description}</span>
+                                        </button>
+                                    ))}
+                                </div>
                             </div>
-                            <p className="mt-1 text-slate-600">Pick the look you reach for most. Outfits that match it get a boost.</p>
-                        </div>
-                        <div className="flex flex-wrap gap-2">
-                            {aestheticOptions.map((option) => (
-                                <button
-                                    key={option.id}
-                                    type="button"
-                                    aria-pressed={aesthetic === option.id}
-                                    className={aesthetic === option.id ? 'pill active' : 'pill'}
-                                    onClick={() => setAesthetic(option.id)}
-                                >
-                                    {option.label}
-                                </button>
-                            ))}
-                        </div>
+                        ))}
                     </section>
                 ) : null}
 
@@ -106,24 +105,24 @@ export default function Onboarding({ name, initialPreferences, initialAesthetic,
                 ) : null}
 
                 {step === 2 ? (
-                    <section className="space-y-4">
+                    <section className="space-y-5">
                         <div>
-                            <div className="flex items-center gap-2">
-                                <h2 className="text-xl font-semibold tracking-tight text-ink sm:text-2xl">How dressed up do you like to be?</h2>
-                                <button
-                                    type="button"
-                                    className="inline-flex h-5 w-5 items-center justify-center rounded-full border border-slate-300 bg-white text-[10px] font-bold text-slate-600"
-                                    aria-label="Formality bias sets your default polish level for outfit suggestions."
-                                    title="Formality bias sets your default polish level for outfit suggestions."
-                                >
-                                    ?
-                                </button>
-                            </div>
-                            <p className="mt-1 text-slate-600">This is your everyday default. Context changes it for events.</p>
+                            <h2 className="text-xl font-semibold tracking-tight text-ink sm:text-2xl">What size do you usually buy?</h2>
+                            <p className="mt-1 text-slate-600">No tape measure needed. Fitzii compares every piece you add to this, so it can tell when something is too big or too small for you.</p>
                         </div>
-                        <input type="range" min="1" max="5" value={formality} onChange={(event) => setFormality(Number(event.target.value))} className="w-full accent-accent" aria-label="Formality bias" />
-                        <div className="flex justify-between text-xs text-slate-500"><span>Relaxed</span><span>Dressy</span></div>
-                        <p className="text-center text-lg font-semibold">{formalityLabels[formality - 1]}</p>
+                        <div>
+                            <p className="mb-2 text-sm font-semibold">Tops</p>
+                            <div className="flex flex-wrap gap-2">{SIZES.map((size) => <button key={size} type="button" aria-pressed={topSize === size} onClick={() => setTopSize(size)} className={`min-h-11 min-w-12 rounded-xl border px-3 text-sm font-medium ${topSize === size ? 'border-ink bg-ink text-white' : 'border-[#d8d1c6] bg-white text-ink'}`}>{size}</button>)}</div>
+                        </div>
+                        <div>
+                            <p className="mb-2 text-sm font-semibold">Bottoms <span className="font-normal text-slate-500">(optional, defaults to your top size)</span></p>
+                            <div className="flex flex-wrap gap-2">{SIZES.map((size) => <button key={size} type="button" aria-pressed={bottomSize === size} onClick={() => setBottomSize(bottomSize === size ? '' : size)} className={`min-h-11 min-w-12 rounded-xl border px-3 text-sm font-medium ${bottomSize === size ? 'border-ink bg-ink text-white' : 'border-[#d8d1c6] bg-white text-ink'}`}>{size}</button>)}</div>
+                        </div>
+                        <div>
+                            <p className="mb-2 text-sm font-semibold">How loose do you like your clothes?</p>
+                            <div className="flex flex-wrap gap-2">{LOOSE.map(([value, label]) => <button key={value} type="button" aria-pressed={loose === value} onClick={() => setLoose(value)} className={`min-h-11 rounded-full border px-4 text-sm ${loose === value ? 'border-accent bg-accent text-white' : 'border-[#d8d1c6] bg-white text-ink'}`}>{label}</button>)}</div>
+                        </div>
+                        {!topSize ? <p className="rounded-xl border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900">Without a usual size, Fitzii can't judge fit, so oversized pieces won't be flagged.</p> : null}
                     </section>
                 ) : null}
 

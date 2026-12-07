@@ -9,6 +9,8 @@ import { styleMatchDetail } from "./styleMatch.js";
 import { templateFitDetail } from "./templateFit.js";
 import { outfitCompatibility } from "./outfitCompatibility.js";
 import { outfitFit } from "./fitEstimate.js";
+import { lookMatchDetail } from "./lookMatch.js";
+import { craftDetail } from "./craft.js";
 
 function safeFit(outfit, profile) {
   try {
@@ -32,9 +34,15 @@ export function rankOutfit(
     preferences.aesthetic || preferences.favoriteAesthetic || null;
 
   const ctx = contextDetail(outfit, context);
-  const style = requestedAesthetic
-    ? styleMatchDetail(outfit, requestedAesthetic)
-    : null;
+  // A named look (data/looks.js) is scored from the garments' own attributes; legacy aesthetic ids
+  // still go through the old tag-based matcher.
+  const look = requestedAesthetic ? lookMatchDetail(outfit, requestedAesthetic) : null;
+  const style = look
+    ? { score: look.score, coverage: look.coverage }
+    : requestedAesthetic
+      ? styleMatchDetail(outfit, requestedAesthetic)
+      : null;
+  const craft = craftDetail(outfit);
   const personal = personalPreferenceDetail(outfit, preferences, context);
   const hist = noveltyDetail(outfit, history);
   const fitDetail = outfitFit(outfit, profile);
@@ -48,6 +56,7 @@ export function rankOutfit(
     aesthetic: style && style.coverage > 0 ? style.score : null,
     personal: personal.active ? personal.score : null,
     fit: fitDetail ? fitDetail.score : hasProfileData(profile) ? safeFit(outfit, profile) : null,
+    craft: craft ? craft.score : null,
     novelty: hist.hasHistory ? hist.score : null,
     template: template ? templateFitDetail(outfit, template).score : null,
   };
@@ -75,5 +84,7 @@ export function rankOutfit(
     blocked: ctx.worst < scoringConfig.thresholds.hardFail,
     fitBlocked: Boolean(fitDetail?.blocked),
     fitDetail,
+    lookDetail: look,
+    craftDetail: craft,
   };
 }

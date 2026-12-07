@@ -9,6 +9,7 @@ import MyProfile from './pages/MyProfile.jsx'
 import { loadFromStorage, saveToStorage, storageKeys } from './utils/storage.js'
 import { createDefaultProfile, normalizeProfile } from './utils/bodyProfile.js'
 import { generateOutfits } from './engine/index.js'
+import { aestheticOptions } from './data/aesthetics.js'
 import { applyTap, emptyTaps, pickOutfits } from './engine/picker.js'
 import guestWardrobeSeed from './data/guestWardrobe.json'
 import { exportWardrobePayload, importWardrobeRecords } from './utils/wardrobeStorage.js'
@@ -199,7 +200,7 @@ function App() {
   }, [savedOutfits])
 
   const picks = useMemo(
-    () => pickOutfits({ garments, occasion, style, styleLabel: style, taps, profile, preferences, history }),
+    () => pickOutfits({ garments, occasion, style, styleLabel: aestheticOptions.find((o) => o.id === style)?.label || null, taps, profile, preferences, history }),
     [garments, occasion, style, taps, profile, preferences, history],
   )
   const handleTap = (entry, direction) => {
@@ -379,9 +380,15 @@ function App() {
     setPage('today')
   }
 
-  const handleOnboardingFinish = ({ aesthetic: nextAesthetic, preferences: nextPrefs }) => {
-    setAesthetic(nextAesthetic)
+  const handleOnboardingFinish = ({ aesthetic: nextAesthetic, preferences: nextPrefs, profilePatch }) => {
+    if (nextAesthetic) { setAesthetic(nextAesthetic) }
+    handleStyle(nextAesthetic || null)
     persistPreferences(nextPrefs)
+    if (profilePatch) {
+      const nextProfile = { ...profile, ...profilePatch, fitPreferences: { ...profile.fitPreferences, ...profilePatch.fitPreferences } }
+      setProfile(nextProfile)
+      saveToStorage(storageKeys.profile, nextProfile)
+    }
     setStage('app')
     setShowTutorial(true)
     setPage('today')
@@ -509,7 +516,8 @@ function App() {
       <Onboarding
         name={account?.name || 'there'}
         initialPreferences={preferences}
-        initialAesthetic={aesthetic}
+        initialAesthetic={style}
+        initialProfile={profile}
         onFinish={handleOnboardingFinish}
         onSkip={() => {
           setStage('app')

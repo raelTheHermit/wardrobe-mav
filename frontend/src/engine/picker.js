@@ -59,6 +59,9 @@ const sharedCount = (a, b) => {
   return b.outfit.filter((i) => ids.has(i.id)).length;
 };
 
+// Warnings are kept: if a reason starts with "Watch out" it must survive the 3-reason cut.
+const prioritise = (list) => [...list.filter((r) => r.startsWith("Watch out")), ...list.filter((r) => !r.startsWith("Watch out"))];
+
 export function explain(entry, { occasion, styleLabel, nudge = 0 } = {}) {
   const items = entry.outfit || [];
   const b = entry.breakdown || {};
@@ -83,11 +86,16 @@ export function explain(entry, { occasion, styleLabel, nudge = 0 } = {}) {
   }
 
   if (b.context >= 0.7 && occasion) reasons.push(`Every piece sits at the right dressiness for ${occasion.label.toLowerCase()}.`);
-  if (b.aesthetic >= 0.7 && styleLabel) reasons.push(`Matches your ${styleLabel.toLowerCase()} style.`);
+  if (b.aesthetic >= 0.7 && styleLabel) reasons.push(`Fits the ${styleLabel} look: ${entry.look?.notes?.[0] || "colours and pieces suit it"}.`);
+  else if (styleLabel && entry.look?.notes?.length) reasons.push(`Not a perfect ${styleLabel} match: ${entry.look.notes[0]}.`);
+  const craftGood = (entry.craft?.checks || []).find((c) => c.good && c.text && c.id !== "shoe-formality");
+  if (craftGood) reasons.push(craftGood.text.charAt(0).toUpperCase() + craftGood.text.slice(1) + ".");
+  const craftBad = (entry.craft?.checks || []).find((c) => !c.good && c.text);
+  if (craftBad) reasons.push(`Watch out: ${craftBad.text}.`);
   if (nudge > 0.01) reasons.push("Close to looks you tapped “More like this” on.");
 
   if (!reasons.length) reasons.push("The best combination available from what you own right now.");
-  return reasons.slice(0, 3);
+  return prioritise(reasons).slice(0, 3);
 }
 
 export function pickOutfits({
