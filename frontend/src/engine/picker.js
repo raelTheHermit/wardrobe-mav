@@ -8,6 +8,7 @@
 //   5. Every pick gets up to three plain-English reasons built from the same numbers that ranked it.
 import { generateOutfits } from "./index.js";
 import { getFeatures, lc } from "./garmentFeatures.js";
+import { describeMoves } from "./moves.js";
 
 export const OCCASIONS = [
   { id: "everyday", label: "Everyday", context: "casual" },
@@ -66,6 +67,7 @@ export function explain(entry, { occasion, styleLabel, nudge = 0 } = {}) {
   const items = entry.outfit || [];
   const b = entry.breakdown || {};
   const reasons = [];
+  const how = describeMoves(entry.moves || [], items);
 
   const colors = items.flatMap((i) => getFeatures(i)?.colors || []);
   const chromatic = [...new Set(colors.filter((c) => !c.neutral).map((c) => c.name))];
@@ -95,7 +97,8 @@ export function explain(entry, { occasion, styleLabel, nudge = 0 } = {}) {
   if (nudge > 0.01) reasons.push("Close to looks you tapped “More like this” on.");
 
   if (!reasons.length) reasons.push("The best combination available from what you own right now.");
-  return prioritise(reasons).slice(0, 3);
+  // How-to-wear instructions come first: they are what the user must actually do.
+  return [...how, ...prioritise(reasons)].slice(0, 3);
 }
 
 export function pickOutfits({

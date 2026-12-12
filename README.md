@@ -62,6 +62,8 @@ the band for the fit you want. Pieces that are far too big or small are dropped 
 everything is off, the best of them is returned with `fitWarning: true`. The size chart and bands live in
 `scoringConfig.fit` and are starting values to calibrate, not facts. Tape measurements still work as before.
 
+See [docs/HOW_IT_WORKS.md](docs/HOW_IT_WORKS.md) for a plain-language walkthrough of the whole picker.
+
 ## Looks and craft rules
 
 A **look** is a named way of dressing (old money, streetwear, alté, 70s, Japanese casual...). The catalogue is
