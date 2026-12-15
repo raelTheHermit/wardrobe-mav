@@ -91,20 +91,28 @@ export function estimateEase(item, profile) {
   };
 }
 
-export function garmentFit(item, profile) {
+// adj lets a styling move change the judgement without changing the garment (see engine/moves.js):
+//   hem        override the hem-length score (tucking removes a long-hem problem)
+//   easeShift  cm to subtract from the estimated ease (rolled sleeves hide some excess)
+//   wantIntent judge the garment against another intended fit (an oversized shape worn on purpose)
+//   penalty    score deducted for the move's own cost (a tucked-in oversized shirt bunches at the waist)
+export function garmentFit(item, profile, adj = {}) {
   const family = getFeatures(item)?.family;
-  const estimate = estimateEase(item, profile);
+  const raw = estimateEase(item, profile);
+  const estimate = raw && adj.easeShift ? { ...raw, ease: raw.ease - adj.easeShift } : raw;
   const kind = kindOf(family);
-  const hemScore = HEM_FAMILIES.has(family)
-    ? (F.hemScore[kind][lc(item.fit_check?.hem)] ?? null)
-    : null;
+  const hemScore = adj.hem !== undefined
+    ? adj.hem
+    : HEM_FAMILIES.has(family)
+      ? (F.hemScore[kind][lc(item.fit_check?.hem)] ?? null)
+      : null;
   if (!estimate && hemScore === null) return null;
 
   let easeScore = null;
   let verdict = "unknown";
   let blocked = false;
   if (estimate) {
-    const [lo, hi] = bandFor(family, wantedIntent(profile, kind));
+    const [lo, hi] = bandFor(family, adj.wantIntent || wantedIntent(profile, kind));
     const distance =
       estimate.ease < lo ? lo - estimate.ease : estimate.ease > hi ? estimate.ease - hi : 0;
     easeScore = clamp01(1 - distance / F.tolerance);
@@ -119,7 +127,7 @@ export function garmentFit(item, profile) {
   return {
     id: item.id,
     family,
-    score: round(score),
+    score: round(Math.max(0, score - (adj.penalty || 0))),
     ease: estimate ? round(estimate.ease, 1) : null,
     source: estimate?.source ?? "hem",
     verdict,
@@ -129,9 +137,9 @@ export function garmentFit(item, profile) {
 }
 
 // null when nothing in the outfit has fit evidence, so the ranker skips the factor.
-export function outfitFit(outfit, profile) {
+export function outfitFit(outfit, profile, adjById = {}) {
   const parts = (Array.isArray(outfit) ? outfit : [])
-    .map((item) => garmentFit(item, profile))
+    .map((item) => garmentFit(item, profile, adjById[item.id]))
     .filter(Boolean);
   if (!parts.length) return null;
   let total = 0;

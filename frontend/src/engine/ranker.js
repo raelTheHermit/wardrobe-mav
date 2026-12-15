@@ -11,6 +11,7 @@ import { outfitCompatibility } from "./outfitCompatibility.js";
 import { outfitFit } from "./fitEstimate.js";
 import { lookMatchDetail } from "./lookMatch.js";
 import { craftDetail } from "./craft.js";
+import { bestMoves } from "./moves.js";
 
 function safeFit(outfit, profile) {
   try {
@@ -45,7 +46,9 @@ export function rankOutfit(
   const craft = craftDetail(outfit);
   const personal = personalPreferenceDetail(outfit, preferences, context);
   const hist = noveltyDetail(outfit, history);
-  const fitDetail = outfitFit(outfit, profile);
+  const moveResult = bestMoves(outfit, profile);
+  const fitDetail = moveResult ? moveResult.fit : outfitFit(outfit, profile);
+  const moves = moveResult ? moveResult.moves : [];
 
   // null = "no evidence for this factor". It is left out of the score and the breakdown shows it
   // as unavailable, instead of counting it as 0%.
@@ -84,6 +87,7 @@ export function rankOutfit(
     blocked: ctx.worst < scoringConfig.thresholds.hardFail,
     fitBlocked: Boolean(fitDetail?.blocked),
     fitDetail,
+    moves,
     lookDetail: look,
     craftDetail: craft,
   };
