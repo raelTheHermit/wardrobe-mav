@@ -31,3 +31,19 @@ Hand-judged outfits from the real wardrobe. They are **not** derived from the en
 | G8 | church | Light Blue Button-Up Dress Shirt + Khaki Regular-Fit Chinos + Navy-dark blue crocs | **bad** | shoe formality should match the outfit | Crocs with a dress shirt and chinos. The shoes undo the outfit. | |
 | G9 | church | Green Athletic Polo Shirt + Black Straight-Leg Trousers + Black Leather Penny Loafers | **bad** | sportswear with dress pieces | Athletic polo with trousers and loafers mixes two dress codes. | |
 | G10 | church | Light Blue Tropical Print Button-Up Shirt + Black Straight-Leg Trousers + Black Leather Penny Loafers | **disputed** | one statement piece, but tropical print is casual | Statement print shirt on plain dark trousers, but the shirt reads beach, not church. | |
+
+## Status
+
+Good/bad verdicts were confirmed by Rael on 2026-12-16. The three disputed outfits (H5, C7, G10) are not asserted.
+
+## The test (`frontend/src/tests/golden.test.js`)
+
+Inside each occasion (home, court, everyday, church), every good outfit must score above every bad one. Availability is ignored. The profile is Rael's: usual size L, relaxed fit on tops and bottoms.
+
+## What the first run found, and what changed
+
+- "Church or event" expected formal clothes (formality 0.75), so jeans and sandals were blocked outright. Rael's church is smart-casual, so the target is now 0.55 with more tolerance.
+- Nothing penalised crocs with a dress shirt, or loafers with gym shorts, or an athletic polo with trousers. Added: rubber shoes against dressy outfits, loafers against very casual outfits, and a top/bottom dress-code gap check.
+- A black logo tee no longer counts as a "loud" piece, but two graphic pieces together do.
+- A clear craft mistake now takes points off directly instead of being averaged into 8% of the score.
+- Fit values were uncalibrated, and the first run used a "regular" fit preference. Rael's real preference is relaxed.

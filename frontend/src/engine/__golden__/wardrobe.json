@@ -1,0 +1,2849 @@
+{
+  "schemaVersion": 1,
+  "exportedAt": "2026-12-16T06:10:51.294Z",
+  "garments": [
+    {
+      "aesthetic": "clean",
+      "brand": "",
+      "category": "bottom",
+      "color": "red",
+      "color_code": null,
+      "confidence": 0.9,
+      "construction": {
+        "closure": "drawstring",
+        "layering_role": "standalone",
+        "length_style": "short",
+        "neckline_or_collar": null,
+        "sleeve_type": null,
+        "structure": "unstructured"
+      },
+      "fit": "relaxed",
+      "fit_and_proportions": {
+        "apparent_fit": "regular",
+        "optional_measurements": {},
+        "relative_length": "regular",
+        "relative_volume": "medium",
+        "silhouette": "straight"
+      },
+      "fit_check": {
+        "feel": "roomy",
+        "hem": "ankle"
+      },
+      "formality": 0,
+      "formality_estimate": null,
+      "functional_tags": [],
+      "graphic_or_print": null,
+      "hex": "#ff4800",
+      "id": "item_01",
+      "image_issues": [
+        "garment_folded"
+      ],
+      "image_path": "https://res.cloudinary.com/bvgbalte/image/upload/v1796620907/fitzii/garments/item_01-8813a34c64b94855966a846da01a4745.jpg",
+      "material": "polyester",
+      "measurements": null,
+      "name": "Orange Athletic Shorts with White Stripes",
+      "pattern": "solid",
+      "possible_aesthetics": [
+        "athletic",
+        "streetwear"
+      ],
+      "relative_length": "short",
+      "relative_volume": "medium",
+      "review_status": "confirmed",
+      "season": "all",
+      "seasonal_suitability": [],
+      "secondary_colors": [
+        "white"
+      ],
+      "silhouette": "straight",
+      "size": "L",
+      "sizeSystem": "us",
+      "size_label": null,
+      "size_system": null,
+      "source_filename": "Screenshot_20261203_230723_com.whatsapp.jpg",
+      "status": "available",
+      "stretch_appearance": "moderate",
+      "style": "minimal",
+      "subtype": "",
+      "texture": "mesh",
+      "thumbnail_path": "https://res.cloudinary.com/bvgbalte/image/upload/v1796620907/fitzii/garments/item_01-8813a34c64b94855966a846da01a4745.jpg",
+      "type": "short",
+      "uncertain_fields": [
+        "material.primary"
+      ],
+      "visible_details": [
+        "drawstring waistband",
+        "dual white stripes near hem"
+      ],
+      "visual_attributes": {
+        "pattern": "solid",
+        "primary_colors": [
+          "red"
+        ],
+        "secondary_colors": [],
+        "texture": "smooth",
+        "visible_details": [
+          "drawstring waistband",
+          "dual white stripes near hem"
+        ]
+      },
+      "visual_evidence": [
+        "mesh construction",
+        "athletic shorts silhouette",
+        "drawstring waist"
+      ],
+      "visual_weight_estimate": null
+    },
+    {
+      "aesthetic": "clean",
+      "brand": "",
+      "category": "top",
+      "color": "yellow",
+      "color_code": null,
+      "confidence": 0.85,
+      "construction": {
+        "closure": "buttons",
+        "layering_role": "standalone",
+        "length_style": "regular",
+        "neckline_or_collar": "polo_collar",
+        "sleeve_type": "short_sleeve",
+        "structure": "semi_structured"
+      },
+      "fit": "relaxed",
+      "fit_and_proportions": {
+        "apparent_fit": "regular",
+        "optional_measurements": {},
+        "relative_length": "regular",
+        "relative_volume": "medium",
+        "silhouette": "straight"
+      },
+      "fit_check": {
+        "feel": "roomy",
+        "hem": "thigh"
+      },
+      "formality": 0.4,
+      "formality_estimate": null,
+      "functional_tags": [],
+      "graphic_or_print": "Circular emblem on left chest with text reading 'Golden Jubilee' and an illustration",
+      "hex": "#d9d9d9",
+      "id": "item_02",
+      "image_issues": [
+        "poor_lighting",
+        "wrinkled"
+      ],
+      "image_path": "/media/7980f7084db246b2b59a217ae1020a73.jpg",
+      "material": "cotton",
+      "measurements": null,
+      "name": "Yellow Golden Jubilee Polo Shirt",
+      "pattern": "solid",
+      "possible_aesthetics": [
+        "smart_casual",
+        "preppy"
+      ],
+      "relative_length": "regular",
+      "relative_volume": "medium",
+      "review_status": "confirmed",
+      "season": "all",
+      "seasonal_suitability": [],
+      "secondary_colors": [
+        "green",
+        "white"
+      ],
+      "silhouette": "straight",
+      "size": "XL",
+      "sizeSystem": "us",
+      "size_label": null,
+      "size_system": null,
+      "source_filename": "IMG_20261020_090032.jpg",
+      "status": "available",
+      "stretch_appearance": "low",
+      "style": "minimal",
+      "subtype": "",
+      "texture": "knitted",
+      "thumbnail_path": "/media/7980f7084db246b2b59a217ae1020a73.jpg",
+      "type": "polo_shirt",
+      "uncertain_fields": [
+        "material.primary"
+      ],
+      "visible_details": [
+        "collar",
+        "partial button placket",
+        "chest logo embroidery"
+      ],
+      "visual_attributes": {
+        "pattern": "solid",
+        "primary_colors": [
+          "ivory"
+        ],
+        "secondary_colors": [],
+        "texture": "smooth",
+        "visible_details": [
+          "collar",
+          "partial button placket",
+          "chest logo embroidery"
+        ]
+      },
+      "visual_evidence": [
+        "polo collar",
+        "button placket",
+        "pique knit appearance"
+      ],
+      "visual_weight_estimate": null
+    },
+    {
+      "aesthetic": "clean",
+      "brand": "",
+      "category": "top",
+      "color": "blue",
+      "color_code": null,
+      "confidence": 0.8,
+      "construction": {
+        "closure": "buttons",
+        "layering_role": "standalone",
+        "length_style": "regular",
+        "neckline_or_collar": "collar",
+        "sleeve_type": "short_sleeve",
+        "structure": "unstructured"
+      },
+      "fit": "relaxed",
+      "fit_and_proportions": {
+        "apparent_fit": "regular",
+        "optional_measurements": {},
+        "relative_length": "regular",
+        "relative_volume": "medium",
+        "silhouette": "straight"
+      },
+      "fit_check": {
+        "feel": "",
+        "hem": ""
+      },
+      "formality": 0.2,
+      "formality_estimate": null,
+      "functional_tags": [],
+      "graphic_or_print": "All-over tropical palm tree and sailboat print with small US flags",
+      "hex": "#d9d9d9",
+      "id": "item_03",
+      "image_issues": [
+        "poor_lighting",
+        "wrinkled"
+      ],
+      "image_path": "/media/d342ce099d204f52a3e5dccbe13049ea.jpg",
+      "material": "cotton",
+      "measurements": null,
+      "name": "Light Blue Tropical Print Button-Up Shirt",
+      "pattern": "abstract",
+      "possible_aesthetics": [
+        "vintage",
+        "streetwear"
+      ],
+      "relative_length": "regular",
+      "relative_volume": "medium",
+      "review_status": "confirmed",
+      "season": "all",
+      "seasonal_suitability": [],
+      "secondary_colors": [
+        "white",
+        "green",
+        "red"
+      ],
+      "silhouette": "straight",
+      "size": "M",
+      "sizeSystem": "us",
+      "size_label": null,
+      "size_system": null,
+      "source_filename": "IMG_20261020_090009.jpg",
+      "status": "available",
+      "stretch_appearance": "low",
+      "style": "minimal",
+      "subtype": "",
+      "texture": "smooth",
+      "thumbnail_path": "/media/d342ce099d204f52a3e5dccbe13049ea.jpg",
+      "type": "button_up_shirt",
+      "uncertain_fields": [
+        "material.primary"
+      ],
+      "visible_details": [
+        "collar",
+        "front button closure",
+        "short sleeves"
+      ],
+      "visual_attributes": {
+        "pattern": "solid",
+        "primary_colors": [
+          "ivory"
+        ],
+        "secondary_colors": [],
+        "texture": "smooth",
+        "visible_details": [
+          "collar",
+          "front button closure",
+          "short sleeves"
+        ]
+      },
+      "visual_evidence": [
+        "tropical motif",
+        "relaxed fit",
+        "camp collar style"
+      ],
+      "visual_weight_estimate": null
+    },
+    {
+      "aesthetic": "clean",
+      "brand": "",
+      "category": "bottom",
+      "color": "black",
+      "color_code": null,
+      "confidence": 0.85,
+      "construction": {
+        "closure": "zipper_and_button",
+        "layering_role": "standalone",
+        "length_style": "regular",
+        "neckline_or_collar": null,
+        "sleeve_type": null,
+        "structure": "structured"
+      },
+      "fit": "regular",
+      "fit_and_proportions": {
+        "apparent_fit": "regular",
+        "optional_measurements": {},
+        "relative_length": "regular",
+        "relative_volume": "medium",
+        "silhouette": "straight"
+      },
+      "fit_check": {
+        "feel": "close",
+        "hem": "ankle"
+      },
+      "formality": 0.7,
+      "formality_estimate": null,
+      "functional_tags": [],
+      "graphic_or_print": null,
+      "hex": "#d9d9d9",
+      "id": "item_04",
+      "image_issues": [
+        "poor_lighting"
+      ],
+      "image_path": "/media/8d345c1dc9ba459289c2a2d1d77badd8.jpg",
+      "material": "cotton",
+      "measurements": null,
+      "name": "Black Straight-Leg Trousers",
+      "pattern": "solid",
+      "possible_aesthetics": [
+        "smart_casual",
+        "minimal",
+        "workwear"
+      ],
+      "relative_length": "regular",
+      "relative_volume": "medium",
+      "review_status": "confirmed",
+      "season": "all",
+      "seasonal_suitability": [],
+      "secondary_colors": [],
+      "silhouette": "straight",
+      "size": "XL",
+      "sizeSystem": "us",
+      "size_label": null,
+      "size_system": null,
+      "source_filename": "IMG_20261020_085725.jpg",
+      "status": "available",
+      "stretch_appearance": "low",
+      "style": "minimal",
+      "subtype": "",
+      "texture": "smooth",
+      "thumbnail_path": "/media/8d345c1dc9ba459289c2a2d1d77badd8.jpg",
+      "type": "trouser",
+      "uncertain_fields": [
+        "material.primary"
+      ],
+      "visible_details": [
+        "belt loops",
+        "front pockets",
+        "front button and zipper fly"
+      ],
+      "visual_attributes": {
+        "pattern": "solid",
+        "primary_colors": [
+          "ivory"
+        ],
+        "secondary_colors": [],
+        "texture": "smooth",
+        "visible_details": [
+          "belt loops",
+          "front pockets",
+          "front button and zipper fly"
+        ]
+      },
+      "visual_evidence": [
+        "tailored cut",
+        "belt loops",
+        "clean dark finish"
+      ],
+      "visual_weight_estimate": null
+    },
+    {
+      "aesthetic": "clean",
+      "brand": "",
+      "category": "top",
+      "color": "blue",
+      "color_code": null,
+      "confidence": 0.85,
+      "construction": {
+        "closure": "buttons",
+        "layering_role": "standalone",
+        "length_style": "regular",
+        "neckline_or_collar": "collar",
+        "sleeve_type": "short_sleeve",
+        "structure": "unstructured"
+      },
+      "fit": "regular",
+      "fit_and_proportions": {
+        "apparent_fit": "regular",
+        "optional_measurements": {},
+        "relative_length": "regular",
+        "relative_volume": "medium",
+        "silhouette": "straight"
+      },
+      "fit_check": {
+        "feel": "roomy",
+        "hem": "thigh"
+      },
+      "formality": 0.3,
+      "formality_estimate": null,
+      "functional_tags": [],
+      "graphic_or_print": null,
+      "hex": "#d9d9d9",
+      "id": "item_05",
+      "image_issues": [
+        "poor_lighting"
+      ],
+      "image_path": "/media/7dd202d11c264775ac302596a2ff0da3.jpg",
+      "material": "cotton",
+      "measurements": null,
+      "name": "Multi-Color Striped Short-Sleeve Button-Up Shirt",
+      "pattern": "striped",
+      "possible_aesthetics": [
+        "vintage",
+        "streetwear",
+        "smart_casual"
+      ],
+      "relative_length": "regular",
+      "relative_volume": "medium",
+      "review_status": "confirmed",
+      "season": "all",
+      "seasonal_suitability": [],
+      "secondary_colors": [
+        "red",
+        "yellow",
+        "green",
+        "pink"
+      ],
+      "silhouette": "straight",
+      "size": "XL",
+      "sizeSystem": "us",
+      "size_label": null,
+      "size_system": null,
+      "source_filename": "IMG_20261020_085633.jpg",
+      "status": "available",
+      "stretch_appearance": "low",
+      "style": "minimal",
+      "subtype": "",
+      "texture": "smooth",
+      "thumbnail_path": "/media/7dd202d11c264775ac302596a2ff0da3.jpg",
+      "type": "button_up_shirt",
+      "uncertain_fields": [
+        "material.primary"
+      ],
+      "visible_details": [
+        "horizontal multi-colored stripes",
+        "chest pocket",
+        "collar",
+        "front buttons"
+      ],
+      "visual_attributes": {
+        "pattern": "solid",
+        "primary_colors": [
+          "ivory"
+        ],
+        "secondary_colors": [],
+        "texture": "smooth",
+        "visible_details": [
+          "horizontal multi-colored stripes",
+          "chest pocket",
+          "collar",
+          "front buttons"
+        ]
+      },
+      "visual_evidence": [
+        "multi-colored horizontal stripes",
+        "button-down construction"
+      ],
+      "visual_weight_estimate": null
+    },
+    {
+      "brand": null,
+      "category": "traditional_wear",
+      "color": "green",
+      "color_code": null,
+      "confidence": 0.9,
+      "construction": {
+        "closure": null,
+        "layering_role": "standalone",
+        "length_style": "regular",
+        "neckline_or_collar": "v_neck",
+        "sleeve_type": "short_sleeve",
+        "structure": "unstructured"
+      },
+      "fit": "relaxed",
+      "formality": 0.3,
+      "functional_tags": [
+        "cultural",
+        "everyday_wear"
+      ],
+      "graphic_or_print": "Large outline map of Africa graphic on chest with colorful multicolor fill and 'AFRICA' text, plus geometric borders along the V-neck and sleeves",
+      "id": "item_06",
+      "image_issues": [
+        "poor_lighting"
+      ],
+      "image_path": "/media/cec7f08921fe4b13bc9f2294f3ec85e0.jpg",
+      "material": "cotton",
+      "measurements": null,
+      "name": "Green Patterned Traditional African Print Tunic",
+      "pattern": "geometric",
+      "possible_aesthetics": [
+        "traditional",
+        "alte"
+      ],
+      "relative_length": "regular",
+      "relative_volume": "medium",
+      "review_status": "confirmed",
+      "seasonal_suitability": [
+        "hot_weather",
+        "everyday_wear"
+      ],
+      "secondary_colors": [
+        "blue",
+        "orange",
+        "white"
+      ],
+      "silhouette": "straight",
+      "size_label": null,
+      "size_system": null,
+      "source_filename": "IMG_20261020_085440.jpg",
+      "status": "available",
+      "stretch_appearance": "low",
+      "subtype": null,
+      "texture": "textured",
+      "thumbnail_path": "/media/cec7f08921fe4b13bc9f2294f3ec85e0.jpg",
+      "type": "t_shirt",
+      "uncertain_fields": [
+        "material.primary"
+      ],
+      "visible_details": [
+        "v-neck collar",
+        "side slits",
+        "printed geometric panels on shoulders and hems"
+      ],
+      "visual_evidence": [
+        "africa map graphic",
+        "traditional geometric border prints",
+        "v-neck cut"
+      ]
+    },
+    {
+      "aesthetic": "",
+      "brand": "",
+      "category": "top",
+      "color": "red",
+      "color_code": null,
+      "confidence": 0.9,
+      "construction": {
+        "closure": "buttons",
+        "layering_role": "standalone",
+        "length_style": "regular",
+        "neckline_or_collar": "henley",
+        "sleeve_type": "short_sleeve",
+        "structure": "unstructured"
+      },
+      "fit": "relaxed",
+      "fit_and_proportions": {
+        "apparent_fit": "regular",
+        "optional_measurements": {},
+        "relative_length": "",
+        "relative_volume": "",
+        "silhouette": ""
+      },
+      "fit_check": {
+        "feel": "comfortable",
+        "hem": "hip"
+      },
+      "formality": 0.2,
+      "formality_estimate": null,
+      "functional_tags": [],
+      "graphic_or_print": null,
+      "hex": "#c9263f",
+      "id": "item_07",
+      "image_issues": [
+        "poor_lighting",
+        "wrinkled"
+      ],
+      "image_path": "/media/1a2ce5baa56c488081462be02958d3e9.jpeg",
+      "material": "cotton",
+      "measurements": null,
+      "name": "Dark Grey and Burgundy Henley T-Shirt",
+      "pattern": "solid",
+      "possible_aesthetics": [
+        "casual",
+        "streetwear"
+      ],
+      "relative_length": "regular",
+      "relative_volume": "medium",
+      "review_status": "confirmed",
+      "season": "all",
+      "seasonal_suitability": [],
+      "secondary_colors": [
+        "grey"
+      ],
+      "silhouette": "",
+      "size": "XL",
+      "sizeSystem": "us",
+      "size_label": null,
+      "size_system": null,
+      "source_filename": "IMG-20261019-WA0026.jpeg",
+      "status": "available",
+      "stretch_appearance": "moderate",
+      "style": "minimal",
+      "subtype": "",
+      "texture": "knitted",
+      "thumbnail_path": "/media/1a2ce5baa56c488081462be02958d3e9.jpeg",
+      "type": "t_shirt",
+      "uncertain_fields": [
+        "material.primary"
+      ],
+      "visible_details": [
+        "contrasting dark grey raglan sleeves",
+        "button placket at neckline"
+      ],
+      "visual_attributes": {
+        "pattern": "unknown",
+        "primary_colors": [
+          "red"
+        ],
+        "secondary_colors": [],
+        "texture": "",
+        "visible_details": [
+          "contrasting dark grey raglan sleeves",
+          "button placket at neckline"
+        ]
+      },
+      "visual_evidence": [
+        "raglan sleeves",
+        "button placket",
+        "knit jersey fabric"
+      ],
+      "visual_weight_estimate": null
+    },
+    {
+      "aesthetic": "",
+      "brand": "Firm Belief",
+      "category": "bottom",
+      "color": "brown",
+      "color_code": null,
+      "confidence": 0.85,
+      "construction": {
+        "closure": "drawstring",
+        "layering_role": "standalone",
+        "length_style": "regular",
+        "neckline_or_collar": null,
+        "sleeve_type": null,
+        "structure": "unstructured"
+      },
+      "fit": "relaxed",
+      "fit_and_proportions": {
+        "apparent_fit": "relaxed",
+        "optional_measurements": {},
+        "relative_length": "",
+        "relative_volume": "",
+        "silhouette": ""
+      },
+      "fit_check": {
+        "feel": "baggy",
+        "hem": "break"
+      },
+      "formality": 0,
+      "formality_estimate": null,
+      "functional_tags": [],
+      "graphic_or_print": "Gothic-style text 'FIRM BELIEF' across the waistband and large cross prints distributed down the legs",
+      "hex": "#6b4a32",
+      "id": "item_08",
+      "image_issues": [
+        "poor_lighting"
+      ],
+      "image_path": "/media/961add6a3f61aa65d7de090351cdd4d5fdb43249b0075b0d5a18e6b72bc1c435.jpeg",
+      "material": "cotton",
+      "measurements": null,
+      "name": "Brown and Beige Cross-Print Sweatpants",
+      "pattern": "graphic",
+      "possible_aesthetics": [
+        "streetwear",
+        "grunge",
+        "y2k"
+      ],
+      "relative_length": "regular",
+      "relative_volume": "high",
+      "review_status": "confirmed",
+      "season": "all",
+      "seasonal_suitability": [],
+      "secondary_colors": [
+        "beige",
+        "white"
+      ],
+      "silhouette": "",
+      "size": "XL",
+      "sizeSystem": "us",
+      "size_label": null,
+      "size_system": null,
+      "source_filename": "IMG-20261019-WA0028.jpeg",
+      "status": "available",
+      "stretch_appearance": "high",
+      "style": "athleisure",
+      "subtype": "wide-leg",
+      "texture": "fuzzy",
+      "thumbnail_path": "/media/961add6a3f61aa65d7de090351cdd4d5fdb43249b0075b0d5a18e6b72bc1c435.jpeg",
+      "type": "sweatpants",
+      "uncertain_fields": [
+        "material.primary"
+      ],
+      "visible_details": [
+        "elastic drawstring waistband",
+        "contrasting side panels",
+        "large cross graphics"
+      ],
+      "visual_attributes": {
+        "pattern": "unknown",
+        "primary_colors": [
+          "brown"
+        ],
+        "secondary_colors": [],
+        "texture": "",
+        "visible_details": [
+          "elastic drawstring waistband",
+          "contrasting side panels",
+          "large cross graphics"
+        ]
+      },
+      "visual_evidence": [
+        "gothic typography",
+        "cross motifs",
+        "sweatpant fleece material",
+        "relaxed fit"
+      ],
+      "visual_weight_estimate": null
+    },
+    {
+      "aesthetic": "",
+      "brand": "",
+      "category": "bottom",
+      "color": "beige",
+      "color_code": null,
+      "confidence": 0.9,
+      "construction": {
+        "closure": "zipper_and_button",
+        "layering_role": "standalone",
+        "length_style": "regular",
+        "neckline_or_collar": null,
+        "sleeve_type": null,
+        "structure": "structured"
+      },
+      "fit": "regular",
+      "fit_and_proportions": {
+        "apparent_fit": "regular",
+        "optional_measurements": {},
+        "relative_length": "",
+        "relative_volume": "",
+        "silhouette": ""
+      },
+      "fit_check": {
+        "feel": "comfortable",
+        "hem": "ankle"
+      },
+      "formality": 0.5,
+      "formality_estimate": null,
+      "functional_tags": [],
+      "graphic_or_print": null,
+      "hex": "#d9d9d9",
+      "id": "item_09",
+      "image_issues": [
+        "poor_lighting",
+        "wrinkled"
+      ],
+      "image_path": "/media/a50cf2a1c8e4455e997075d28f4d349b.jpg",
+      "material": "cotton",
+      "measurements": null,
+      "name": "Khaki Regular-Fit Chinos",
+      "pattern": "solid",
+      "possible_aesthetics": [
+        "smart_casual",
+        "preppy",
+        "workwear"
+      ],
+      "relative_length": "regular",
+      "relative_volume": "medium",
+      "review_status": "confirmed",
+      "season": "all",
+      "seasonal_suitability": [],
+      "secondary_colors": [],
+      "silhouette": "",
+      "size": "XL",
+      "sizeSystem": "us",
+      "size_label": null,
+      "size_system": null,
+      "source_filename": "IMG_20261020_090410.jpg",
+      "status": "available",
+      "stretch_appearance": "low",
+      "style": "minimal",
+      "subtype": "",
+      "texture": "smooth",
+      "thumbnail_path": "/media/a50cf2a1c8e4455e997075d28f4d349b.jpg",
+      "type": "chino",
+      "uncertain_fields": [
+        "material.primary"
+      ],
+      "visible_details": [
+        "belt loops",
+        "front pockets",
+        "button and zipper fly"
+      ],
+      "visual_attributes": {
+        "pattern": "unknown",
+        "primary_colors": [],
+        "secondary_colors": [],
+        "texture": "",
+        "visible_details": [
+          "belt loops",
+          "front pockets",
+          "button and zipper fly"
+        ]
+      },
+      "visual_evidence": [
+        "chino twill fabric",
+        "belt loops",
+        "tailored cut"
+      ],
+      "visual_weight_estimate": null
+    },
+    {
+      "aesthetic": "",
+      "brand": "",
+      "category": "footwear",
+      "color": "black",
+      "color_code": null,
+      "confidence": 0.9,
+      "construction": {
+        "closure": "buckle",
+        "layering_role": "standalone",
+        "length_style": null,
+        "neckline_or_collar": null,
+        "sleeve_type": null,
+        "structure": "structured"
+      },
+      "fit": "regular",
+      "fit_and_proportions": {
+        "apparent_fit": "regular",
+        "optional_measurements": {},
+        "relative_length": "",
+        "relative_volume": "",
+        "silhouette": ""
+      },
+      "formality": 0.1,
+      "formality_estimate": null,
+      "functional_tags": [],
+      "graphic_or_print": null,
+      "hex": "#d9d9d9",
+      "id": "item_10",
+      "image_issues": [
+        "poor_lighting",
+        "no_scale_reference"
+      ],
+      "image_path": "/media/849ad2375d0241eb973ba5b582a5fb93.jpg",
+      "material": "leather",
+      "measurements": null,
+      "name": "Black Double-Buckle Cork Sandals",
+      "pattern": "solid",
+      "possible_aesthetics": [
+        "minimal",
+        "casual"
+      ],
+      "relative_length": null,
+      "relative_volume": "medium",
+      "review_status": "confirmed",
+      "season": "all",
+      "seasonal_suitability": [],
+      "secondary_colors": [
+        "brown"
+      ],
+      "silhouette": "",
+      "size": "",
+      "sizeSystem": "us",
+      "size_label": null,
+      "size_system": null,
+      "source_filename": "IMG_20261020_091333.jpg",
+      "status": "available",
+      "stretch_appearance": "low",
+      "style": "",
+      "subtype": "",
+      "texture": "textured",
+      "thumbnail_path": "/media/849ad2375d0241eb973ba5b582a5fb93.jpg",
+      "type": "sandals",
+      "uncertain_fields": [
+        "material.primary"
+      ],
+      "visible_details": [
+        "two upper straps with metal pin buckles",
+        "contoured cork footbed"
+      ],
+      "visual_attributes": {
+        "pattern": "unknown",
+        "primary_colors": [],
+        "secondary_colors": [],
+        "texture": "",
+        "visible_details": [
+          "two upper straps with metal pin buckles",
+          "contoured cork footbed"
+        ]
+      },
+      "visual_evidence": [
+        "cork footbed",
+        "double buckle straps",
+        "slip-on sandal design"
+      ],
+      "visual_weight_estimate": null
+    },
+    {
+      "aesthetic": "",
+      "brand": "",
+      "category": "top",
+      "color": "navy",
+      "color_code": null,
+      "confidence": 0.9,
+      "construction": {
+        "closure": "buttons",
+        "layering_role": "standalone",
+        "length_style": "regular",
+        "neckline_or_collar": "polo_collar",
+        "sleeve_type": "short_sleeve",
+        "structure": "semi_structured"
+      },
+      "fit": "regular",
+      "fit_and_proportions": {
+        "apparent_fit": "regular",
+        "optional_measurements": {},
+        "relative_length": "",
+        "relative_volume": "",
+        "silhouette": ""
+      },
+      "formality": 0.4,
+      "formality_estimate": null,
+      "functional_tags": [],
+      "graphic_or_print": null,
+      "hex": "#d9d9d9",
+      "id": "item_11",
+      "image_issues": [
+        "poor_lighting"
+      ],
+      "image_path": "/media/8167aeeaca974ecf964ab71a941e9d76.jpg",
+      "material": "cotton",
+      "measurements": null,
+      "name": "Navy Blue Striped Polo Shirt",
+      "pattern": "striped",
+      "possible_aesthetics": [
+        "smart_casual",
+        "preppy"
+      ],
+      "relative_length": "regular",
+      "relative_volume": "medium",
+      "review_status": "confirmed",
+      "season": "all",
+      "seasonal_suitability": [],
+      "secondary_colors": [
+        "white"
+      ],
+      "silhouette": "",
+      "size": "",
+      "sizeSystem": "us",
+      "size_label": null,
+      "size_system": null,
+      "source_filename": "IMG_20261020_091207.jpg",
+      "status": "available",
+      "stretch_appearance": "low",
+      "style": "",
+      "subtype": "",
+      "texture": "knitted",
+      "thumbnail_path": "/media/8167aeeaca974ecf964ab71a941e9d76.jpg",
+      "type": "polo_shirt",
+      "uncertain_fields": [
+        "material.primary"
+      ],
+      "visible_details": [
+        "horizontal white stripes",
+        "polo collar",
+        "button placket",
+        "chest badge logo"
+      ],
+      "visual_attributes": {
+        "pattern": "unknown",
+        "primary_colors": [],
+        "secondary_colors": [],
+        "texture": "",
+        "visible_details": [
+          "horizontal white stripes",
+          "polo collar",
+          "button placket",
+          "chest badge logo"
+        ]
+      },
+      "visual_evidence": [
+        "horizontal stripes",
+        "polo collar",
+        "knit fabric"
+      ],
+      "visual_weight_estimate": null
+    },
+    {
+      "aesthetic": "",
+      "brand": "",
+      "category": "top",
+      "color": "green",
+      "color_code": null,
+      "confidence": 0.85,
+      "construction": {
+        "closure": "buttons",
+        "layering_role": "standalone",
+        "length_style": "regular",
+        "neckline_or_collar": "polo_collar",
+        "sleeve_type": "short_sleeve",
+        "structure": "unstructured"
+      },
+      "fit": "regular",
+      "fit_and_proportions": {
+        "apparent_fit": "regular",
+        "optional_measurements": {},
+        "relative_length": "",
+        "relative_volume": "",
+        "silhouette": ""
+      },
+      "formality": 0.3,
+      "formality_estimate": null,
+      "functional_tags": [],
+      "graphic_or_print": null,
+      "hex": "#d9d9d9",
+      "id": "item_12",
+      "image_issues": [
+        "poor_lighting",
+        "wrinkled"
+      ],
+      "image_path": "/media/e5f32714b18848b4b809b40e32cc12f7.jpg",
+      "material": "polyester",
+      "measurements": null,
+      "name": "Green Athletic Polo Shirt",
+      "pattern": "solid",
+      "possible_aesthetics": [
+        "athletic",
+        "smart_casual"
+      ],
+      "relative_length": "regular",
+      "relative_volume": "medium",
+      "review_status": "confirmed",
+      "season": "all",
+      "seasonal_suitability": [],
+      "secondary_colors": [],
+      "silhouette": "",
+      "size": "",
+      "sizeSystem": "us",
+      "size_label": null,
+      "size_system": null,
+      "source_filename": "IMG_20261020_091230.jpg",
+      "status": "available",
+      "stretch_appearance": "moderate",
+      "style": "",
+      "subtype": "",
+      "texture": "mesh",
+      "thumbnail_path": "/media/e5f32714b18848b4b809b40e32cc12f7.jpg",
+      "type": "polo_shirt",
+      "uncertain_fields": [
+        "material.primary"
+      ],
+      "visible_details": [
+        "collar",
+        "button placket",
+        "contrasting collar trim"
+      ],
+      "visual_attributes": {
+        "pattern": "unknown",
+        "primary_colors": [],
+        "secondary_colors": [],
+        "texture": "",
+        "visible_details": [
+          "collar",
+          "button placket",
+          "contrasting collar trim"
+        ]
+      },
+      "visual_evidence": [
+        "mesh fabric",
+        "polo collar",
+        "athletic cut"
+      ],
+      "visual_weight_estimate": null
+    },
+    {
+      "aesthetic": "",
+      "brand": "",
+      "category": "top",
+      "color": "blue",
+      "color_code": null,
+      "confidence": 0.9,
+      "construction": {
+        "closure": "buttons",
+        "layering_role": "standalone",
+        "length_style": "regular",
+        "neckline_or_collar": "collar",
+        "sleeve_type": "short_sleeve",
+        "structure": "unstructured"
+      },
+      "fit": "relaxed",
+      "fit_and_proportions": {
+        "apparent_fit": "relaxed",
+        "optional_measurements": {},
+        "relative_length": "",
+        "relative_volume": "",
+        "silhouette": ""
+      },
+      "formality": 0.2,
+      "formality_estimate": null,
+      "functional_tags": [],
+      "graphic_or_print": "All-over tropical leaf and foliage pattern",
+      "hex": "#d9d9d9",
+      "id": "item_13",
+      "image_issues": [
+        "poor_lighting"
+      ],
+      "image_path": "/media/7fdff984e4ab4eed8ca5743d3c7b4b62.jpg",
+      "material": "cotton",
+      "measurements": null,
+      "name": "Blue and Cream Tropical Leaf Button-Up Shirt",
+      "pattern": "abstract",
+      "possible_aesthetics": [
+        "vintage",
+        "streetwear"
+      ],
+      "relative_length": "regular",
+      "relative_volume": "medium",
+      "review_status": "confirmed",
+      "season": "all",
+      "seasonal_suitability": [],
+      "secondary_colors": [
+        "cream"
+      ],
+      "silhouette": "",
+      "size": "",
+      "sizeSystem": "us",
+      "size_label": null,
+      "size_system": null,
+      "source_filename": "IMG_20261020_091048.jpg",
+      "status": "unavailable",
+      "stretch_appearance": "low",
+      "style": "",
+      "subtype": "",
+      "texture": "smooth",
+      "thumbnail_path": "/media/7fdff984e4ab4eed8ca5743d3c7b4b62.jpg",
+      "type": "button_up_shirt",
+      "uncertain_fields": [
+        "material.primary"
+      ],
+      "visible_details": [
+        "collar",
+        "front buttons",
+        "short sleeves"
+      ],
+      "visual_attributes": {
+        "pattern": "unknown",
+        "primary_colors": [],
+        "secondary_colors": [],
+        "texture": "",
+        "visible_details": ""
+      },
+      "visual_evidence": [
+        "tropical leaf motif",
+        "relaxed fit",
+        "camp collar"
+      ],
+      "visual_weight_estimate": null
+    },
+    {
+      "aesthetic": "",
+      "brand": "",
+      "category": "top",
+      "color": "beige",
+      "color_code": null,
+      "confidence": 0.85,
+      "construction": {
+        "closure": "buttons",
+        "layering_role": "standalone",
+        "length_style": "regular",
+        "neckline_or_collar": "collar",
+        "sleeve_type": "short_sleeve",
+        "structure": "unstructured"
+      },
+      "fit": "relaxed",
+      "fit_and_proportions": {
+        "apparent_fit": "relaxed",
+        "optional_measurements": {},
+        "relative_length": "",
+        "relative_volume": "",
+        "silhouette": ""
+      },
+      "formality": 0.3,
+      "formality_estimate": 0.5,
+      "functional_tags": [],
+      "graphic_or_print": null,
+      "hex": "#d9d9d9",
+      "id": "item_14",
+      "image_issues": [
+        "poor_lighting",
+        "wrinkled"
+      ],
+      "image_path": "/media/2ac5ec018aa54714b2442b2903377646.jpg",
+      "material": "cotton",
+      "measurements": null,
+      "name": "Cream and Brown Colorblock Short-Sleeve Shirt",
+      "pattern": "solid",
+      "possible_aesthetics": [
+        "streetwear",
+        "vintage",
+        "smart_casual"
+      ],
+      "relative_length": "regular",
+      "relative_volume": "medium",
+      "review_status": "confirmed",
+      "season": "all",
+      "seasonal_suitability": [],
+      "secondary_colors": [
+        "brown"
+      ],
+      "silhouette": "",
+      "size": "",
+      "sizeSystem": "us",
+      "size_label": null,
+      "size_system": null,
+      "source_filename": "IMG_20261020_091116.jpg",
+      "status": "available",
+      "stretch_appearance": "low",
+      "style": "",
+      "subtype": "",
+      "texture": "smooth",
+      "thumbnail_path": "/media/2ac5ec018aa54714b2442b2903377646.jpg",
+      "type": "button_up_shirt",
+      "uncertain_fields": [
+        "material.primary"
+      ],
+      "visible_details": [
+        "brown chest and sleeve bands",
+        "front button placket",
+        "chest pockets"
+      ],
+      "visual_attributes": {
+        "pattern": "unknown",
+        "primary_colors": [],
+        "secondary_colors": [],
+        "texture": "",
+        "visible_details": [
+          "brown chest and sleeve bands",
+          "front button placket",
+          "chest pockets"
+        ]
+      },
+      "visual_evidence": [
+        "colorblock panels",
+        "button-down construction"
+      ],
+      "visual_weight_estimate": 0.5
+    },
+    {
+      "aesthetic": "",
+      "brand": "",
+      "category": "top",
+      "color": "black",
+      "color_code": null,
+      "confidence": 0.9,
+      "construction": {
+        "closure": "buttons",
+        "layering_role": "standalone",
+        "length_style": "regular",
+        "neckline_or_collar": "polo_collar",
+        "sleeve_type": "short_sleeve",
+        "structure": "unstructured"
+      },
+      "fit": "regular",
+      "fit_and_proportions": {
+        "apparent_fit": "regular",
+        "optional_measurements": {},
+        "relative_length": "",
+        "relative_volume": "",
+        "silhouette": ""
+      },
+      "formality": 0.3,
+      "formality_estimate": 0.2,
+      "functional_tags": [],
+      "graphic_or_print": "Stylized graphic logo embroidery on right chest",
+      "hex": "#d9d9d9",
+      "id": "item_15",
+      "image_issues": [
+        "poor_lighting"
+      ],
+      "image_path": "/media/2ba10bf1e09c1e6270efb762c32e4a2e1c95fd733798a504f710ab639bf53049.jpg",
+      "material": "polyester",
+      "measurements": null,
+      "name": "Black Athletic Polo Shirt with Logo",
+      "pattern": "solid",
+      "possible_aesthetics": [
+        "athletic",
+        "streetwear"
+      ],
+      "relative_length": "regular",
+      "relative_volume": "medium",
+      "review_status": "confirmed",
+      "season": "all",
+      "seasonal_suitability": [],
+      "secondary_colors": [
+        "white",
+        "red"
+      ],
+      "silhouette": "",
+      "size": "L",
+      "sizeSystem": "us",
+      "size_label": null,
+      "size_system": null,
+      "source_filename": "IMG_20261020_090829.jpg",
+      "status": "available",
+      "stretch_appearance": "moderate",
+      "style": "athleisure",
+      "subtype": "",
+      "texture": "mesh",
+      "thumbnail_path": "/media/2ba10bf1e09c1e6270efb762c32e4a2e1c95fd733798a504f710ab639bf53049.jpg",
+      "type": "polo_shirt",
+      "uncertain_fields": [
+        "material.primary"
+      ],
+      "visible_details": [
+        "polo collar",
+        "button placket",
+        "chest logo"
+      ],
+      "visual_attributes": {
+        "pattern": "unknown",
+        "primary_colors": [],
+        "secondary_colors": [],
+        "texture": "",
+        "visible_details": [
+          "polo collar",
+          "button placket",
+          "chest logo"
+        ]
+      },
+      "visual_evidence": [
+        "mesh fabric",
+        "polo collar",
+        "embroidered logo"
+      ],
+      "visual_weight_estimate": 0.5
+    },
+    {
+      "brand": null,
+      "category": "top",
+      "color": "navy",
+      "color_code": null,
+      "confidence": 0.9,
+      "construction": {
+        "closure": "buttons",
+        "layering_role": "standalone",
+        "length_style": "regular",
+        "neckline_or_collar": "polo_collar",
+        "sleeve_type": "short_sleeve",
+        "structure": "semi_structured"
+      },
+      "fit": "regular",
+      "formality": 0.4,
+      "functional_tags": [
+        "everyday_wear",
+        "smart_casual"
+      ],
+      "graphic_or_print": null,
+      "id": "item_17",
+      "image_issues": [
+        "poor_lighting"
+      ],
+      "image_path": "/media/d547ffe83b679ff4c0ffb5a1e563bc59ccc8778f0236002fe7de1e445267befa.jpg",
+      "material": "cotton",
+      "measurements": null,
+      "name": "Navy Blue Striped Polo Shirt with White Collar",
+      "pattern": "striped",
+      "possible_aesthetics": [
+        "smart_casual",
+        "preppy"
+      ],
+      "relative_length": "regular",
+      "relative_volume": "medium",
+      "review_status": "confirmed",
+      "seasonal_suitability": [
+        "hot_weather",
+        "everyday_wear"
+      ],
+      "secondary_colors": [
+        "white"
+      ],
+      "silhouette": "straight",
+      "size_label": null,
+      "size_system": null,
+      "source_filename": "IMG_20261020_090618.jpg",
+      "status": "available",
+      "stretch_appearance": "low",
+      "subtype": null,
+      "texture": "knitted",
+      "thumbnail_path": "/media/d547ffe83b679ff4c0ffb5a1e563bc59ccc8778f0236002fe7de1e445267befa.jpg",
+      "type": "polo_shirt",
+      "uncertain_fields": [
+        "material.primary"
+      ],
+      "visible_details": [
+        "horizontal white stripe pattern",
+        "contrasting striped collar",
+        "button placket"
+      ],
+      "visual_evidence": [
+        "horizontal stripes",
+        "knit fabric",
+        "polo collar"
+      ]
+    },
+    {
+      "aesthetic": "",
+      "brand": "",
+      "category": "footwear",
+      "color": "black",
+      "color_code": null,
+      "confidence": 0.9,
+      "construction": {
+        "closure": "velcro",
+        "layering_role": "standalone",
+        "length_style": null,
+        "neckline_or_collar": null,
+        "sleeve_type": null,
+        "structure": "structured"
+      },
+      "fit": "regular",
+      "fit_and_proportions": {
+        "apparent_fit": "regular",
+        "optional_measurements": {},
+        "relative_length": "",
+        "relative_volume": "",
+        "silhouette": ""
+      },
+      "formality": 0.1,
+      "formality_estimate": null,
+      "functional_tags": [],
+      "graphic_or_print": null,
+      "hex": "#d9d9d9",
+      "id": "item_18",
+      "image_issues": [
+        "poor_lighting",
+        "no_scale_reference"
+      ],
+      "image_path": "/media/935dbd0a91704c099abf46cc7afdd944.jpg",
+      "material": "leather",
+      "measurements": null,
+      "name": "Black Multi-Strap Sport Sandals",
+      "pattern": "solid",
+      "possible_aesthetics": [
+        "casual",
+        "workwear",
+        "minimal"
+      ],
+      "relative_length": null,
+      "relative_volume": "medium",
+      "review_status": "confirmed",
+      "season": "all",
+      "seasonal_suitability": [],
+      "secondary_colors": [
+        "brown",
+        "red"
+      ],
+      "silhouette": "",
+      "size": "",
+      "sizeSystem": "us",
+      "size_label": null,
+      "size_system": null,
+      "source_filename": "IMG_20261020_091406.jpg",
+      "status": "unavailable",
+      "stretch_appearance": "low",
+      "style": "",
+      "subtype": "",
+      "texture": "textured",
+      "thumbnail_path": "/media/935dbd0a91704c099abf46cc7afdd944.jpg",
+      "type": "sandals",
+      "uncertain_fields": [
+        "material.primary"
+      ],
+      "visible_details": [
+        "three velcro straps",
+        "contoured footbed",
+        "heel strap"
+      ],
+      "visual_attributes": {
+        "pattern": "unknown",
+        "primary_colors": [],
+        "secondary_colors": [],
+        "texture": "",
+        "visible_details": [
+          "three velcro straps",
+          "contoured footbed",
+          "heel strap"
+        ]
+      },
+      "visual_evidence": [
+        "velcro straps",
+        "sport sandal footbed"
+      ],
+      "visual_weight_estimate": null
+    },
+    {
+      "aesthetic": "",
+      "brand": "",
+      "category": "footwear",
+      "color": "black",
+      "color_code": null,
+      "confidence": 0.9,
+      "construction": {
+        "closure": null,
+        "layering_role": "standalone",
+        "length_style": null,
+        "neckline_or_collar": null,
+        "sleeve_type": null,
+        "structure": "structured"
+      },
+      "fit": "regular",
+      "fit_and_proportions": {
+        "apparent_fit": "regular",
+        "optional_measurements": {},
+        "relative_length": "",
+        "relative_volume": "",
+        "silhouette": ""
+      },
+      "formality": 0.7,
+      "formality_estimate": null,
+      "functional_tags": [],
+      "graphic_or_print": null,
+      "hex": "#d9d9d9",
+      "id": "item_19",
+      "image_issues": [
+        "poor_lighting",
+        "no_scale_reference"
+      ],
+      "image_path": "/media/5f0fafaa348043a7834fd40c94bdec3d.jpg",
+      "material": "leather",
+      "measurements": null,
+      "name": "Black Leather Penny Loafers",
+      "pattern": "solid",
+      "possible_aesthetics": [
+        "smart_casual",
+        "old_money",
+        "formal"
+      ],
+      "relative_length": null,
+      "relative_volume": "low",
+      "review_status": "confirmed",
+      "season": "all",
+      "seasonal_suitability": [],
+      "secondary_colors": [],
+      "silhouette": "",
+      "size": "",
+      "sizeSystem": "us",
+      "size_label": null,
+      "size_system": null,
+      "source_filename": "IMG_20261020_091430.jpg",
+      "status": "available",
+      "stretch_appearance": "low",
+      "style": "",
+      "subtype": "",
+      "texture": "smooth",
+      "thumbnail_path": "/media/5f0fafaa348043a7834fd40c94bdec3d.jpg",
+      "type": "loafers",
+      "uncertain_fields": [
+        "material.primary"
+      ],
+      "visible_details": [
+        "penny loafer saddle strap across vamp",
+        "moc toe stitching"
+      ],
+      "visual_attributes": {
+        "pattern": "unknown",
+        "primary_colors": [],
+        "secondary_colors": [],
+        "texture": "",
+        "visible_details": [
+          "penny loafer saddle strap across vamp",
+          "moc toe stitching"
+        ]
+      },
+      "visual_evidence": [
+        "smooth leather upper",
+        "penny keeper slot",
+        "slip-on loafer construction"
+      ],
+      "visual_weight_estimate": null
+    },
+    {
+      "aesthetic": "",
+      "brand": "",
+      "category": "bottom",
+      "color": "black",
+      "color_code": null,
+      "confidence": 0.9,
+      "construction": {
+        "closure": "zipper_and_button",
+        "layering_role": "standalone",
+        "length_style": "regular",
+        "neckline_or_collar": null,
+        "sleeve_type": null,
+        "structure": "structured"
+      },
+      "fit": "regular",
+      "fit_and_proportions": {
+        "apparent_fit": "regular",
+        "optional_measurements": {},
+        "relative_length": "",
+        "relative_volume": "",
+        "silhouette": ""
+      },
+      "formality": 0.2,
+      "formality_estimate": null,
+      "functional_tags": [],
+      "graphic_or_print": null,
+      "hex": "#d9d9d9",
+      "id": "item_20",
+      "image_issues": [
+        "poor_lighting"
+      ],
+      "image_path": "/media/dea052cf76d17385d7adb0b49fe25b8f7d775034d1df8012e1007997c2105ee7.jpg",
+      "material": "denim",
+      "measurements": null,
+      "name": "Black Distressed Straight-Leg Jeans",
+      "pattern": "solid",
+      "possible_aesthetics": [
+        "streetwear",
+        "grunge",
+        "y2k"
+      ],
+      "relative_length": "regular",
+      "relative_volume": "medium",
+      "review_status": "confirmed",
+      "season": "all",
+      "seasonal_suitability": [],
+      "secondary_colors": [
+        "white"
+      ],
+      "silhouette": "",
+      "size": "",
+      "sizeSystem": "us",
+      "size_label": null,
+      "size_system": null,
+      "source_filename": "IMG_20261020_091829.jpg",
+      "status": "available",
+      "stretch_appearance": "low",
+      "style": "",
+      "subtype": "",
+      "texture": "textured",
+      "thumbnail_path": "/media/dea052cf76d17385d7adb0b49fe25b8f7d775034d1df8012e1007997c2105ee7.jpg",
+      "type": "jeans",
+      "uncertain_fields": [
+        "material.primary"
+      ],
+      "visible_details": [
+        "distressed frayed panels across legs and side seams",
+        "button and zipper fly",
+        "belt loops"
+      ],
+      "visual_attributes": {
+        "pattern": "unknown",
+        "primary_colors": [],
+        "secondary_colors": [],
+        "texture": "",
+        "visible_details": [
+          "distressed frayed panels across legs and side seams",
+          "button and zipper fly",
+          "belt loops"
+        ]
+      },
+      "visual_evidence": [
+        "denim twill weave",
+        "frayed distressed panels",
+        "five-pocket styling"
+      ],
+      "visual_weight_estimate": null
+    },
+    {
+      "aesthetic": "",
+      "brand": "",
+      "category": "bottom",
+      "color": "orange",
+      "color_code": null,
+      "confidence": 0.9,
+      "construction": {
+        "closure": "zipper_and_button",
+        "layering_role": "standalone",
+        "length_style": "regular",
+        "neckline_or_collar": null,
+        "sleeve_type": null,
+        "structure": "structured"
+      },
+      "fit": "relaxed",
+      "fit_and_proportions": {
+        "apparent_fit": "relaxed",
+        "optional_measurements": {},
+        "relative_length": "",
+        "relative_volume": "",
+        "silhouette": ""
+      },
+      "formality": 0.1,
+      "formality_estimate": null,
+      "functional_tags": [],
+      "graphic_or_print": "Frayed appliqué flame or wave patterns distributed across both legs",
+      "hex": "#d9d9d9",
+      "id": "item_21",
+      "image_issues": [
+        "poor_lighting"
+      ],
+      "image_path": "/media/88a4116f5f7e4377ac9b6c5fa8c8f0b1.jpg",
+      "material": "denim",
+      "measurements": null,
+      "name": "Orange and Blue Flame-Pattern Denim Jeans",
+      "pattern": "graphic",
+      "possible_aesthetics": [
+        "streetwear",
+        "y2k",
+        "grunge"
+      ],
+      "relative_length": "regular",
+      "relative_volume": "medium",
+      "review_status": "confirmed",
+      "season": "all",
+      "seasonal_suitability": [],
+      "secondary_colors": [
+        "blue",
+        "white"
+      ],
+      "silhouette": "",
+      "size": "",
+      "sizeSystem": "us",
+      "size_label": null,
+      "size_system": null,
+      "source_filename": "IMG_20261020_091738.jpg",
+      "status": "unavailable",
+      "stretch_appearance": "low",
+      "style": "",
+      "subtype": "",
+      "texture": "textured",
+      "thumbnail_path": "/media/88a4116f5f7e4377ac9b6c5fa8c8f0b1.jpg",
+      "type": "jeans",
+      "uncertain_fields": [
+        "material.primary"
+      ],
+      "visible_details": [
+        "frayed flame appliqués",
+        "belt loops",
+        "button and zipper fly"
+      ],
+      "visual_attributes": {
+        "pattern": "unknown",
+        "primary_colors": [],
+        "secondary_colors": [],
+        "texture": "",
+        "visible_details": [
+          "frayed flame appliqués",
+          "belt loops",
+          "button and zipper fly"
+        ]
+      },
+      "visual_evidence": [
+        "denim twill fabric",
+        "frayed flame graphics",
+        "relaxed silhouette"
+      ],
+      "visual_weight_estimate": null
+    },
+    {
+      "aesthetic": "",
+      "brand": "Puma",
+      "category": "top",
+      "color": "brown",
+      "color_code": null,
+      "confidence": 0.95,
+      "construction": {
+        "closure": null,
+        "layering_role": "standalone",
+        "length_style": "regular",
+        "neckline_or_collar": "crew_neck",
+        "sleeve_type": "short_sleeve",
+        "structure": "unstructured"
+      },
+      "fit": "regular",
+      "fit_and_proportions": {
+        "apparent_fit": "regular",
+        "optional_measurements": {},
+        "relative_length": "",
+        "relative_volume": "",
+        "silhouette": ""
+      },
+      "formality": 0.1,
+      "formality_estimate": null,
+      "functional_tags": [],
+      "graphic_or_print": "Large white Puma logo and wordmark graphic centered on chest",
+      "hex": "#d9d9d9",
+      "id": "item_22",
+      "image_issues": [
+        "poor_lighting"
+      ],
+      "image_path": "/media/82199e55c4ba4d1d98bc2d89ca2467f6.jpg",
+      "material": "cotton",
+      "measurements": null,
+      "name": "Brown Puma Graphic T-Shirt",
+      "pattern": "solid",
+      "possible_aesthetics": [
+        "athletic",
+        "streetwear"
+      ],
+      "relative_length": "regular",
+      "relative_volume": "medium",
+      "review_status": "confirmed",
+      "season": "all",
+      "seasonal_suitability": [],
+      "secondary_colors": [
+        "white"
+      ],
+      "silhouette": "",
+      "size": "",
+      "sizeSystem": "us",
+      "size_label": null,
+      "size_system": null,
+      "source_filename": "IMG_20261020_091653.jpg",
+      "status": "available",
+      "stretch_appearance": "moderate",
+      "style": "",
+      "subtype": "",
+      "texture": "smooth",
+      "thumbnail_path": "/media/82199e55c4ba4d1d98bc2d89ca2467f6.jpg",
+      "type": "t_shirt",
+      "uncertain_fields": [
+        "material.primary"
+      ],
+      "visible_details": [
+        "crew neckline",
+        "short sleeves",
+        "chest logo"
+      ],
+      "visual_attributes": {
+        "pattern": "unknown",
+        "primary_colors": [],
+        "secondary_colors": [],
+        "texture": "",
+        "visible_details": [
+          "crew neckline",
+          "short sleeves",
+          "chest logo"
+        ]
+      },
+      "visual_evidence": [
+        "puma logo",
+        "knit jersey fabric",
+        "crew neck cut"
+      ],
+      "visual_weight_estimate": null
+    },
+    {
+      "aesthetic": "",
+      "brand": "",
+      "category": "top",
+      "color": "white",
+      "color_code": null,
+      "confidence": 0.9,
+      "construction": {
+        "closure": "buttons",
+        "layering_role": "base_layer",
+        "length_style": "regular",
+        "neckline_or_collar": "henley",
+        "sleeve_type": "long_sleeve",
+        "structure": "unstructured"
+      },
+      "fit": "regular",
+      "fit_and_proportions": {
+        "apparent_fit": "regular",
+        "optional_measurements": {},
+        "relative_length": "",
+        "relative_volume": "",
+        "silhouette": ""
+      },
+      "formality": 0.3,
+      "formality_estimate": null,
+      "functional_tags": [],
+      "graphic_or_print": null,
+      "hex": "#d9d9d9",
+      "id": "item_23",
+      "image_issues": [
+        "poor_lighting",
+        "wrinkled"
+      ],
+      "image_path": "/media/bb2d3844e29d4217bfe2ac4580c8bef8.jpg",
+      "material": "cotton",
+      "measurements": null,
+      "name": "White Long-Sleeve Henley Shirt",
+      "pattern": "solid",
+      "possible_aesthetics": [
+        "casual",
+        "minimal"
+      ],
+      "relative_length": "regular",
+      "relative_volume": "medium",
+      "review_status": "confirmed",
+      "season": "all",
+      "seasonal_suitability": [],
+      "secondary_colors": [],
+      "silhouette": "",
+      "size": "",
+      "sizeSystem": "us",
+      "size_label": "XL",
+      "size_system": "US",
+      "source_filename": "IMG_20261020_091719.jpg",
+      "status": "unavailable",
+      "stretch_appearance": "moderate",
+      "style": "",
+      "subtype": "",
+      "texture": "knitted",
+      "thumbnail_path": "/media/bb2d3844e29d4217bfe2ac4580c8bef8.jpg",
+      "type": "t_shirt",
+      "uncertain_fields": [
+        "material.primary"
+      ],
+      "visible_details": [
+        "button placket at collar",
+        "long sleeves"
+      ],
+      "visual_attributes": {
+        "pattern": "unknown",
+        "primary_colors": [],
+        "secondary_colors": [],
+        "texture": "",
+        "visible_details": [
+          "button placket at collar",
+          "long sleeves"
+        ]
+      },
+      "visual_evidence": [
+        "henley placket",
+        "knit fabric",
+        "long sleeves"
+      ],
+      "visual_weight_estimate": null
+    },
+    {
+      "aesthetic": "",
+      "brand": "",
+      "category": "top",
+      "color": "blue",
+      "color_code": null,
+      "confidence": 0.9,
+      "construction": {
+        "closure": "buttons",
+        "layering_role": "standalone",
+        "length_style": "regular",
+        "neckline_or_collar": "collar",
+        "sleeve_type": "long_sleeve",
+        "structure": "semi_structured"
+      },
+      "fit": "regular",
+      "fit_and_proportions": {
+        "apparent_fit": "regular",
+        "optional_measurements": {},
+        "relative_length": "",
+        "relative_volume": "",
+        "silhouette": ""
+      },
+      "formality": 0.6,
+      "formality_estimate": null,
+      "functional_tags": [],
+      "graphic_or_print": null,
+      "hex": "#d9d9d9",
+      "id": "item_24",
+      "image_issues": [
+        "poor_lighting",
+        "wrinkled"
+      ],
+      "image_path": "/media/1f91ca3d4d2d4439a1b0f18249af0167.jpg",
+      "material": "cotton",
+      "measurements": null,
+      "name": "Light Blue Button-Up Dress Shirt",
+      "pattern": "solid",
+      "possible_aesthetics": [
+        "smart_casual",
+        "formal",
+        "workwear"
+      ],
+      "relative_length": "regular",
+      "relative_volume": "medium",
+      "review_status": "confirmed",
+      "season": "all",
+      "seasonal_suitability": [],
+      "secondary_colors": [],
+      "silhouette": "",
+      "size": "",
+      "sizeSystem": "us",
+      "size_label": null,
+      "size_system": null,
+      "source_filename": "IMG_20261020_091904.jpg",
+      "status": "available",
+      "stretch_appearance": "low",
+      "style": "",
+      "subtype": "",
+      "texture": "smooth",
+      "thumbnail_path": "/media/1f91ca3d4d2d4439a1b0f18249af0167.jpg",
+      "type": "button_up_shirt",
+      "uncertain_fields": [
+        "material.primary"
+      ],
+      "visible_details": [
+        "collar",
+        "front button placket",
+        "long sleeves"
+      ],
+      "visual_attributes": {
+        "pattern": "unknown",
+        "primary_colors": [],
+        "secondary_colors": [],
+        "texture": "",
+        "visible_details": [
+          "collar",
+          "front button placket",
+          "long sleeves"
+        ]
+      },
+      "visual_evidence": [
+        "button-down front",
+        "collar",
+        "smooth dress shirt fabric"
+      ],
+      "visual_weight_estimate": null
+    },
+    {
+      "aesthetic": "",
+      "brand": "",
+      "category": "bottom",
+      "color": "blue",
+      "color_code": null,
+      "confidence": 0.85,
+      "construction": {
+        "closure": "drawstring",
+        "layering_role": "standalone",
+        "length_style": "regular",
+        "neckline_or_collar": null,
+        "sleeve_type": null,
+        "structure": "unstructured"
+      },
+      "fit": "relaxed",
+      "fit_and_proportions": {
+        "apparent_fit": "relaxed",
+        "optional_measurements": {},
+        "relative_length": "",
+        "relative_volume": "",
+        "silhouette": ""
+      },
+      "formality": 0,
+      "formality_estimate": null,
+      "functional_tags": [],
+      "graphic_or_print": "Blue and white tie-dye wash with contrasting tan/khaki utility cargo pockets on the sides",
+      "hex": "#d9d9d9",
+      "id": "item_25",
+      "image_issues": [
+        "poor_lighting"
+      ],
+      "image_path": "/media/a004b8ef6b794e4c959af8a2f665d88c.jpg",
+      "material": "cotton",
+      "measurements": null,
+      "name": "Blue Tie-Dye Cargo Joggers",
+      "pattern": "abstract",
+      "possible_aesthetics": [
+        "streetwear",
+        "y2k",
+        "grunge"
+      ],
+      "relative_length": "regular",
+      "relative_volume": "high",
+      "review_status": "confirmed",
+      "season": "all",
+      "seasonal_suitability": [],
+      "secondary_colors": [
+        "white",
+        "beige"
+      ],
+      "silhouette": "",
+      "size": "",
+      "sizeSystem": "us",
+      "size_label": null,
+      "size_system": null,
+      "source_filename": "IMG_20261020_091621.jpg",
+      "status": "unavailable",
+      "stretch_appearance": "moderate",
+      "style": "",
+      "subtype": "",
+      "texture": "smooth",
+      "thumbnail_path": "/media/a004b8ef6b794e4c959af8a2f665d88c.jpg",
+      "type": "joggers",
+      "uncertain_fields": [
+        "material.primary"
+      ],
+      "visible_details": [
+        "elastic drawstring waistband",
+        "large side cargo pockets"
+      ],
+      "visual_attributes": {
+        "pattern": "unknown",
+        "primary_colors": [],
+        "secondary_colors": [],
+        "texture": "",
+        "visible_details": [
+          "elastic drawstring waistband",
+          "large side cargo pockets"
+        ]
+      },
+      "visual_evidence": [
+        "tie-dye pattern",
+        "cargo pockets",
+        "drawstring waist"
+      ],
+      "visual_weight_estimate": null
+    },
+    {
+      "aesthetic": "",
+      "brand": "",
+      "category": "footwear",
+      "color": "white",
+      "color_code": null,
+      "confidence": 0.9,
+      "construction": {
+        "closure": "laces",
+        "layering_role": "standalone",
+        "length_style": null,
+        "neckline_or_collar": null,
+        "sleeve_type": null,
+        "structure": "structured"
+      },
+      "fit": "regular",
+      "fit_and_proportions": {
+        "apparent_fit": "regular",
+        "optional_measurements": {},
+        "relative_length": "",
+        "relative_volume": "",
+        "silhouette": ""
+      },
+      "formality": 0.2,
+      "formality_estimate": null,
+      "functional_tags": [],
+      "graphic_or_print": null,
+      "hex": "#d9d9d9",
+      "id": "item_26",
+      "image_issues": [
+        "poor_lighting",
+        "no_scale_reference"
+      ],
+      "image_path": "/media/9a07d347a1954674ae8cd1be6499554c.jpg",
+      "material": "leather",
+      "measurements": null,
+      "name": "White and Black Contrast Sneakers",
+      "pattern": "solid",
+      "possible_aesthetics": [
+        "streetwear",
+        "casual"
+      ],
+      "relative_length": null,
+      "relative_volume": "medium",
+      "review_status": "confirmed",
+      "season": "all",
+      "seasonal_suitability": [],
+      "secondary_colors": [
+        "black"
+      ],
+      "silhouette": "",
+      "size": "",
+      "sizeSystem": "us",
+      "size_label": null,
+      "size_system": null,
+      "source_filename": "IMG_20261020_091504.jpg",
+      "status": "unavailable",
+      "stretch_appearance": "low",
+      "style": "",
+      "subtype": "",
+      "texture": "smooth",
+      "thumbnail_path": "/media/9a07d347a1954674ae8cd1be6499554c.jpg",
+      "type": "sneakers",
+      "uncertain_fields": [
+        "material.primary"
+      ],
+      "visible_details": [
+        "lace-up closure",
+        "perforated toe box",
+        "contrasting black side panels"
+      ],
+      "visual_attributes": {
+        "pattern": "unknown",
+        "primary_colors": [],
+        "secondary_colors": [],
+        "texture": "",
+        "visible_details": [
+          "lace-up closure",
+          "perforated toe box",
+          "contrasting black side panels"
+        ]
+      },
+      "visual_evidence": [
+        "sneaker silhouette",
+        "lace-up design",
+        "leather upper"
+      ],
+      "visual_weight_estimate": null
+    },
+    {
+      "aesthetic": "",
+      "brand": "",
+      "category": "footwear",
+      "color": "black",
+      "color_code": null,
+      "confidence": 0.9,
+      "construction": {
+        "closure": "buckle",
+        "layering_role": "standalone",
+        "length_style": null,
+        "neckline_or_collar": null,
+        "sleeve_type": null,
+        "structure": "structured"
+      },
+      "fit": "regular",
+      "fit_and_proportions": {
+        "apparent_fit": "regular",
+        "optional_measurements": {},
+        "relative_length": "",
+        "relative_volume": "",
+        "silhouette": ""
+      },
+      "formality": 0.1,
+      "formality_estimate": null,
+      "functional_tags": [],
+      "graphic_or_print": null,
+      "hex": "#d9d9d9",
+      "id": "item_27",
+      "image_issues": [
+        "poor_lighting",
+        "no_scale_reference"
+      ],
+      "image_path": "/media/9c50008335124cb5a1248371966aeb54.jpg",
+      "material": "leather",
+      "measurements": null,
+      "name": "Black Cross-Strap Buckle Sandals",
+      "pattern": "solid",
+      "possible_aesthetics": [
+        "casual",
+        "minimal"
+      ],
+      "relative_length": null,
+      "relative_volume": "medium",
+      "review_status": "confirmed",
+      "season": "all",
+      "seasonal_suitability": [],
+      "secondary_colors": [
+        "brown"
+      ],
+      "silhouette": "",
+      "size": "",
+      "sizeSystem": "us",
+      "size_label": null,
+      "size_system": null,
+      "source_filename": "IMG_20261020_091344.jpg",
+      "status": "available",
+      "stretch_appearance": "low",
+      "style": "",
+      "subtype": "",
+      "texture": "textured",
+      "thumbnail_path": "/media/9c50008335124cb5a1248371966aeb54.jpg",
+      "type": "sandals",
+      "uncertain_fields": [
+        "material.primary"
+      ],
+      "visible_details": [
+        "crossed upper straps with metal buckle",
+        "slip-on footbed"
+      ],
+      "visual_attributes": {
+        "pattern": "unknown",
+        "primary_colors": [],
+        "secondary_colors": [],
+        "texture": "",
+        "visible_details": [
+          "crossed upper straps with metal buckle",
+          "slip-on footbed"
+        ]
+      },
+      "visual_evidence": [
+        "crossed straps",
+        "buckle detail",
+        "sandal footbed"
+      ],
+      "visual_weight_estimate": null
+    },
+    {
+      "aesthetic": "",
+      "brand": "",
+      "category": "top",
+      "color": "white",
+      "color_code": null,
+      "confidence": 0.9,
+      "construction": {
+        "closure": "buttons",
+        "layering_role": "standalone",
+        "length_style": "regular",
+        "neckline_or_collar": "collar",
+        "sleeve_type": "short_sleeve",
+        "structure": "unstructured"
+      },
+      "fit": "relaxed",
+      "fit_and_proportions": {
+        "apparent_fit": "relaxed",
+        "optional_measurements": {},
+        "relative_length": "",
+        "relative_volume": "",
+        "silhouette": ""
+      },
+      "formality": 0.5,
+      "formality_estimate": null,
+      "functional_tags": [],
+      "graphic_or_print": null,
+      "hex": "#d9d9d9",
+      "id": "item_28",
+      "image_issues": [
+        "poor_lighting",
+        "wrinkled"
+      ],
+      "image_path": "/media/5880c827264a4fb6827e24dc6bc2db4c.jpg",
+      "material": "cotton",
+      "measurements": null,
+      "name": "White Button-Up Shirt",
+      "pattern": "solid",
+      "possible_aesthetics": [
+        "smart_casual",
+        "minimal"
+      ],
+      "relative_length": "regular",
+      "relative_volume": "medium",
+      "review_status": "confirmed",
+      "season": "all",
+      "seasonal_suitability": [],
+      "secondary_colors": [],
+      "silhouette": "",
+      "size": "",
+      "sizeSystem": "us",
+      "size_label": null,
+      "size_system": null,
+      "source_filename": "IMG_20261020_091808.jpg",
+      "status": "available",
+      "stretch_appearance": "low",
+      "style": "",
+      "subtype": "",
+      "texture": "smooth",
+      "thumbnail_path": "/media/5880c827264a4fb6827e24dc6bc2db4c.jpg",
+      "type": "button_up_shirt",
+      "uncertain_fields": [
+        "material.primary"
+      ],
+      "visible_details": [
+        "collar",
+        "front button placket",
+        "chest pocket",
+        "short sleeves"
+      ],
+      "visual_attributes": {
+        "pattern": "unknown",
+        "primary_colors": [],
+        "secondary_colors": [],
+        "texture": "",
+        "visible_details": [
+          "collar",
+          "front button placket",
+          "chest pocket",
+          "short sleeves"
+        ]
+      },
+      "visual_evidence": [
+        "button-down construction",
+        "collar",
+        "classic white fabric"
+      ],
+      "visual_weight_estimate": null
+    },
+    {
+      "aesthetic": "",
+      "brand": "",
+      "category": "accessory",
+      "color": "multicolor",
+      "color_code": null,
+      "confidence": 0.9,
+      "construction": {
+        "closure": null,
+        "layering_role": "outer_layer",
+        "length_style": "long",
+        "neckline_or_collar": null,
+        "sleeve_type": null,
+        "structure": "unstructured"
+      },
+      "fit": "",
+      "fit_and_proportions": {
+        "apparent_fit": "",
+        "optional_measurements": {},
+        "relative_length": "",
+        "relative_volume": "",
+        "silhouette": ""
+      },
+      "formality": 0.3,
+      "formality_estimate": null,
+      "functional_tags": [],
+      "graphic_or_print": null,
+      "hex": "#d9d9d9",
+      "id": "item_29",
+      "image_issues": [
+        "poor_lighting"
+      ],
+      "image_path": "/media/f947beb20ae34bd49bd306e21b9df343.jpg",
+      "material": "wool",
+      "measurements": null,
+      "name": "Green and Black Plaid Winter Scarf",
+      "pattern": "plaid",
+      "possible_aesthetics": [
+        "grunge",
+        "preppy",
+        "vintage"
+      ],
+      "relative_length": "long",
+      "relative_volume": "medium",
+      "review_status": "confirmed",
+      "season": "all",
+      "seasonal_suitability": [],
+      "secondary_colors": [
+        "green",
+        "black",
+        "white"
+      ],
+      "silhouette": "",
+      "size": "",
+      "sizeSystem": "us",
+      "size_label": null,
+      "size_system": null,
+      "source_filename": "IMG_20261020_085815.jpg",
+      "status": "unavailable",
+      "stretch_appearance": "moderate",
+      "style": "",
+      "subtype": "",
+      "texture": "fuzzy",
+      "thumbnail_path": "/media/f947beb20ae34bd49bd306e21b9df343.jpg",
+      "type": "scarf",
+      "uncertain_fields": [
+        "material.primary"
+      ],
+      "visible_details": [
+        "fringed ends",
+        "reversible dual-pattern design (black/white grid on one side, green/black tartan plaid on the other)"
+      ],
+      "visual_attributes": {
+        "pattern": "unknown",
+        "primary_colors": [],
+        "secondary_colors": [],
+        "texture": "",
+        "visible_details": [
+          "fringed ends",
+          "reversible dual-pattern design (black/white grid on one side, green/black tartan plaid on the other)"
+        ]
+      },
+      "visual_evidence": [
+        "tartan plaid and grid patterns",
+        "fringed hem",
+        "woven wool-like texture"
+      ],
+      "visual_weight_estimate": null
+    },
+    {
+      "aesthetic": "",
+      "brand": "",
+      "category": "bottom",
+      "color": "black",
+      "color_code": null,
+      "confidence": 0.9,
+      "construction": {
+        "closure": "drawstring",
+        "layering_role": "standalone",
+        "length_style": "short",
+        "neckline_or_collar": null,
+        "sleeve_type": null,
+        "structure": "unstructured"
+      },
+      "fit": "relaxed",
+      "fit_and_proportions": {
+        "apparent_fit": "relaxed",
+        "optional_measurements": {},
+        "relative_length": "",
+        "relative_volume": "",
+        "silhouette": ""
+      },
+      "formality": 0,
+      "formality_estimate": null,
+      "functional_tags": [],
+      "graphic_or_print": null,
+      "hex": "#d9d9d9",
+      "id": "item_30",
+      "image_issues": [
+        "garment_folded"
+      ],
+      "image_path": "/media/5fb8fc4bc83d408a955bee5811ef87f9.jpg",
+      "material": "polyester",
+      "measurements": null,
+      "name": "Black Athletic Shorts with White Drawstring",
+      "pattern": "solid",
+      "possible_aesthetics": [
+        "athletic",
+        "streetwear"
+      ],
+      "relative_length": "short",
+      "relative_volume": "medium",
+      "review_status": "confirmed",
+      "season": "all",
+      "seasonal_suitability": [],
+      "secondary_colors": [
+        "white"
+      ],
+      "silhouette": "",
+      "size": "",
+      "sizeSystem": "us",
+      "size_label": null,
+      "size_system": null,
+      "source_filename": "IMG_20261021_165606.jpg",
+      "status": "unavailable",
+      "stretch_appearance": "moderate",
+      "style": "",
+      "subtype": "",
+      "texture": "mesh",
+      "thumbnail_path": "/media/5fb8fc4bc83d408a955bee5811ef87f9.jpg",
+      "type": "shorts",
+      "uncertain_fields": [
+        "material.primary"
+      ],
+      "visible_details": [
+        "white drawstring waistband",
+        "elastic waist"
+      ],
+      "visual_attributes": {
+        "pattern": "unknown",
+        "primary_colors": [],
+        "secondary_colors": [],
+        "texture": "",
+        "visible_details": [
+          "white drawstring waistband",
+          "elastic waist"
+        ]
+      },
+      "visual_evidence": [
+        "mesh construction",
+        "athletic shorts silhouette",
+        "drawstring waist"
+      ],
+      "visual_weight_estimate": null
+    },
+    {
+      "aesthetic": "",
+      "brand": "Crocs",
+      "category": "shoe",
+      "color": "blue",
+      "confidence": null,
+      "fit": "regular",
+      "fit_and_proportions": {
+        "apparent_fit": "regular",
+        "optional_measurements": {},
+        "relative_length": "",
+        "relative_volume": "",
+        "silhouette": ""
+      },
+      "formality": null,
+      "formality_estimate": null,
+      "functional_tags": [],
+      "hex": "#d9d9d9",
+      "id": "g-1792991138042",
+      "image_path": null,
+      "material": "unknown",
+      "name": "Navy-dark blue crocs",
+      "pattern": "unknown",
+      "review_status": "confirmed",
+      "season": "all",
+      "seasonal_suitability": [],
+      "silhouette": "",
+      "size": "XL",
+      "sizeSystem": "us",
+      "source_filename": null,
+      "status": "available",
+      "style": "minimal",
+      "subtype": "sleek",
+      "thumbnail_path": null,
+      "type": "sandals",
+      "visual_attributes": {
+        "pattern": "unknown",
+        "primary_colors": [
+          "blue"
+        ],
+        "secondary_colors": [],
+        "texture": "",
+        "visible_details": ""
+      },
+      "visual_weight_estimate": null
+    },
+    {
+      "aesthetic": "",
+      "brand": "",
+      "category": "bottom",
+      "color": "black",
+      "confidence": null,
+      "fit": "regular",
+      "fit_and_proportions": {
+        "apparent_fit": "regular",
+        "optional_measurements": {},
+        "relative_length": "",
+        "relative_volume": "",
+        "silhouette": ""
+      },
+      "formality": null,
+      "formality_estimate": 0,
+      "functional_tags": [],
+      "hex": "#d9d9d9",
+      "id": "g-1793019876930",
+      "image_path": null,
+      "material": "unknown",
+      "name": "Black Graphic Athletic Shorts with Lettering",
+      "pattern": "unknown",
+      "review_status": "confirmed",
+      "season": "all",
+      "seasonal_suitability": [],
+      "silhouette": "",
+      "size": "XL",
+      "sizeSystem": "us",
+      "source_filename": null,
+      "status": "unavailable",
+      "style": "street",
+      "subtype": "wide-leg",
+      "thumbnail_path": null,
+      "type": "short",
+      "visual_attributes": {
+        "pattern": "unknown",
+        "primary_colors": [
+          "black"
+        ],
+        "secondary_colors": [],
+        "texture": "",
+        "visible_details": ""
+      },
+      "visual_weight_estimate": 0.5
+    },
+    {
+      "aesthetic": "",
+      "brand": "",
+      "category": "top",
+      "color": "black",
+      "confidence": null,
+      "fit": "relaxed",
+      "fit_and_proportions": {
+        "apparent_fit": "relaxed",
+        "optional_measurements": {},
+        "relative_length": "",
+        "relative_volume": "",
+        "silhouette": ""
+      },
+      "formality": null,
+      "formality_estimate": 0.2,
+      "functional_tags": [],
+      "hex": "#d9d9d9",
+      "id": "g-1793020123123",
+      "image_path": null,
+      "material": "Cotton",
+      "name": "Black and White Vertical Striped Short-Sleeve Button-Up Shirt",
+      "pattern": "Striped",
+      "review_status": "confirmed",
+      "season": "all",
+      "seasonal_suitability": [],
+      "silhouette": "",
+      "size": "XL",
+      "sizeSystem": "us",
+      "source_filename": null,
+      "status": "unavailable",
+      "style": "minimal",
+      "subtype": "basic",
+      "thumbnail_path": null,
+      "type": "shirt",
+      "visual_attributes": {
+        "pattern": "unknown",
+        "primary_colors": [
+          "black"
+        ],
+        "secondary_colors": [],
+        "texture": "",
+        "visible_details": ""
+      },
+      "visual_weight_estimate": 1
+    },
+    {
+      "aesthetic": "",
+      "brand": "",
+      "category": "top",
+      "color": "black",
+      "confidence": null,
+      "fit": "regular",
+      "fit_and_proportions": {
+        "apparent_fit": "regular",
+        "optional_measurements": {},
+        "relative_length": "",
+        "relative_volume": "",
+        "silhouette": ""
+      },
+      "formality": null,
+      "formality_estimate": 0.1,
+      "functional_tags": [],
+      "hex": "#d9d9d9",
+      "id": "g-1793020459895",
+      "image_path": null,
+      "material": "unknown",
+      "name": "Black Credit Typography Graphic T-Shirt",
+      "pattern": "Graphic",
+      "review_status": "confirmed",
+      "season": "all",
+      "seasonal_suitability": [],
+      "silhouette": "",
+      "size": "XL",
+      "sizeSystem": "us",
+      "source_filename": null,
+      "status": "available",
+      "style": "minimal",
+      "subtype": "basic",
+      "thumbnail_path": null,
+      "type": "tee",
+      "visual_attributes": {
+        "pattern": "unknown",
+        "primary_colors": [
+          "black"
+        ],
+        "secondary_colors": [],
+        "texture": "",
+        "visible_details": ""
+      },
+      "visual_weight_estimate": 0.5
+    },
+    {
+      "aesthetic": "",
+      "brand": "",
+      "category": "top",
+      "color": "ivory",
+      "confidence": null,
+      "fit": "",
+      "fit_and_proportions": {
+        "apparent_fit": "",
+        "optional_measurements": {},
+        "relative_length": "",
+        "relative_volume": "",
+        "silhouette": ""
+      },
+      "formality": null,
+      "formality_estimate": 0.2,
+      "functional_tags": [],
+      "hex": "#d9d9d9",
+      "id": "g-1793021411108",
+      "image_path": null,
+      "material": "Cotton ",
+      "name": "Cream and Red Geometric Pattern Button-Up Shirt",
+      "pattern": "Geometric ",
+      "review_status": "confirmed",
+      "season": "all",
+      "seasonal_suitability": [],
+      "silhouette": "",
+      "size": "",
+      "sizeSystem": "us",
+      "source_filename": null,
+      "status": "available",
+      "style": "",
+      "subtype": "basic",
+      "thumbnail_path": null,
+      "type": "shirt",
+      "visual_attributes": {
+        "pattern": "unknown",
+        "primary_colors": [
+          "ivory"
+        ],
+        "secondary_colors": [],
+        "texture": "",
+        "visible_details": ""
+      },
+      "visual_weight_estimate": 0.8
+    },
+    {
+      "aesthetic": "Classic ",
+      "brand": "",
+      "category": "bottom",
+      "color": "black",
+      "confidence": null,
+      "fit": "relaxed",
+      "fit_and_proportions": {
+        "apparent_fit": "relaxed",
+        "optional_measurements": {},
+        "relative_length": "",
+        "relative_volume": "",
+        "silhouette": ""
+      },
+      "formality": null,
+      "formality_estimate": 1,
+      "functional_tags": [],
+      "hex": "#d9d9d9",
+      "id": "g-1793029557200",
+      "image_path": null,
+      "material": "unknown",
+      "name": "Black relaxed trousers ",
+      "pattern": "unknown",
+      "review_status": "confirmed",
+      "season": "all",
+      "seasonal_suitability": [],
+      "silhouette": "",
+      "size": "XL",
+      "sizeSystem": "us",
+      "source_filename": null,
+      "status": "available",
+      "style": "classic",
+      "subtype": "wide-leg",
+      "thumbnail_path": null,
+      "type": "trouser",
+      "visual_attributes": {
+        "pattern": "unknown",
+        "primary_colors": [
+          "black"
+        ],
+        "secondary_colors": [],
+        "texture": "",
+        "visible_details": ""
+      },
+      "visual_weight_estimate": 0.3
+    }
+  ]
+}

@@ -4,12 +4,21 @@ import { clamp01, getFeatures, lc, mean, round } from "./garmentFeatures.js";
 
 const LOUD = new Set(["red", "orange", "yellow", "pink", "purple", "mustard", "terracotta", "teal"]);
 const FORMAL_SHOE = /oxford|derby|loafer|brogue|monk|dress shoe/;
-const CASUAL_SHOE = /sneaker|trainer|slide|sandal|flip|running|crocs/;
+const CASUAL_SHOE = /sneaker|trainer|slide|sandal|flip|running|croc/;
+// Rubber clogs and slides read as beachwear sooner than leather sandals do.
+const RUBBER_SHOE = /croc|slide|flip/;
 
 // A "statement piece" is anything that draws the eye: a loud colour or a bold pattern.
-function isStatement(f) {
+const NEUTRAL = new Set(["black", "white", "grey", "charcoal", "navy", "ivory", "cream", "beige", "brown"]);
+const rawText = (item) => lc(`${item.name} ${item.pattern} ${item.graphic_or_print || ""}`);
+const isGraphic = (item) => /graphic|logo|typography|lettering/.test(rawText(item));
+const TRADITIONAL = /tunic|african|ankara|kaftan|agbada|traditional|dashiki/;
+
+function isStatement(f, item) {
   const loud = f.colors?.some((c) => LOUD.has(c.name));
-  const bold = ["print", "floral", "checked"].includes(f.pattern);
+  // A graphic on a plain dark or neutral base (a black logo tee) is quiet; it only competes with another graphic.
+  const quietGraphic = item && isGraphic(item) && NEUTRAL.has(f.colors?.[0]?.name);
+  const bold = !quietGraphic && ["print", "floral", "checked"].includes(f.pattern);
   return f.family !== "accessory" && (loud || bold);
 }
 
@@ -29,7 +38,9 @@ export function craftDetail(outfit) {
   const checks = [];
 
   // One statement at a time: two loud things compete, three look chaotic.
-  const statements = feats.filter(isStatement).length;
+  const statements = feats.filter((f, i) => isStatement(f, outfit[i])).length;
+  const graphics = outfit.filter(isGraphic).length;
+  if (graphics >= 2) checks.push({ id: "graphics", score: 0.5, good: false, text: "two graphic pieces compete" });
   checks.push({
     id: "statement",
     score: statements <= 1 ? 1 : statements === 2 ? 0.6 : 0.25,
@@ -46,10 +57,19 @@ export function craftDetail(outfit) {
     // Dressy outfit in sneakers, or lounge outfit in dress shoes, looks like a mistake.
     let score = 1;
     let note = null;
-    if (CASUAL_SHOE.test(text) && avgFormality > 0.65) { score = 0.4; note = "sneakers or sandals undercut a dressy outfit"; }
+    if (CASUAL_SHOE.test(text) && avgFormality > (RUBBER_SHOE.test(text) ? 0.45 : 0.65)) { score = 0.4; note = "sneakers or sandals undercut a dressy outfit"; }
     else if (FORMAL_SHOE.test(text) && avgFormality < 0.25) { score = 0.5; note = "dress shoes feel out of place with something this relaxed"; }
     else if (FORMAL_SHOE.test(text) && avgFormality >= 0.45) note = "shoes match the dressiness";
     checks.push({ id: "shoe-formality", score, good: score >= 0.9, text: note });
+  }
+
+  // Sportswear next to dress pieces (athletic polo with trousers, dress shirt with sweatpants) mixes two dress codes.
+  const topF = feats.find((f) => f.family === "top");
+  const botF = feats.find((f) => f.family === "bottom");
+  const topItem = outfit[feats.indexOf(topF)];
+  if (topF && botF && topF.formality != null && botF.formality != null && !TRADITIONAL.test(rawText(topItem) + " " + lc(topItem.type))) {
+    const spread = Math.abs(topF.formality - botF.formality);
+    checks.push({ id: "dress-code", score: clamp01(1 - Math.max(0, spread - 0.25) / 0.25), good: spread <= 0.3, text: spread <= 0.3 ? null : "the top and bottom are from different dress codes" });
   }
 
   // For smarter outfits, the shoe should be the darkest thing; a pale shoe under dark trousers breaks the line.
