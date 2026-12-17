@@ -1,0 +1,344 @@
+{
+  "_about": "Hand-judged outfits from Rael's own wardrobe. NOT derived from the engine's scoring rules. Each verdict cites an outside principle. status 'draft' until Rael confirms (yes/no). Availability is ignored: dirty is not bad.",
+  "_judged_from": "garment names and tags in the 2026-12 export (photos were unavailable), so colour/pattern calls rest on those tags.",
+  "body": {
+    "heightCm": 183,
+    "chestCm": 97.8,
+    "waistCm": 82,
+    "shoulderCm": 52,
+    "armToWristCm": 65,
+    "torsoIn": 18,
+    "inseamCm": 81.5,
+    "hipToAnkleCm": 100,
+    "neckCm": 35,
+    "usualTop": "L"
+  },
+  "outfits": [
+    {
+      "id": "H1",
+      "occasion": "home",
+      "pieces": [
+        "item_07",
+        "item_08",
+        "g-1792991138042"
+      ],
+      "verdict": "good",
+      "rule": "one statement piece",
+      "reason": "Burgundy-grey henley and brown sweatpants sit in the same warm family. The cross-print sweatpants are the only loud piece, and crocs are right for home.",
+      "status": "confirmed"
+    },
+    {
+      "id": "H2",
+      "occasion": "home",
+      "pieces": [
+        "g-1793020459895",
+        "item_30",
+        "g-1792991138042"
+      ],
+      "verdict": "good",
+      "rule": "tonal outfit, one graphic",
+      "reason": "Black tee, black shorts, dark crocs. Tonal, and the typography tee is the only graphic.",
+      "status": "confirmed"
+    },
+    {
+      "id": "H3",
+      "occasion": "home",
+      "pieces": [
+        "g-1793020459895",
+        "item_08",
+        "item_10"
+      ],
+      "verdict": "bad",
+      "rule": "one statement piece",
+      "reason": "Graphic tee plus graphic cross-print sweatpants: two things competing for attention.",
+      "status": "confirmed"
+    },
+    {
+      "id": "H4",
+      "occasion": "home",
+      "pieces": [
+        "item_07",
+        "item_08",
+        "item_19"
+      ],
+      "verdict": "bad",
+      "rule": "shoe formality should match the outfit",
+      "reason": "Dress loafers with a henley and sweatpants look like a mistake, not a choice.",
+      "status": "confirmed"
+    },
+    {
+      "id": "H5",
+      "occasion": "home",
+      "pieces": [
+        "item_22",
+        "item_08",
+        "g-1792991138042"
+      ],
+      "verdict": "bad",
+      "rule": "tonal brown vs two graphics",
+      "reason": "Brown Puma tee with brown sweatpants is tonal, which helps, but both carry graphics. Could go either way.",
+      "status": "confirmed"
+    },
+    {
+      "id": "C1",
+      "occasion": "court",
+      "pieces": [
+        "item_12",
+        "item_30",
+        "item_26"
+      ],
+      "verdict": "good",
+      "rule": "sportswear matches sportswear",
+      "reason": "Green athletic polo, black shorts, white sneakers. Functional, clean, one colour accent.",
+      "status": "confirmed"
+    },
+    {
+      "id": "C2",
+      "occasion": "court",
+      "pieces": [
+        "item_15",
+        "item_01",
+        "item_26"
+      ],
+      "verdict": "good",
+      "rule": "black plus one bright accent",
+      "reason": "Black athletic polo with orange shorts and white sneakers. Classic sport pairing, and both pieces are your true L.",
+      "status": "confirmed"
+    },
+    {
+      "id": "C3",
+      "occasion": "court",
+      "pieces": [
+        "g-1793020459895",
+        "item_01",
+        "item_27"
+      ],
+      "verdict": "good",
+      "rule": "black plus one bright accent",
+      "reason": "Black tee, orange shorts, sandals: easy chilling outfit with one bright piece.",
+      "status": "confirmed"
+    },
+    {
+      "id": "C4",
+      "occasion": "court",
+      "pieces": [
+        "item_23",
+        "item_30",
+        "item_26"
+      ],
+      "verdict": "good",
+      "rule": "monochrome with white",
+      "reason": "White henley, black shorts, white sneakers. Simple and sharp.",
+      "status": "confirmed"
+    },
+    {
+      "id": "C5",
+      "occasion": "court",
+      "pieces": [
+        "item_17",
+        "item_01",
+        "item_26"
+      ],
+      "verdict": "bad",
+      "rule": "avoid two competing patterns",
+      "reason": "Navy striped polo with white-striped orange shorts: two stripes fighting.",
+      "status": "confirmed"
+    },
+    {
+      "id": "C6",
+      "occasion": "court",
+      "pieces": [
+        "item_15",
+        "item_30",
+        "item_19"
+      ],
+      "verdict": "bad",
+      "rule": "shoe formality should match the outfit",
+      "reason": "Dress loafers with athletic shorts.",
+      "status": "confirmed"
+    },
+    {
+      "id": "C7",
+      "occasion": "court",
+      "pieces": [
+        "item_02",
+        "item_01",
+        "item_26"
+      ],
+      "verdict": "bad",
+      "rule": "avoid stacking two brights",
+      "reason": "Yellow polo with orange shorts: warm and related, but very loud, and the polo is XL.",
+      "status": "confirmed"
+    },
+    {
+      "id": "F1",
+      "occasion": "everyday",
+      "pieces": [
+        "item_23",
+        "item_25",
+        "item_26"
+      ],
+      "verdict": "good",
+      "rule": "one statement piece",
+      "reason": "Rael's favourite. Tie-dye joggers are the only statement, white henley and sneakers pick up the white in the dye.",
+      "status": "confirmed"
+    },
+    {
+      "id": "F2",
+      "occasion": "everyday",
+      "pieces": [
+        "item_23",
+        "item_25",
+        "item_10"
+      ],
+      "verdict": "good",
+      "rule": "one statement piece",
+      "reason": "Same outfit with black sandals instead of sneakers. Black grounds the blue, still casual.",
+      "status": "confirmed"
+    },
+    {
+      "id": "F3",
+      "occasion": "everyday",
+      "pieces": [
+        "item_03",
+        "item_25",
+        "item_26"
+      ],
+      "verdict": "bad",
+      "rule": "one statement piece",
+      "reason": "Tropical print shirt with tie-dye joggers: two loud patterns.",
+      "status": "confirmed"
+    },
+    {
+      "id": "G1",
+      "occasion": "church",
+      "pieces": [
+        "item_28",
+        "item_04",
+        "item_19"
+      ],
+      "verdict": "good",
+      "rule": "classic neutral combination",
+      "reason": "White shirt, black trousers, black loafers. Cannot go wrong, and you own all three.",
+      "status": "confirmed"
+    },
+    {
+      "id": "G2",
+      "occasion": "church",
+      "pieces": [
+        "item_24",
+        "item_09",
+        "item_19"
+      ],
+      "verdict": "good",
+      "rule": "blue and khaki are a safe pair",
+      "reason": "Light blue shirt with khaki chinos. Black loafers are slightly off (brown is standard) but fine.",
+      "status": "confirmed"
+    },
+    {
+      "id": "G3",
+      "occasion": "church",
+      "pieces": [
+        "item_06",
+        "item_04",
+        "item_19"
+      ],
+      "verdict": "good",
+      "rule": "patterned top, plain dark bottom",
+      "reason": "African print tunic is the statement, black trousers and loafers stay quiet.",
+      "status": "confirmed"
+    },
+    {
+      "id": "G4",
+      "occasion": "church",
+      "pieces": [
+        "item_24",
+        "g-1793029557200",
+        "item_19"
+      ],
+      "verdict": "good",
+      "rule": "plain shirt with dark wide trousers",
+      "reason": "Light blue shirt over black relaxed trousers. Wide-leg trousers suit your long legs.",
+      "status": "confirmed"
+    },
+    {
+      "id": "G5",
+      "occasion": "church",
+      "pieces": [
+        "item_14",
+        "item_20",
+        "item_19"
+      ],
+      "verdict": "good",
+      "rule": "neutral colours",
+      "reason": "Cream-and-brown shirt with black jeans and loafers. Neutral palette, smart enough.",
+      "status": "confirmed"
+    },
+    {
+      "id": "G6",
+      "occasion": "church",
+      "pieces": [
+        "item_28",
+        "item_20",
+        "item_27"
+      ],
+      "verdict": "good",
+      "rule": "dress down, keep it clean",
+      "reason": "White shirt, black jeans, black sandals. Casual but tidy.",
+      "status": "confirmed"
+    },
+    {
+      "id": "G7",
+      "occasion": "church",
+      "pieces": [
+        "item_28",
+        "item_08",
+        "item_19"
+      ],
+      "verdict": "bad",
+      "rule": "formality should match across the outfit",
+      "reason": "Dress shirt and loafers with graphic sweatpants.",
+      "status": "confirmed"
+    },
+    {
+      "id": "G8",
+      "occasion": "church",
+      "pieces": [
+        "item_24",
+        "item_09",
+        "g-1792991138042"
+      ],
+      "verdict": "bad",
+      "rule": "shoe formality should match the outfit",
+      "reason": "Crocs with a dress shirt and chinos. The shoes undo the outfit.",
+      "status": "confirmed"
+    },
+    {
+      "id": "G9",
+      "occasion": "church",
+      "pieces": [
+        "item_12",
+        "item_04",
+        "item_19"
+      ],
+      "verdict": "bad",
+      "rule": "sportswear with dress pieces",
+      "reason": "Athletic polo with trousers and loafers mixes two dress codes.",
+      "status": "confirmed"
+    },
+    {
+      "id": "G10",
+      "occasion": "church",
+      "pieces": [
+        "item_03",
+        "item_04",
+        "item_19"
+      ],
+      "verdict": "bad",
+      "rule": "one statement piece, but tropical print is casual",
+      "reason": "Statement print shirt on plain dark trousers, but the shirt reads beach, not church.",
+      "status": "confirmed"
+    }
+  ],
+  "_status": "All verdicts confirmed by Rael (2026-12-16/17). The three formerly disputed outfits (H5, C7, G10) were rejected by him, so they are now bad."
+}

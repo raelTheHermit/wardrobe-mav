@@ -1,5 +1,6 @@
 // All tunable numbers for the recommendation engine live here.
 export const scoringConfig = {
+  craftPenalty: 0.5, // points removed per 1.0 that the worst craft check falls below 0.8
   // Factors that have no data for a given outfit (no history, no profile, no aesthetic chosen)
   // are dropped and the remaining weights are renormalized, so the final score is always 0..1.
   mainWeights: {
@@ -64,8 +65,8 @@ export const scoringConfig = {
       tags: ["evening", "smart_casual", "weekend"],
     },
     event: {
-      formality: 0.75,
-      tolerance: 0.25,
+      formality: 0.55, // church and events: smart-casual is the target, not formal wear
+      tolerance: 0.35,
       weather: null,
       tags: ["formal", "smart_casual", "evening"],
     },

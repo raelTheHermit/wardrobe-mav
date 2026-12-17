@@ -70,10 +70,14 @@ export function rankOutfit(
   const weights = Object.fromEntries(
     active.map((key) => [key, round(all[key] / activeTotal, 4)]),
   );
-  const score = active.reduce(
+  let score = active.reduce(
     (sum, key) => sum + values[key] * weights[key],
     0,
   );
+  // A clear craft mistake (loafers with gym shorts, crocs with a dress shirt) is not averaged away:
+  // it takes points off directly, in proportion to how bad the worst check is.
+  const worstCraft = craft?.checks?.length ? Math.min(...craft.checks.map((c) => c.score)) : 1;
+  if (worstCraft < 0.8) score -= scoringConfig.craftPenalty * (0.8 - worstCraft);
 
   return {
     score: round(clamp01(score)),
