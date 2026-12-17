@@ -10,14 +10,14 @@ Hand-judged outfits from the real wardrobe. They are **not** derived from the en
 | H2 | home | Black Credit Typography Graphic T-Shirt + Black Athletic Shorts with White Drawstring + Navy-dark blue crocs | **good** | tonal outfit, one graphic | Black tee, black shorts, dark crocs. Tonal, and the typography tee is the only graphic. | |
 | H3 | home | Black Credit Typography Graphic T-Shirt + Brown and Beige Cross-Print Sweatpants + Black Double-Buckle Cork Sandals | **bad** | one statement piece | Graphic tee plus graphic cross-print sweatpants: two things competing for attention. | |
 | H4 | home | Dark Grey and Burgundy Henley T-Shirt + Brown and Beige Cross-Print Sweatpants + Black Leather Penny Loafers | **bad** | shoe formality should match the outfit | Dress loafers with a henley and sweatpants look like a mistake, not a choice. | |
-| H5 | home | Brown Puma Graphic T-Shirt + Brown and Beige Cross-Print Sweatpants + Navy-dark blue crocs | **disputed** | tonal brown vs two graphics | Brown Puma tee with brown sweatpants is tonal, which helps, but both carry graphics. Could go either way. | |
+| H5 | home | Brown Puma Graphic T-Shirt + Brown and Beige Cross-Print Sweatpants + Navy-dark blue crocs | **bad** | tonal brown vs two graphics | Brown Puma tee with brown sweatpants is tonal, which helps, but both carry graphics. Could go either way. | |
 | C1 | court | Green Athletic Polo Shirt + Black Athletic Shorts with White Drawstring + White and Black Contrast Sneakers | **good** | sportswear matches sportswear | Green athletic polo, black shorts, white sneakers. Functional, clean, one colour accent. | |
 | C2 | court | Black Athletic Polo Shirt with Logo + Orange Athletic Shorts with White Stripes + White and Black Contrast Sneakers | **good** | black plus one bright accent | Black athletic polo with orange shorts and white sneakers. Classic sport pairing, and both pieces are your true L. | |
 | C3 | court | Black Credit Typography Graphic T-Shirt + Orange Athletic Shorts with White Stripes + Black Cross-Strap Buckle Sandals | **good** | black plus one bright accent | Black tee, orange shorts, sandals: easy chilling outfit with one bright piece. | |
 | C4 | court | White Long-Sleeve Henley Shirt + Black Athletic Shorts with White Drawstring + White and Black Contrast Sneakers | **good** | monochrome with white | White henley, black shorts, white sneakers. Simple and sharp. | |
 | C5 | court | Navy Blue Striped Polo Shirt with White Collar + Orange Athletic Shorts with White Stripes + White and Black Contrast Sneakers | **bad** | avoid two competing patterns | Navy striped polo with white-striped orange shorts: two stripes fighting. | |
 | C6 | court | Black Athletic Polo Shirt with Logo + Black Athletic Shorts with White Drawstring + Black Leather Penny Loafers | **bad** | shoe formality should match the outfit | Dress loafers with athletic shorts. | |
-| C7 | court | Yellow Golden Jubilee Polo Shirt + Orange Athletic Shorts with White Stripes + White and Black Contrast Sneakers | **disputed** | avoid stacking two brights | Yellow polo with orange shorts: warm and related, but very loud, and the polo is XL. | |
+| C7 | court | Yellow Golden Jubilee Polo Shirt + Orange Athletic Shorts with White Stripes + White and Black Contrast Sneakers | **bad** | avoid stacking two brights | Yellow polo with orange shorts: warm and related, but very loud, and the polo is XL. | |
 | F1 | everyday | White Long-Sleeve Henley Shirt + Blue Tie-Dye Cargo Joggers + White and Black Contrast Sneakers | **good** | one statement piece | Rael's favourite. Tie-dye joggers are the only statement, white henley and sneakers pick up the white in the dye. | |
 | F2 | everyday | White Long-Sleeve Henley Shirt + Blue Tie-Dye Cargo Joggers + Black Double-Buckle Cork Sandals | **good** | one statement piece | Same outfit with black sandals instead of sneakers. Black grounds the blue, still casual. | |
 | F3 | everyday | Light Blue Tropical Print Button-Up Shirt + Blue Tie-Dye Cargo Joggers + White and Black Contrast Sneakers | **bad** | one statement piece | Tropical print shirt with tie-dye joggers: two loud patterns. | |
@@ -30,11 +30,11 @@ Hand-judged outfits from the real wardrobe. They are **not** derived from the en
 | G7 | church | White Button-Up Shirt + Brown and Beige Cross-Print Sweatpants + Black Leather Penny Loafers | **bad** | formality should match across the outfit | Dress shirt and loafers with graphic sweatpants. | |
 | G8 | church | Light Blue Button-Up Dress Shirt + Khaki Regular-Fit Chinos + Navy-dark blue crocs | **bad** | shoe formality should match the outfit | Crocs with a dress shirt and chinos. The shoes undo the outfit. | |
 | G9 | church | Green Athletic Polo Shirt + Black Straight-Leg Trousers + Black Leather Penny Loafers | **bad** | sportswear with dress pieces | Athletic polo with trousers and loafers mixes two dress codes. | |
-| G10 | church | Light Blue Tropical Print Button-Up Shirt + Black Straight-Leg Trousers + Black Leather Penny Loafers | **disputed** | one statement piece, but tropical print is casual | Statement print shirt on plain dark trousers, but the shirt reads beach, not church. | |
+| G10 | church | Light Blue Tropical Print Button-Up Shirt + Black Straight-Leg Trousers + Black Leather Penny Loafers | **bad** | one statement piece, but tropical print is casual | Statement print shirt on plain dark trousers, but the shirt reads beach, not church. | |
 
 ## Status
 
-Good/bad verdicts were confirmed by Rael on 2026-12-16. The three disputed outfits (H5, C7, G10) are not asserted.
+All verdicts confirmed by Rael. He rejected the three formerly disputed outfits (H5, C7, G10), so they now count as bad.
 
 ## The test (`frontend/src/tests/golden.test.js`)
 

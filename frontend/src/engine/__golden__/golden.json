@@ -74,10 +74,10 @@
         "item_08",
         "g-1792991138042"
       ],
-      "verdict": "disputed",
+      "verdict": "bad",
       "rule": "tonal brown vs two graphics",
       "reason": "Brown Puma tee with brown sweatpants is tonal, which helps, but both carry graphics. Could go either way.",
-      "status": "open"
+      "status": "confirmed"
     },
     {
       "id": "C1",
@@ -165,10 +165,10 @@
         "item_01",
         "item_26"
       ],
-      "verdict": "disputed",
+      "verdict": "bad",
       "rule": "avoid stacking two brights",
       "reason": "Yellow polo with orange shorts: warm and related, but very loud, and the polo is XL.",
-      "status": "open"
+      "status": "confirmed"
     },
     {
       "id": "F1",
@@ -334,11 +334,11 @@
         "item_04",
         "item_19"
       ],
-      "verdict": "disputed",
+      "verdict": "bad",
       "rule": "one statement piece, but tropical print is casual",
       "reason": "Statement print shirt on plain dark trousers, but the shirt reads beach, not church.",
-      "status": "open"
+      "status": "confirmed"
     }
   ],
-  "_status": "good/bad verdicts confirmed by Rael on 2026-12-16 ('I agree'); disputed ones (H5, C7, G10) are still open and are not asserted by the test."
+  "_status": "All verdicts confirmed by Rael (2026-12-16/17). The three formerly disputed outfits (H5, C7, G10) were rejected by him, so they are now bad."
 }
