@@ -110,7 +110,7 @@ function buildMeasurements(draft) {
   if (inseam) out.inseamCm = Math.round(inseam * (inch ? 2.54 : 1) * 10) / 10
   if (sleeve) out.sleeveCm = Math.round(sleeve * (inch ? 2.54 : 1) * 10) / 10
   if (collar) out.collarIn = Math.round((inch ? collar : collar / 2.54) * 100) / 100
-  return Object.keys(out).length ? out : undefined
+  return out // an empty object on purpose: the backend merges extras, so {} is how a cleared field is saved
 }
 
 function measureInputsFrom(garment) {
