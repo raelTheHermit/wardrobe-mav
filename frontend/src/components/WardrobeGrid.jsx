@@ -1,6 +1,6 @@
 import GarmentCard from './GarmentCard.jsx'
 
-export default function WardrobeGrid({ garments, onSelect, onEdit, onToggleAvailability, onDelete }) {
+export default function WardrobeGrid({ garments, profile, onEdit, onToggleAvailability, onDelete }) {
   if (!garments.length) {
     return (
       <div className="card py-12 text-center">
@@ -11,16 +11,9 @@ export default function WardrobeGrid({ garments, onSelect, onEdit, onToggleAvail
   }
 
   return (
-    <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3 xl:grid-cols-4">
+    <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4 xl:grid-cols-5">
       {garments.map((garment) => (
-        <GarmentCard
-          key={garment.id}
-          garment={garment}
-          onSelect={onSelect}
-          onEdit={onEdit}
-          onToggleAvailability={onToggleAvailability}
-          onDelete={onDelete}
-        />
+        <GarmentCard key={garment.id} garment={garment} profile={profile} onEdit={onEdit} onToggleAvailability={onToggleAvailability} onDelete={onDelete} />
       ))}
     </div>
   )

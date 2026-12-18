@@ -3,6 +3,9 @@ import WardrobeGrid from '../components/WardrobeGrid.jsx'
 import PageHeader from '../components/PageHeader.jsx'
 import { wardrobeApi } from '../utils/api.js'
 import { snapToPalette } from '../utils/colorSnap.js'
+import { readPhotoColors } from '../utils/photoColor.js'
+import { familyOf } from '../engine/garmentFeatures.js'
+import { worthAdding } from '../engine/gaps.js'
 
 const COLOR_OPTIONS = [
   { value: 'unknown', label: 'Not specified', hex: '#e8e2dc' },
@@ -92,10 +95,33 @@ const blankDraft = {
   attributes: { formality_estimate: null, visual_weight_estimate: null, seasonal_suitability: [], functional_tags: [] },
   fit_and_proportions: { apparent_fit: '', silhouette: '', relative_volume: '', relative_length: '' },
   fit_check: { feel: '', hem: '' },
+  measureUnit: 'cm',
+  measureInputs: { inseam: '', sleeve: '', collar: '' },
+}
+
+// Optional garment measurements: the form takes cm or inches, the engine stores cm (collar in inches).
+function buildMeasurements(draft) {
+  const toNumber = (v) => { const n = Number(v); return Number.isFinite(n) && n > 0 ? n : null }
+  const inch = draft.measureUnit === 'in'
+  const inseam = toNumber(draft.measureInputs?.inseam)
+  const sleeve = toNumber(draft.measureInputs?.sleeve)
+  const collar = toNumber(draft.measureInputs?.collar)
+  const out = {}
+  if (inseam) out.inseamCm = Math.round(inseam * (inch ? 2.54 : 1) * 10) / 10
+  if (sleeve) out.sleeveCm = Math.round(sleeve * (inch ? 2.54 : 1) * 10) / 10
+  if (collar) out.collarIn = Math.round((inch ? collar : collar / 2.54) * 100) / 100
+  return out // an empty object on purpose: the backend merges extras, so {} is how a cleared field is saved
+}
+
+function measureInputsFrom(garment) {
+  const m = garment?.measurements || {}
+  const r = (v) => (v ? String(Math.round(v * 10) / 10) : '')
+  return { inseam: r(m.inseamCm), sleeve: r(m.sleeveCm), collar: r(m.collarIn ? m.collarIn * 2.54 : null) }
 }
 
 function buildGarmentFromDraft(draft) {
   return {
+    measurements: buildMeasurements(draft),
     id: draft.id || `g-${Date.now()}`,
     name: draft.name || 'Untitled garment',
     category: draft.category || 'top',
@@ -138,6 +164,9 @@ function buildGarmentFromDraft(draft) {
   }
 }
 
+const TABS = [['all', 'All'], ['top', 'Tops'], ['bottom', 'Bottoms'], ['shoe', 'Shoes'], ['other', 'Layers & more']]
+const tabOf = (family) => (family === 'top' || family === 'onepiece' ? 'top' : family === 'bottom' ? 'bottom' : family === 'footwear' ? 'shoe' : 'other')
+
 function Field({ label, children, className = '' }) {
   return (
     <label className={`field ${className}`}>
@@ -147,7 +176,7 @@ function Field({ label, children, className = '' }) {
   )
 }
 
-export default function Wardrobe({ garments, onSelectGarment, onAddGarment, onUpdateGarment, onImageUpdate, onDeleteGarment, onToggleGarmentAvailability, onExportWardrobe, onImportWardrobe }) {
+export default function Wardrobe({ garments, profile, onSelectGarment, onAddGarment, onUpdateGarment, onImageUpdate, onDeleteGarment, onToggleGarmentAvailability, onExportWardrobe, onImportWardrobe }) {
   const [isFormOpen, setIsFormOpen] = useState(false)
   const [mode, setMode] = useState('quick')
   const [draft, setDraft] = useState(blankDraft)
@@ -156,6 +185,7 @@ export default function Wardrobe({ garments, onSelectGarment, onAddGarment, onUp
   const [categoryFilter, setCategoryFilter] = useState('all')
   const [editingId, setEditingId] = useState(null)
   const [imageFile, setImageFile] = useState(null)
+  const [photoColors, setPhotoColors] = useState([])
   const [formError, setFormError] = useState('')
   const [isSaving, setIsSaving] = useState(false)
 
@@ -163,16 +193,19 @@ export default function Wardrobe({ garments, onSelectGarment, onAddGarment, onUp
     return garments.filter((garment) => {
       const matchesSearch = !search || garment.name?.toLowerCase().includes(search.toLowerCase())
       const matchesStatus = statusFilter === 'all' || garment.status === statusFilter
-      const matchesCategory = categoryFilter === 'all' || garment.category === categoryFilter ||
-        (categoryFilter === 'shoe' && garment.category === 'footwear')
+      const family = familyOf(garment)
+      const matchesCategory = categoryFilter === 'all' || tabOf(family) === categoryFilter
       return matchesSearch && matchesStatus && matchesCategory
     })
   }, [categoryFilter, garments, search, statusFilter])
 
+  const washCount = useMemo(() => garments.filter((g) => g.status === 'unavailable').length, [garments])
+  const gap = useMemo(() => worthAdding(garments, profile), [garments, profile])
+
   const closeForm = useCallback(() => {
     setIsFormOpen(false)
     setEditingId(null)
-    setImageFile(null)
+    setImageFile(null); setPhotoColors([])
     setDraft(blankDraft)
     setFormError('')
   }, [])
@@ -194,7 +227,7 @@ export default function Wardrobe({ garments, onSelectGarment, onAddGarment, onUp
   const openNew = () => {
     setDraft(blankDraft)
     setEditingId(null)
-    setImageFile(null)
+    setImageFile(null); setPhotoColors([])
     setMode('quick')
     setFormError('')
     setIsFormOpen(true)
@@ -221,7 +254,7 @@ export default function Wardrobe({ garments, onSelectGarment, onAddGarment, onUp
         } catch {
           setEditingId(saved.id)
           setDraft({ ...draft, id: saved.id })
-          setImageFile(null)
+          setImageFile(null); setPhotoColors([])
           setFormError('The garment was saved, but its photo could not upload. Reconnect and choose the photo again.')
           return
         }
@@ -255,6 +288,20 @@ export default function Wardrobe({ garments, onSelectGarment, onAddGarment, onUp
   }
   // The engine's colour rules are keyed by name, so a picked hex is snapped to the closest named colour.
   const handleColorPick = (hex) => applyColor(snapToPalette(hex)?.name || 'unknown', hex)
+  // Read colours from the chosen photo (plain pixel maths, nothing leaves the device). The top one fills
+  // the colour only if none is set yet; the rest are offered as one-tap choices.
+  const handlePhoto = async (file) => {
+    setImageFile(file || null)
+    setPhotoColors([])
+    if (!file) return
+    try {
+      const found = await readPhotoColors(file)
+      setPhotoColors(found)
+      setDraft((current) => (current.hex && current.hex !== '#d9d9d9' ? current : found[0] ? { ...current, color: found[0].name, hex: found[0].hex, visual_attributes: { ...current.visual_attributes, primary_colors: [found[0].name] } } : current))
+    } catch {
+      // The photo still uploads; the colour just stays manual.
+    }
+  }
   const setFitCheck = (field, value) => handleDraftChange('fit_check', { ...draft.fit_check, [field]: value })
   const formality = draft.attributes?.formality_estimate ?? ''
   const fitCheckApplies = ['top', 'bottom', 'outerwear'].includes(draft.category)
@@ -274,21 +321,15 @@ export default function Wardrobe({ garments, onSelectGarment, onAddGarment, onUp
         <button type="button" className="btn-primary w-full sm:w-auto" onClick={openNew}>+ Add clothing</button>
       </PageHeader>
 
-      <div className="grid gap-2 rounded-2xl border border-[#e8e2dc] bg-white p-3 shadow-[0_8px_28px_rgba(42,31,35,0.04)] sm:grid-cols-[1fr_160px_160px] sm:p-4">
-        <input className="input" value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search garments" />
-        <select className="input" value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)}>
-          <option value="all">All availability</option>
-          <option value="available">Available</option>
-          <option value="unavailable">Unavailable</option>
-        </select>
-        <select className="input" value={categoryFilter} onChange={(e) => setCategoryFilter(e.target.value)}>
-          <option value="all">All categories</option>
-          <option value="top">Top</option>
-          <option value="bottom">Bottom</option>
-          <option value="outerwear">Outerwear</option>
-          <option value="accessory">Accessory</option>
-          <option value="shoe">Shoe</option>
-        </select>
+      <div className="space-y-3">
+        <input className="input" value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search garments" aria-label="Search garments" />
+        <div className="hide-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 pb-1" role="group" aria-label="Filter closet">
+          {TABS.map(([id, label]) => (
+            <button key={id} type="button" aria-pressed={categoryFilter === id} onClick={() => setCategoryFilter(id)} className={`min-h-11 shrink-0 rounded-full border px-4 text-sm font-medium ${categoryFilter === id ? 'border-accent bg-accent text-white' : 'border-[#d8d1c6] bg-white text-ink'}`}>{label}</button>
+          ))}
+          <button type="button" aria-pressed={statusFilter === 'unavailable'} onClick={() => setStatusFilter(statusFilter === 'unavailable' ? 'all' : 'unavailable')} className={`min-h-11 shrink-0 rounded-full border px-4 text-sm font-medium ${statusFilter === 'unavailable' ? 'border-accent bg-accent text-white' : 'border-[#d8d1c6] bg-white text-ink'}`}>In the wash ({washCount})</button>
+        </div>
+        <p className="text-[13px] text-slate-600">Tap a piece to mark it in the wash. The picks skip anything in the wash.</p>
       </div>
 
       {isFormOpen ? (
@@ -312,7 +353,7 @@ export default function Wardrobe({ garments, onSelectGarment, onAddGarment, onUp
                 <input
                   type="file"
                   accept="image/jpeg,image/png,image/webp,image/avif"
-                  onChange={(e) => setImageFile(e.target.files?.[0] || null)}
+                  onChange={(e) => handlePhoto(e.target.files?.[0] || null)}
                   className="block w-full rounded-xl border border-dashed border-[#d9cec5] bg-[#fbfaf8] p-3 text-sm text-slate-600 file:mr-3 file:min-h-10 file:rounded-lg file:border-0 file:bg-accent-soft file:px-3 file:py-2 file:text-sm file:font-semibold file:text-accent hover:file:bg-[#eadbe0]"
                 />
               </Field>
@@ -341,6 +382,14 @@ export default function Wardrobe({ garments, onSelectGarment, onAddGarment, onUp
                   ))}
                   <span className="text-sm font-medium text-slate-700">{colorLabel}</span>
                 </div>
+                {photoColors.length > 0 && (
+                  <div className="flex flex-wrap items-center gap-2" aria-label="Colours found in your photo">
+                    <span className="text-xs font-normal text-slate-500">From your photo:</span>
+                    {photoColors.map((c) => (
+                      <button type="button" key={c.hex} title={`${c.name} (${Math.round(c.share * 100)}%)`} aria-label={`Use ${c.name} from the photo`} aria-pressed={draft.hex === c.hex} onClick={() => handleColorPick(c.hex)} className={`h-8 w-8 rounded-full border-2 ${draft.hex === c.hex ? 'border-slate-900' : 'border-white shadow-[0_0_0_1px_#e8e2dc]'}`} style={{ background: c.hex }} />
+                    ))}
+                  </div>
+                )}
                 <p className="text-xs font-normal text-slate-500">Pick a swatch, or use the picker for the exact shade. Fitzii matches it to the closest named colour.</p>
               </div>
 
@@ -349,6 +398,30 @@ export default function Wardrobe({ garments, onSelectGarment, onAddGarment, onUp
                   <p className="text-sm font-semibold">How does it fit you? <span className="font-normal text-slate-500">(optional, two taps)</span></p>
                   <ChipRow legend="On your body it feels" options={FEEL_OPTIONS} value={draft.fit_check?.feel} onChange={(value) => setFitCheck('feel', value)} />
                   <ChipRow legend={draft.category === 'bottom' ? 'The hem (length) is' : 'The hem hits'} options={draft.category === 'bottom' ? BOTTOM_HEM_OPTIONS : TOP_HEM_OPTIONS} value={draft.fit_check?.hem} onChange={(value) => setFitCheck('hem', value)} />
+                </div>
+              ) : null}
+
+              {mode === 'detailed' && fitCheckApplies ? (
+                <div className="sm:col-span-2 space-y-3 rounded-xl border border-[#e8e2dc] bg-[#fbfaf8] p-3">
+                  <div className="flex items-center justify-between gap-3">
+                    <p className="text-sm font-semibold">Measurements of this piece <span className="font-normal text-slate-500">(optional)</span></p>
+                    <div className="flex gap-1" role="group" aria-label="Unit">
+                      {['cm', 'in'].map((u) => (
+                        <button key={u} type="button" aria-pressed={draft.measureUnit === u} onClick={() => handleDraftChange('measureUnit', u)} className={`min-h-9 rounded-lg border px-3 text-xs font-medium ${draft.measureUnit === u ? 'border-accent bg-accent text-white' : 'border-[#d8d1c6] bg-white'}`}>{u}</button>
+                      ))}
+                    </div>
+                  </div>
+                  <p className="text-xs text-slate-500">Leave blank to use typical lengths for the size. Fitzii only warns when the gap is clear.</p>
+                  <div className="grid gap-3 sm:grid-cols-2">
+                    {draft.category === 'bottom' ? (
+                      <Field label={`Inseam (${draft.measureUnit})`}><input className="input" type="number" inputMode="decimal" min="0" step="0.1" value={draft.measureInputs?.inseam ?? ''} onChange={(e) => handleDraftChange('measureInputs', { ...draft.measureInputs, inseam: e.target.value })} placeholder={draft.measureUnit === 'cm' ? '81' : '32'} /><span className="text-xs font-normal text-slate-500">Crotch seam to the bottom of the leg.</span></Field>
+                    ) : (
+                      <>
+                        <Field label={`Sleeve length (${draft.measureUnit})`}><input className="input" type="number" inputMode="decimal" min="0" step="0.1" value={draft.measureInputs?.sleeve ?? ''} onChange={(e) => handleDraftChange('measureInputs', { ...draft.measureInputs, sleeve: e.target.value })} placeholder={draft.measureUnit === 'cm' ? '65' : '25.5'} /><span className="text-xs font-normal text-slate-500">Shoulder seam to the cuff. Long sleeves only.</span></Field>
+                        <Field label={`Collar size (${draft.measureUnit})`}><input className="input" type="number" inputMode="decimal" min="0" step="0.1" value={draft.measureInputs?.collar ?? ''} onChange={(e) => handleDraftChange('measureInputs', { ...draft.measureInputs, collar: e.target.value })} placeholder={draft.measureUnit === 'cm' ? '41' : '16'} /><span className="text-xs font-normal text-slate-500">Button-up shirts only. Printed in the neck label.</span></Field>
+                      </>
+                    )}
+                  </div>
                 </div>
               ) : null}
 
@@ -414,7 +487,7 @@ export default function Wardrobe({ garments, onSelectGarment, onAddGarment, onUp
 
       <WardrobeGrid
         garments={visibleGarments}
-        onSelect={onSelectGarment}
+        profile={profile}
         onEdit={(garment) => {
           setEditingId(garment.id)
           setDraft({
@@ -423,6 +496,8 @@ export default function Wardrobe({ garments, onSelectGarment, onAddGarment, onUp
             visual_attributes: garment.visual_attributes || blankDraft.visual_attributes,
             attributes: garment.attributes || blankDraft.attributes,
             fit_and_proportions: garment.fit_and_proportions || blankDraft.fit_and_proportions,
+            measureUnit: 'cm',
+            measureInputs: measureInputsFrom(garment),
           })
           setIsFormOpen(true)
           setMode('detailed')
@@ -430,6 +505,11 @@ export default function Wardrobe({ garments, onSelectGarment, onAddGarment, onUp
         onToggleAvailability={onToggleGarmentAvailability}
         onDelete={onDeleteGarment}
       />
+
+      <div className="rounded-2xl bg-[#e3ede8] p-4 text-sm leading-6 text-ink">
+        <strong className="block">Worth adding</strong>
+        {gap ? gap.text : 'Nothing obvious is missing. Your closet already covers the occasions Fitzii checks.'}
+      </div>
     </section>
   )
 }

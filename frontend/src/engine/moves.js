@@ -12,6 +12,7 @@ import { scoringConfig } from "../data/scoringConfig.js";
 import { estimateEase } from "./fitEstimate.js";
 import { outfitFit } from "./fitEstimate.js";
 import { getFeatures, lc, mean } from "./garmentFeatures.js";
+import { tuckHelpsProportions } from "./body.js";
 
 const F = scoringConfig.fit;
 const NO_TUCK = /hoodie|sweatshirt|sweater|jumper|knit|cardigan|jersey|kaftan|senator|agbada|native|buba|fleece|puffer|jacket|coat/;
@@ -53,7 +54,9 @@ export function bestMoves(outfit, profile) {
   const hemChoices = [{ id: null, adj: { hem: inferredHem(ease, hi) } }];
   if (bottom && TUCKABLE.test(text) && !NO_TUCK.test(text)) {
     const bunch = ease !== null && ease > hi + 14 ? 0.08 : 0;
-    hemChoices.push({ id: "tuck", adj: { hem: 0.95, penalty: bunch } });
+    // Someone who said they have a longer torso or shorter legs gets a small bonus for tucking (it lengthens the leg line).
+    const bonus = tuckHelpsProportions(profile) ? 0.02 : 0;
+    hemChoices.push({ id: "tuck", adj: { hem: 0.95, penalty: bunch - bonus } });
     if (casual) hemChoices.push({ id: "half-tuck", adj: { hem: 0.85, penalty: bunch / 2 } });
   }
   const rollChoices = ease !== null && ease > hi && SLEEVES.test(text) ? [false, true] : [false];

@@ -43,7 +43,7 @@ export function rankOutfit(
     : requestedAesthetic
       ? styleMatchDetail(outfit, requestedAesthetic)
       : null;
-  const craft = craftDetail(outfit);
+  const craft = craftDetail(outfit, profile);
   const personal = personalPreferenceDetail(outfit, preferences, context);
   const hist = noveltyDetail(outfit, history);
   const moveResult = bestMoves(outfit, profile);

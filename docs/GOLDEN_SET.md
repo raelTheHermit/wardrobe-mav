@@ -47,3 +47,7 @@ Inside each occasion (home, court, everyday, church), every good outfit must sco
 - A black logo tee no longer counts as a "loud" piece, but two graphic pieces together do.
 - A clear craft mistake now takes points off directly instead of being averaged into 8% of the score.
 - Fit values were uncalibrated, and the first run used a "regular" fit preference. Rael's real preference is relaxed.
+
+## Body measurements in the engine
+
+The golden profile now includes Rael's neck (13.84 in), so the collar rule is part of what the set checks.

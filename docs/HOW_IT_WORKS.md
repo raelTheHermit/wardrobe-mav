@@ -81,3 +81,20 @@ alternates must share at most one piece with the best pick and each other, so th
 - It does not see a garment's real length, so tuck and hem advice rests on the size label and the optional taps.
 - Custom user rulesets are not built; rules live in code files.
 - Open-layer styling (a shirt worn open over a tee) is not modelled.
+
+## Measurements: typical by default, yours when you give them
+
+The app is for everyone, so no measurement is required. For each number a rule needs, it uses the first of these that exists:
+
+1. the measurement you entered (on you, in Profile, or on the garment, in the add-clothing form under "Measurements of this piece": inseam, sleeve shoulder-seam-to-cuff, collar size),
+2. a typical value for your height (average adult proportions: inseam to ankle is about 44.5% of height, back of neck to wrist about 50%),
+3. a typical value for the garment's size label (neck and sleeve lengths averaged from two retailers' size guides, standard 81 cm trouser length),
+4. nothing: the rule stays silent. It never guesses without a starting point.
+
+Typical numbers are averages, so the rules only flag **clear gaps**: a collar more than 2.5 in roomier than your neck, sleeves more than 5 cm past the wrist (or 4 cm short), trousers more than 5 cm short or 6 cm long. When the number was typical and not measured, the message says so ("check the label").
+
+With no neck measurement the app assumes the neck of the shirt size you said fits you, so a usual-size shirt is never flagged. A measured neck replaces that.
+
+Chest, waist and shoulder measurements do not change the fit score. Fit comes from your usual size, which already reflects how the brands you buy actually fit. A tape against a size chart would be less accurate because brands do not follow charts. Proportion tags you pick (longer torso, shorter legs) give tucking a small bonus.
+
+Known limits: the typical figures are for adult men's sizing; women's proportions and sizing differ, so for them the typical-value rules are less reliable until they enter measurements.

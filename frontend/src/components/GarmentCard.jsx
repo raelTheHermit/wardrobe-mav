@@ -1,55 +1,51 @@
-import { getCategoryLabel, getPrimaryColor, getStyleLabel } from '../utils/garmentHelpers.js'
 import { mediaUrl } from '../utils/api.js'
 import { useResolvedImageSource } from '../utils/imageCache.js'
+import { garmentFit } from '../engine/fitEstimate.js'
 
-export default function GarmentCard({ garment, onSelect, onEdit, onToggleAvailability, onDelete }) {
+const FIT_WORDS = { good: 'Good fit', 'a bit big': 'A little roomy', 'far too big': 'Very roomy', 'a bit small': 'A little snug', 'far too small': 'Too small' }
+
+export function fitNote(garment, profile) {
+  try {
+    const f = garmentFit(garment, profile)
+    return (f && FIT_WORDS[f.verdict]) || null
+  } catch {
+    return null
+  }
+}
+
+// Tap the tile to mark a piece in the wash (unavailable) or bring it back. Edit and Delete sit underneath.
+export default function GarmentCard({ garment, profile, onEdit, onToggleAvailability, onDelete }) {
   const available = (garment.status || 'available') === 'available'
   const imageSrc = useResolvedImageSource(garment.image_path ? mediaUrl(garment.image_path) : null)
+  const swatch = garment.hex && garment.hex !== '#d9d9d9' ? garment.hex : '#e8e2dc'
+  const note = fitNote(garment, profile)
 
   return (
-    <div className="flex flex-col overflow-hidden rounded-[20px] border border-[#e8e2dc] bg-white shadow-[0_8px_22px_rgba(42,31,35,0.045)]">
+    <div className={`flex flex-col overflow-hidden rounded-2xl border border-[#e8e2dc] bg-white transition-opacity ${available ? '' : 'opacity-60'}`}>
       <button
         type="button"
-        onClick={() => onSelect?.(garment)}
+        aria-pressed={available}
+        aria-label={`${garment.name}. ${available ? 'Available. Tap to mark in the wash' : 'In the wash. Tap to bring back'}`}
+        onClick={() => onToggleAvailability?.(garment.id, !available)}
         className="flex flex-1 flex-col text-left focus-visible:outline-2 focus-visible:outline-accent"
       >
         {imageSrc ? (
-          <img
-            src={imageSrc}
-            alt={`${garment.name} garment`}
-            loading="lazy"
-            className="aspect-[4/3] w-full bg-[#f0ece7] object-cover"
-          />
+          <img src={imageSrc} alt="" loading="lazy" className="h-[108px] w-full bg-[#f0ece7] object-cover" />
         ) : (
-          <div className="relative aspect-[4/3] w-full overflow-hidden" style={{ background: `linear-gradient(145deg, ${garment.hex || '#d9d9d9'}, color-mix(in srgb, ${garment.hex || '#d9d9d9'} 68%, #352631))` }} aria-hidden="true"><span className="absolute -right-4 -top-8 h-28 w-28 rounded-full border border-white/30" /><span className="absolute bottom-3 left-3 rounded-full bg-white/75 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-slate-700">{getCategoryLabel(garment.category)}</span></div>
+          <div aria-hidden="true" className="h-[108px] w-full" style={{ background: swatch }} />
         )}
-        <div className="flex flex-1 flex-col gap-1 p-3 sm:p-4">
-          <strong className="line-clamp-2 text-sm leading-snug text-ink sm:text-base">{garment.name}</strong>
-          <small className="line-clamp-1 text-[10px] capitalize text-slate-500 sm:text-xs">{getPrimaryColor(garment)} · {getStyleLabel(garment)}</small>
-          <small
-            className={`mt-1 w-fit rounded-full px-2.5 py-0.5 text-xs font-medium capitalize ${available ? 'bg-emerald-50 text-emerald-700' : 'bg-slate-100 text-slate-500'
-              }`}
-          >
-            {garment.status || 'available'}
-          </small>
+        <div className="flex flex-1 flex-col px-3 pb-3 pt-2.5">
+          <strong className="line-clamp-2 text-sm font-semibold leading-snug text-ink">{garment.name}</strong>
+          <small className="mt-0.5 text-xs text-slate-600">{garment.size ? `Size ${garment.size}` : 'No size yet'}{note ? ` · ${note}` : ''}</small>
+          <small className={`mt-2 text-xs font-semibold ${available ? 'text-accent' : 'text-slate-500'}`}>{available ? 'Available' : 'In the wash'}</small>
         </div>
       </button>
-
-      <div className="flex gap-1.5 border-t border-[#f0ece7] p-2 sm:gap-2 sm:p-3">
-        <button type="button" className="btn-secondary flex-1 !px-2" onClick={() => onEdit?.(garment)}>Edit</button>
+      <div className="flex border-t border-[#f0ece7] text-xs font-medium text-slate-600">
+        <button type="button" className="min-h-11 flex-1" onClick={() => onEdit?.(garment)}>Edit</button>
         <button
           type="button"
-          className="btn-secondary flex-1 !px-2"
-          onClick={() => onToggleAvailability?.(garment.id, !available)}
-        >
-          {available ? 'Hide' : 'Restore'}
-        </button>
-        <button
-          type="button"
-          className="btn-danger !px-3"
-          onClick={() => {
-            if (window.confirm(`Delete ${garment.name}? This cannot be undone.`)) onDelete?.(garment.id)
-          }}
+          className="min-h-11 flex-1 border-l border-[#f0ece7] text-rose-700"
+          onClick={() => { if (window.confirm(`Delete ${garment.name}? This cannot be undone.`)) onDelete?.(garment.id) }}
         >
           Delete
         </button>
