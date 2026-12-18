@@ -3,6 +3,7 @@ import WardrobeGrid from '../components/WardrobeGrid.jsx'
 import PageHeader from '../components/PageHeader.jsx'
 import { wardrobeApi } from '../utils/api.js'
 import { snapToPalette } from '../utils/colorSnap.js'
+import { readPhotoColors } from '../utils/photoColor.js'
 
 const COLOR_OPTIONS = [
   { value: 'unknown', label: 'Not specified', hex: '#e8e2dc' },
@@ -156,6 +157,7 @@ export default function Wardrobe({ garments, onSelectGarment, onAddGarment, onUp
   const [categoryFilter, setCategoryFilter] = useState('all')
   const [editingId, setEditingId] = useState(null)
   const [imageFile, setImageFile] = useState(null)
+  const [photoColors, setPhotoColors] = useState([])
   const [formError, setFormError] = useState('')
   const [isSaving, setIsSaving] = useState(false)
 
@@ -172,7 +174,7 @@ export default function Wardrobe({ garments, onSelectGarment, onAddGarment, onUp
   const closeForm = useCallback(() => {
     setIsFormOpen(false)
     setEditingId(null)
-    setImageFile(null)
+    setImageFile(null); setPhotoColors([])
     setDraft(blankDraft)
     setFormError('')
   }, [])
@@ -194,7 +196,7 @@ export default function Wardrobe({ garments, onSelectGarment, onAddGarment, onUp
   const openNew = () => {
     setDraft(blankDraft)
     setEditingId(null)
-    setImageFile(null)
+    setImageFile(null); setPhotoColors([])
     setMode('quick')
     setFormError('')
     setIsFormOpen(true)
@@ -221,7 +223,7 @@ export default function Wardrobe({ garments, onSelectGarment, onAddGarment, onUp
         } catch {
           setEditingId(saved.id)
           setDraft({ ...draft, id: saved.id })
-          setImageFile(null)
+          setImageFile(null); setPhotoColors([])
           setFormError('The garment was saved, but its photo could not upload. Reconnect and choose the photo again.')
           return
         }
@@ -255,6 +257,20 @@ export default function Wardrobe({ garments, onSelectGarment, onAddGarment, onUp
   }
   // The engine's colour rules are keyed by name, so a picked hex is snapped to the closest named colour.
   const handleColorPick = (hex) => applyColor(snapToPalette(hex)?.name || 'unknown', hex)
+  // Read colours from the chosen photo (plain pixel maths, nothing leaves the device). The top one fills
+  // the colour only if none is set yet; the rest are offered as one-tap choices.
+  const handlePhoto = async (file) => {
+    setImageFile(file || null)
+    setPhotoColors([])
+    if (!file) return
+    try {
+      const found = await readPhotoColors(file)
+      setPhotoColors(found)
+      setDraft((current) => (current.hex && current.hex !== '#d9d9d9' ? current : found[0] ? { ...current, color: found[0].name, hex: found[0].hex, visual_attributes: { ...current.visual_attributes, primary_colors: [found[0].name] } } : current))
+    } catch {
+      // The photo still uploads; the colour just stays manual.
+    }
+  }
   const setFitCheck = (field, value) => handleDraftChange('fit_check', { ...draft.fit_check, [field]: value })
   const formality = draft.attributes?.formality_estimate ?? ''
   const fitCheckApplies = ['top', 'bottom', 'outerwear'].includes(draft.category)
@@ -312,7 +328,7 @@ export default function Wardrobe({ garments, onSelectGarment, onAddGarment, onUp
                 <input
                   type="file"
                   accept="image/jpeg,image/png,image/webp,image/avif"
-                  onChange={(e) => setImageFile(e.target.files?.[0] || null)}
+                  onChange={(e) => handlePhoto(e.target.files?.[0] || null)}
                   className="block w-full rounded-xl border border-dashed border-[#d9cec5] bg-[#fbfaf8] p-3 text-sm text-slate-600 file:mr-3 file:min-h-10 file:rounded-lg file:border-0 file:bg-accent-soft file:px-3 file:py-2 file:text-sm file:font-semibold file:text-accent hover:file:bg-[#eadbe0]"
                 />
               </Field>
@@ -341,6 +357,14 @@ export default function Wardrobe({ garments, onSelectGarment, onAddGarment, onUp
                   ))}
                   <span className="text-sm font-medium text-slate-700">{colorLabel}</span>
                 </div>
+                {photoColors.length > 0 && (
+                  <div className="flex flex-wrap items-center gap-2" aria-label="Colours found in your photo">
+                    <span className="text-xs font-normal text-slate-500">From your photo:</span>
+                    {photoColors.map((c) => (
+                      <button type="button" key={c.hex} title={`${c.name} (${Math.round(c.share * 100)}%)`} aria-label={`Use ${c.name} from the photo`} aria-pressed={draft.hex === c.hex} onClick={() => handleColorPick(c.hex)} className={`h-8 w-8 rounded-full border-2 ${draft.hex === c.hex ? 'border-slate-900' : 'border-white shadow-[0_0_0_1px_#e8e2dc]'}`} style={{ background: c.hex }} />
+                    ))}
+                  </div>
+                )}
                 <p className="text-xs font-normal text-slate-500">Pick a swatch, or use the picker for the exact shade. Fitzii matches it to the closest named colour.</p>
               </div>
 
