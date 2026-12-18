@@ -4,6 +4,8 @@ import PageHeader from '../components/PageHeader.jsx'
 import { wardrobeApi } from '../utils/api.js'
 import { snapToPalette } from '../utils/colorSnap.js'
 import { readPhotoColors } from '../utils/photoColor.js'
+import { familyOf } from '../engine/garmentFeatures.js'
+import { worthAdding } from '../engine/gaps.js'
 
 const COLOR_OPTIONS = [
   { value: 'unknown', label: 'Not specified', hex: '#e8e2dc' },
@@ -139,6 +141,9 @@ function buildGarmentFromDraft(draft) {
   }
 }
 
+const TABS = [['all', 'All'], ['top', 'Tops'], ['bottom', 'Bottoms'], ['shoe', 'Shoes'], ['other', 'Layers & more']]
+const tabOf = (family) => (family === 'top' || family === 'onepiece' ? 'top' : family === 'bottom' ? 'bottom' : family === 'footwear' ? 'shoe' : 'other')
+
 function Field({ label, children, className = '' }) {
   return (
     <label className={`field ${className}`}>
@@ -148,7 +153,7 @@ function Field({ label, children, className = '' }) {
   )
 }
 
-export default function Wardrobe({ garments, onSelectGarment, onAddGarment, onUpdateGarment, onImageUpdate, onDeleteGarment, onToggleGarmentAvailability, onExportWardrobe, onImportWardrobe }) {
+export default function Wardrobe({ garments, profile, onSelectGarment, onAddGarment, onUpdateGarment, onImageUpdate, onDeleteGarment, onToggleGarmentAvailability, onExportWardrobe, onImportWardrobe }) {
   const [isFormOpen, setIsFormOpen] = useState(false)
   const [mode, setMode] = useState('quick')
   const [draft, setDraft] = useState(blankDraft)
@@ -165,11 +170,14 @@ export default function Wardrobe({ garments, onSelectGarment, onAddGarment, onUp
     return garments.filter((garment) => {
       const matchesSearch = !search || garment.name?.toLowerCase().includes(search.toLowerCase())
       const matchesStatus = statusFilter === 'all' || garment.status === statusFilter
-      const matchesCategory = categoryFilter === 'all' || garment.category === categoryFilter ||
-        (categoryFilter === 'shoe' && garment.category === 'footwear')
+      const family = familyOf(garment)
+      const matchesCategory = categoryFilter === 'all' || tabOf(family) === categoryFilter
       return matchesSearch && matchesStatus && matchesCategory
     })
   }, [categoryFilter, garments, search, statusFilter])
+
+  const washCount = useMemo(() => garments.filter((g) => g.status === 'unavailable').length, [garments])
+  const gap = useMemo(() => worthAdding(garments, profile), [garments, profile])
 
   const closeForm = useCallback(() => {
     setIsFormOpen(false)
@@ -290,21 +298,15 @@ export default function Wardrobe({ garments, onSelectGarment, onAddGarment, onUp
         <button type="button" className="btn-primary w-full sm:w-auto" onClick={openNew}>+ Add clothing</button>
       </PageHeader>
 
-      <div className="grid gap-2 rounded-2xl border border-[#e8e2dc] bg-white p-3 shadow-[0_8px_28px_rgba(42,31,35,0.04)] sm:grid-cols-[1fr_160px_160px] sm:p-4">
-        <input className="input" value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search garments" />
-        <select className="input" value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)}>
-          <option value="all">All availability</option>
-          <option value="available">Available</option>
-          <option value="unavailable">Unavailable</option>
-        </select>
-        <select className="input" value={categoryFilter} onChange={(e) => setCategoryFilter(e.target.value)}>
-          <option value="all">All categories</option>
-          <option value="top">Top</option>
-          <option value="bottom">Bottom</option>
-          <option value="outerwear">Outerwear</option>
-          <option value="accessory">Accessory</option>
-          <option value="shoe">Shoe</option>
-        </select>
+      <div className="space-y-3">
+        <input className="input" value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search garments" aria-label="Search garments" />
+        <div className="hide-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 pb-1" role="group" aria-label="Filter closet">
+          {TABS.map(([id, label]) => (
+            <button key={id} type="button" aria-pressed={categoryFilter === id} onClick={() => setCategoryFilter(id)} className={`min-h-11 shrink-0 rounded-full border px-4 text-sm font-medium ${categoryFilter === id ? 'border-accent bg-accent text-white' : 'border-[#d8d1c6] bg-white text-ink'}`}>{label}</button>
+          ))}
+          <button type="button" aria-pressed={statusFilter === 'unavailable'} onClick={() => setStatusFilter(statusFilter === 'unavailable' ? 'all' : 'unavailable')} className={`min-h-11 shrink-0 rounded-full border px-4 text-sm font-medium ${statusFilter === 'unavailable' ? 'border-accent bg-accent text-white' : 'border-[#d8d1c6] bg-white text-ink'}`}>In the wash ({washCount})</button>
+        </div>
+        <p className="text-[13px] text-slate-600">Tap a piece to mark it in the wash. The picks skip anything in the wash.</p>
       </div>
 
       {isFormOpen ? (
@@ -438,7 +440,7 @@ export default function Wardrobe({ garments, onSelectGarment, onAddGarment, onUp
 
       <WardrobeGrid
         garments={visibleGarments}
-        onSelect={onSelectGarment}
+        profile={profile}
         onEdit={(garment) => {
           setEditingId(garment.id)
           setDraft({
@@ -454,6 +456,11 @@ export default function Wardrobe({ garments, onSelectGarment, onAddGarment, onUp
         onToggleAvailability={onToggleGarmentAvailability}
         onDelete={onDeleteGarment}
       />
+
+      <div className="rounded-2xl bg-[#e3ede8] p-4 text-sm leading-6 text-ink">
+        <strong className="block">Worth adding</strong>
+        {gap ? gap.text : 'Nothing obvious is missing. Your closet already covers the occasions Fitzii checks.'}
+      </div>
     </section>
   )
 }

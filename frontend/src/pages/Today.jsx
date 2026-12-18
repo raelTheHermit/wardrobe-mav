@@ -15,7 +15,7 @@ function Tile({ item, className = '' }) {
   )
 }
 
-function Pick({ entry, onSave, onTap, tapped }) {
+function Pick({ entry, onSave, onTap, tapped, onOpen }) {
   const [top, ...rest] = entry.outfit
   return (
     <section className="rounded-[24px] border border-[#e8e2dc] bg-white p-4 shadow-[0_8px_28px_rgba(42,31,35,0.05)]">
@@ -35,6 +35,7 @@ function Pick({ entry, onSave, onTap, tapped }) {
       </ul>
       <div className="mt-4 flex gap-2">
         <button type="button" onClick={onSave} className="min-h-12 flex-1 rounded-xl bg-accent text-[15px] font-semibold text-white">Wear this</button>
+        {onOpen ? <button type="button" onClick={() => onOpen(entry)} className="min-h-12 rounded-xl border border-[#d8d1c6] px-3 text-sm font-medium text-ink">Why?</button> : null}
         <button type="button" onClick={() => onTap(entry, 1)} aria-pressed={tapped === 1} className={`min-h-12 rounded-xl border px-3 text-sm font-medium ${tapped === 1 ? 'border-accent bg-accent/10 text-accent' : 'border-[#d8d1c6] bg-white text-ink'}`}>More like this</button>
         <button type="button" onClick={() => onTap(entry, -1)} aria-pressed={tapped === -1} className={`min-h-12 rounded-xl border px-3 text-sm font-medium ${tapped === -1 ? 'border-accent bg-accent/10 text-accent' : 'border-[#d8d1c6] bg-white text-ink'}`}>Less</button>
       </div>
@@ -42,7 +43,7 @@ function Pick({ entry, onSave, onTap, tapped }) {
   )
 }
 
-function Alternate({ entry, onTap, onSave }) {
+function Alternate({ entry, onTap, onSave, onOpen }) {
   return (
     <article className="flex items-center gap-3 rounded-2xl border border-[#e8e2dc] bg-white p-3">
       <div className="grid h-[84px] w-[104px] shrink-0 grid-cols-2 gap-1">
@@ -53,6 +54,7 @@ function Alternate({ entry, onTap, onSave }) {
         <p className="mt-1 text-[13px] leading-snug text-slate-600">{entry.reasons[0]}</p>
         <div className="mt-1 flex gap-1">
           <button type="button" onClick={onSave} className="min-h-10 px-2 text-xs font-semibold text-accent">Wear this</button>
+          {onOpen ? <button type="button" onClick={() => onOpen(entry)} className="min-h-10 px-2 text-xs font-medium text-slate-600">Why?</button> : null}
           <button type="button" onClick={() => onTap(entry, 1)} className="min-h-10 px-2 text-xs font-medium text-slate-600">More like this</button>
           <button type="button" onClick={() => onTap(entry, -1)} className="min-h-10 px-2 text-xs font-medium text-slate-600">Less</button>
         </div>
@@ -61,7 +63,7 @@ function Alternate({ entry, onTap, onSave }) {
   )
 }
 
-export default function Today({ picks, occasion, onOccasionChange, style, onStyleChange, onTap, onSaveOutfit, unavailableCount = 0, onResetTaps }) {
+export default function Today({ picks, occasion, onOccasionChange, style, onStyleChange, onTap, onSaveOutfit, onOpenOutfit, unavailableCount = 0, onResetTaps }) {
   const [lensOpen, setLensOpen] = useState(false)
   const [lastTap, setLastTap] = useState({})
   const styleLabel = aestheticOptions.find((o) => o.id === style)?.label || 'Any style'
@@ -96,11 +98,11 @@ export default function Today({ picks, occasion, onOccasionChange, style, onStyl
 
       {best ? (
         <>
-          <Pick entry={best} onSave={() => onSaveOutfit(best)} onTap={tap} tapped={lastTap.id === best.id ? lastTap.direction : 0} />
+          <Pick entry={best} onOpen={onOpenOutfit} onSave={() => onSaveOutfit(best)} onTap={tap} tapped={lastTap.id === best.id ? lastTap.direction : 0} />
           {picks.alternates.length ? (
             <div className="space-y-2.5">
               <h3 className="text-lg font-semibold tracking-tight text-ink">Also works</h3>
-              {picks.alternates.map((entry) => <Alternate key={entry.id} entry={entry} onTap={tap} onSave={() => onSaveOutfit(entry)} />)}
+              {picks.alternates.map((entry) => <Alternate key={entry.id} entry={entry} onOpen={onOpenOutfit} onTap={tap} onSave={() => onSaveOutfit(entry)} />)}
             </div>
           ) : null}
         </>

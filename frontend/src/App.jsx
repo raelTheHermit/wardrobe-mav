@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import AuthFlow from './components/AuthFlow.jsx'
 import Onboarding from './components/Onboarding.jsx'
 import Today from './pages/Today.jsx'
+import OutfitDetail from './pages/OutfitDetail.jsx'
 import Wardrobe from './pages/Wardrobe.jsx'
 import Explore from './pages/Explore.jsx'
 import Preferences from './pages/Preferences.jsx'
@@ -56,6 +57,7 @@ function App() {
   const [savedOutfits, setSavedOutfits] = useState([])
   const [history, setHistory] = useState([])
   const [selectedGarment, setSelectedGarment] = useState(null)
+  const [detailEntry, setDetailEntry] = useState(null)
   const [profile, setProfile] = useState(createDefaultProfile())
   const [account, setAccount] = useState(() => loadFromStorage(storageKeys.account, null))
   const [stage, setStage] = useState(() => {
@@ -208,6 +210,7 @@ function App() {
     setTaps(next)
     saveToStorage('fitzii.taps', next)
   }
+  const openOutfit = (entry) => { setDetailEntry(entry); setPage('detail'); window.scrollTo?.(0, 0) }
   const handleStyle = (value) => { setStyle(value); saveToStorage('fitzii.style', value) }
   const handleResetTaps = () => { const fresh = emptyTaps(); setTaps(fresh); saveToStorage('fitzii.taps', fresh) }
 
@@ -639,13 +642,25 @@ function App() {
               onTap={handleTap}
               onResetTaps={handleResetTaps}
               onSaveOutfit={handleSaveOutfit}
+              onOpenOutfit={openOutfit}
               unavailableCount={garments.filter((g) => g.status === 'unavailable').length}
             />
           </>
         ) : null}
+        {page === 'detail' ? (
+          <OutfitDetail
+            entry={detailEntry}
+            occasion={picks?.occasion}
+            styleLabel={aestheticOptions.find((o) => o.id === style)?.label || null}
+            onBack={() => setPage('today')}
+            onTap={handleTap}
+            onWear={(entry) => { handleSaveOutfit(entry); setPage('today') }}
+          />
+        ) : null}
         {page === 'wardrobe' ? (
           <Wardrobe
             garments={garments}
+            profile={profile}
             onSelectGarment={setSelectedGarment}
             onAddGarment={handleAddGarment}
             onUpdateGarment={handleUpdateGarment}
