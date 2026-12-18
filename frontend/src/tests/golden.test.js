@@ -10,7 +10,7 @@ import { OCCASIONS } from "../engine/picker.js";
 
 const OCCASION_FOR = { home: "lounge", court: "everyday", everyday: "everyday", church: "event" };
 // Rael likes a relaxed fit on both tops and bottoms (sweatpants, wide trousers, joggers), and L fits him comfortably.
-const profile = { usualSize: "L", heightCm: 183, fitPreferences: { tops: "relaxed", bottoms: "relaxed" }, measurements: [{ name: "neckCircumference", value: 13.84, unit: "in" }] };
+const profile = { usualSize: "L", height: 183, heightUnit: "cm", fitPreferences: { tops: "relaxed", bottoms: "relaxed" }, measurements: [{ name: "neckCircumference", value: 13.84, unit: "in" }] };
 
 // Availability is ignored on purpose: a dirty shirt is still a good or bad outfit.
 const items = (wardrobe.items || wardrobe.garments).map((i) => ({ ...i, status: "available" }));

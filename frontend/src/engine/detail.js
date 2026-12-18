@@ -55,7 +55,8 @@ export function explainSections(entry, { occasion, styleLabel, nudge = 0, profil
   if (styleLabel && b.aesthetic != null) out.push({ head: "Your style", body: b.aesthetic >= 0.7 ? `Fits the ${styleLabel} look: ${entry.look?.notes?.[0] || "colours and pieces suit it"}.` : `Not a perfect ${styleLabel} match: ${entry.look?.notes?.[0] || "some pieces are off for that look"}.` });
 
   const checks = (entry.craft?.checks || []).filter((c) => c.text);
-  const bad = checks.find((c) => !c.good);
+  const bads = checks.filter((c) => !c.good).slice(0, 2);
+  const bad = bads.length ? { text: bads.map((c) => c.text.charAt(0).toUpperCase() + c.text.slice(1)).join(". ").replace(/\.$/, "") } : null;
   const good = checks.find((c) => c.good && c.id !== "shoe-formality");
   if (bad) out.push({ head: "Watch out", body: bad.text.charAt(0).toUpperCase() + bad.text.slice(1) + "." });
   else if (good) out.push({ head: "Details", body: good.text.charAt(0).toUpperCase() + good.text.slice(1) + "." });

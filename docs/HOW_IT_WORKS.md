@@ -82,8 +82,19 @@ alternates must share at most one piece with the best pick and each other, so th
 - Custom user rulesets are not built; rules live in code files.
 - Open-layer styling (a shirt worn open over a tee) is not modelled.
 
-## What your measurements do (and do not do)
+## Measurements: typical by default, yours when you give them
 
-- **Neck:** a button-up shirt's collar size comes from its size label (L is about 16.5 in, XL 17.5 in). If the collar has more than 2.5 in of spare room over your neck, it gapes when buttoned, so the outfit loses a little and the app tells you to wear it open or leave the top button undone.
-- **Proportions you pick** (longer torso, shorter legs): tucking in gets a small bonus, because it lengthens the leg line.
-- **Chest, waist and inseam do not change the fit score.** Fit is judged from your usual size, which already reflects how the brands you buy fit you. Comparing a size chart with your tape measure would be less accurate, because brands do not follow the chart. Trouser length needs a length measurement on the garment itself, which the app does not store.
+The app is for everyone, so no measurement is required. For each number a rule needs, it uses the first of these that exists:
+
+1. the measurement you entered (on you, or on the garment: `garment.measurements`),
+2. a typical value for your height (average adult proportions: inseam to ankle is about 44.5% of height, back of neck to wrist about 50%),
+3. a typical value for the garment's size label (neck and sleeve lengths averaged from two retailers' size guides, standard 81 cm trouser length),
+4. nothing: the rule stays silent. It never guesses without a starting point.
+
+Typical numbers are averages, so the rules only flag **clear gaps**: a collar more than 2.5 in roomier than your neck, sleeves more than 5 cm past the wrist (or 4 cm short), trousers more than 5 cm short or 6 cm long. When the number was typical and not measured, the message says so ("check the label").
+
+With no neck measurement the app assumes the neck of the shirt size you said fits you, so a usual-size shirt is never flagged. A measured neck replaces that.
+
+Chest, waist and shoulder measurements do not change the fit score. Fit comes from your usual size, which already reflects how the brands you buy actually fit. A tape against a size chart would be less accurate because brands do not follow charts. Proportion tags you pick (longer torso, shorter legs) give tucking a small bonus.
+
+Known limits: the typical figures are for adult men's sizing; women's proportions and sizing differ, so for them the typical-value rules are less reliable until they enter measurements.

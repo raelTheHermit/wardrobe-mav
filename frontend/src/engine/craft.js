@@ -1,9 +1,9 @@
 // General outfit-building rules that apply whatever the look. Each rule is a small, explainable
 // check drawn from menswear guides (see README "Looks and craft rules").
 import { clamp01, getFeatures, lc, mean, round } from "./garmentFeatures.js";
-import { scoringConfig } from "../data/scoringConfig.js";
+import { COLLAR_ALLOWANCE_IN, NECK_IN_BY_SIZE, SLEEVE_CB_CM, TROUSER_INSEAM_CM, TROUSER_LENGTH_ADJUST_CM } from "../data/typicalSizes.js";
 import { normalizeSize } from "./fitEstimate.js";
-import { measureCm } from "./body.js";
+import { wearer } from "./body.js";
 
 const BUTTON_UP = /button.?up|button.?down|dress.?shirt|oxford shirt/;
 
@@ -42,15 +42,43 @@ export function craftDetail(outfit, profile) {
   const feats = outfit.map(getFeatures);
   const checks = [];
 
-  // Collar: a button-up whose collar is much bigger than your neck gapes when buttoned.
-  const neckCm = measureCm(profile, "neckCircumference");
-  const shirt = outfit.find((i) => BUTTON_UP.test(lc(`${i.name} ${i.type} ${i.subtype}`)) && !TRADITIONAL.test(rawText(i)));
+  // Size-and-length checks. They use the wearer's measurements when given and typical ones for their height
+  // otherwise, and the garment's own measurement when given (item.measurements) and the size label's typical one
+  // otherwise. Only clear gaps are flagged, because typical numbers are averages.
+  const body = wearer(profile);
+  const text = (i) => lc(`${i.name} ${i.type} ${i.subtype}`);
+
+  // Collar: a button-up whose collar is much bigger than the neck gapes when buttoned.
+  const shirt = outfit.find((i) => BUTTON_UP.test(text(i)) && !TRADITIONAL.test(rawText(i)));
   const size = shirt && normalizeSize(shirt.size);
-  if (neckCm && size && scoringConfig.fit.collarIn[size]) {
-    const room = scoringConfig.fit.collarIn[size] - neckCm / 2.54;
-    if (room > scoringConfig.fit.collarOkIn) {
-      checks.push({ id: "collar", score: clamp01(1 - (room - scoringConfig.fit.collarOkIn) / 5), good: false, text: `the ${shirt.name} collar has about ${round(room, 1)} in of spare room, so it gapes when buttoned (wear it open or leave the top button undone)` });
+  const collarIn = shirt?.measurements?.collarIn ?? (size && NECK_IN_BY_SIZE[size] ? NECK_IN_BY_SIZE[size] + COLLAR_ALLOWANCE_IN : null);
+  if (shirt && body.neckCm && collarIn) {
+    const room = collarIn - body.neckCm / 2.54;
+    if (room > 2.5) {
+      checks.push({ id: "collar", score: clamp01(1 - (room - 2.5) / 5), good: false, text: `the ${shirt.name} collar has about ${round(room, 1)} in of spare room, so it gapes when buttoned (wear it open or leave the top button undone)` });
     }
+  }
+
+  // Sleeves: long sleeves that run well past the wrist, or stop short of it.
+  const sleeved = outfit.find((i) => getFeatures(i).family === "top" && !/short|sleeveless|tank|tee|t-shirt|polo/.test(text(i)));
+  const sleeveSize = sleeved && normalizeSize(sleeved.size);
+  const sleeveCm = sleeved?.measurements?.sleeveCm ?? (sleeveSize ? SLEEVE_CB_CM[sleeveSize] : null);
+  if (sleeved && sleeveCm && body.sleeveCm) {
+    const gap = sleeveCm - body.sleeveCm;
+    const how = body.sleeveSource === "measured" ? "" : " (based on typical arm length for your height)";
+    if (gap > 5) checks.push({ id: "sleeve", score: clamp01(1 - (gap - 5) / 12), good: false, text: `the ${sleeved.name} sleeves run about ${Math.round(gap)} cm past your wrist, so roll them${how}` });
+    else if (gap < -4) checks.push({ id: "sleeve", score: clamp01(1 - (-gap - 4) / 8), good: false, text: `the ${sleeved.name} sleeves stop about ${Math.round(-gap)} cm short of your wrist${how}` });
+  }
+
+  // Trouser length: the hem should reach the ankle. Shorts and traditional wear are skipped.
+  const trouser = outfit.find((i) => getFeatures(i).family === "bottom" && !/short|skirt/.test(text(i)));
+  if (trouser && body.inseamCm) {
+    const adjust = Object.entries(TROUSER_LENGTH_ADJUST_CM).find(([k]) => text(trouser).includes(k))?.[1] || 0;
+    const inseam = trouser.measurements?.inseamCm ?? TROUSER_INSEAM_CM + adjust;
+    const gap = inseam - body.inseamCm;
+    const how = body.inseamSource === "measured" && trouser.measurements?.inseamCm ? "" : " (typical length, so check the label)";
+    if (gap < -5) checks.push({ id: "trouser-length", score: clamp01(1 + (gap + 5) / 12), good: false, text: `the ${trouser.name} will stop about ${Math.round(-gap)} cm above your ankle${how}` });
+    else if (gap > 6) checks.push({ id: "trouser-length", score: clamp01(1 - (gap - 6) / 14), good: false, text: `the ${trouser.name} will be about ${Math.round(gap)} cm too long and pool at your shoes; hem or cuff them${how}` });
   }
 
   // One statement at a time: two loud things compete, three look chaotic.
