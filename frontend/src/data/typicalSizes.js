@@ -23,3 +23,7 @@ export const BODY_FROM_HEIGHT = {
   inseamToAnkle: 0.445, // crotch to ankle bone
   sleeveCentreBackToWrist: 0.5, // back of neck, along the arm, to the wrist bone
 };
+
+// A garment's sleeve is measured shoulder seam to cuff; the wearer's is back of neck to wrist. This is the gap
+// (half a typical shoulder width) between the two starting points.
+export const HALF_SHOULDER_CM = 23;

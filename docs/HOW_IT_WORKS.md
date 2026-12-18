@@ -86,7 +86,7 @@ alternates must share at most one piece with the best pick and each other, so th
 
 The app is for everyone, so no measurement is required. For each number a rule needs, it uses the first of these that exists:
 
-1. the measurement you entered (on you, or on the garment: `garment.measurements`),
+1. the measurement you entered (on you, in Profile, or on the garment, in the add-clothing form under "Measurements of this piece": inseam, sleeve shoulder-seam-to-cuff, collar size),
 2. a typical value for your height (average adult proportions: inseam to ankle is about 44.5% of height, back of neck to wrist about 50%),
 3. a typical value for the garment's size label (neck and sleeve lengths averaged from two retailers' size guides, standard 81 cm trouser length),
 4. nothing: the rule stays silent. It never guesses without a starting point.

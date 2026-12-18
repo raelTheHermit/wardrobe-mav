@@ -41,3 +41,13 @@ describe("typical body and garment numbers", () => {
     expect(check([shirt("XXL"), trousers], { usualSize: "M" }, "collar")).toBeTruthy();
   });
 });
+
+describe("garment measurements entered on the form", () => {
+  it("a measured sleeve overrides the size label's typical one", () => {
+    const person = { height: 170 }; // typical back-of-neck-to-wrist 85 cm
+    const flagged = check([shirt("XXL"), trousers], person, "sleeve"); // typical XXL sleeve is 96 cm
+    expect(flagged?.text).toMatch(/past your wrist/);
+    const measured = check([{ ...shirt("XXL"), measurements: { sleeveCm: 62 } }, trousers], person, "sleeve"); // 62 + 23 = 85
+    expect(measured).toBeUndefined();
+  });
+});

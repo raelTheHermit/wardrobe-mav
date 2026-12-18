@@ -1,7 +1,7 @@
 // General outfit-building rules that apply whatever the look. Each rule is a small, explainable
 // check drawn from menswear guides (see README "Looks and craft rules").
 import { clamp01, getFeatures, lc, mean, round } from "./garmentFeatures.js";
-import { COLLAR_ALLOWANCE_IN, NECK_IN_BY_SIZE, SLEEVE_CB_CM, TROUSER_INSEAM_CM, TROUSER_LENGTH_ADJUST_CM } from "../data/typicalSizes.js";
+import { COLLAR_ALLOWANCE_IN, NECK_IN_BY_SIZE, HALF_SHOULDER_CM, SLEEVE_CB_CM, TROUSER_INSEAM_CM, TROUSER_LENGTH_ADJUST_CM } from "../data/typicalSizes.js";
 import { normalizeSize } from "./fitEstimate.js";
 import { wearer } from "./body.js";
 
@@ -62,7 +62,7 @@ export function craftDetail(outfit, profile) {
   // Sleeves: long sleeves that run well past the wrist, or stop short of it.
   const sleeved = outfit.find((i) => getFeatures(i).family === "top" && !/short|sleeveless|tank|tee|t-shirt|polo/.test(text(i)));
   const sleeveSize = sleeved && normalizeSize(sleeved.size);
-  const sleeveCm = sleeved?.measurements?.sleeveCm ?? (sleeveSize ? SLEEVE_CB_CM[sleeveSize] : null);
+  const sleeveCm = sleeved?.measurements?.sleeveCm ? sleeved.measurements.sleeveCm + HALF_SHOULDER_CM : sleeveSize ? SLEEVE_CB_CM[sleeveSize] : null;
   if (sleeved && sleeveCm && body.sleeveCm) {
     const gap = sleeveCm - body.sleeveCm;
     const how = body.sleeveSource === "measured" ? "" : " (based on typical arm length for your height)";

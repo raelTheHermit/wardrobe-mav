@@ -95,10 +95,33 @@ const blankDraft = {
   attributes: { formality_estimate: null, visual_weight_estimate: null, seasonal_suitability: [], functional_tags: [] },
   fit_and_proportions: { apparent_fit: '', silhouette: '', relative_volume: '', relative_length: '' },
   fit_check: { feel: '', hem: '' },
+  measureUnit: 'cm',
+  measureInputs: { inseam: '', sleeve: '', collar: '' },
+}
+
+// Optional garment measurements: the form takes cm or inches, the engine stores cm (collar in inches).
+function buildMeasurements(draft) {
+  const toNumber = (v) => { const n = Number(v); return Number.isFinite(n) && n > 0 ? n : null }
+  const inch = draft.measureUnit === 'in'
+  const inseam = toNumber(draft.measureInputs?.inseam)
+  const sleeve = toNumber(draft.measureInputs?.sleeve)
+  const collar = toNumber(draft.measureInputs?.collar)
+  const out = {}
+  if (inseam) out.inseamCm = Math.round(inseam * (inch ? 2.54 : 1) * 10) / 10
+  if (sleeve) out.sleeveCm = Math.round(sleeve * (inch ? 2.54 : 1) * 10) / 10
+  if (collar) out.collarIn = Math.round((inch ? collar : collar / 2.54) * 100) / 100
+  return Object.keys(out).length ? out : undefined
+}
+
+function measureInputsFrom(garment) {
+  const m = garment?.measurements || {}
+  const r = (v) => (v ? String(Math.round(v * 10) / 10) : '')
+  return { inseam: r(m.inseamCm), sleeve: r(m.sleeveCm), collar: r(m.collarIn ? m.collarIn * 2.54 : null) }
 }
 
 function buildGarmentFromDraft(draft) {
   return {
+    measurements: buildMeasurements(draft),
     id: draft.id || `g-${Date.now()}`,
     name: draft.name || 'Untitled garment',
     category: draft.category || 'top',
@@ -378,6 +401,30 @@ export default function Wardrobe({ garments, profile, onSelectGarment, onAddGarm
                 </div>
               ) : null}
 
+              {mode === 'detailed' && fitCheckApplies ? (
+                <div className="sm:col-span-2 space-y-3 rounded-xl border border-[#e8e2dc] bg-[#fbfaf8] p-3">
+                  <div className="flex items-center justify-between gap-3">
+                    <p className="text-sm font-semibold">Measurements of this piece <span className="font-normal text-slate-500">(optional)</span></p>
+                    <div className="flex gap-1" role="group" aria-label="Unit">
+                      {['cm', 'in'].map((u) => (
+                        <button key={u} type="button" aria-pressed={draft.measureUnit === u} onClick={() => handleDraftChange('measureUnit', u)} className={`min-h-9 rounded-lg border px-3 text-xs font-medium ${draft.measureUnit === u ? 'border-accent bg-accent text-white' : 'border-[#d8d1c6] bg-white'}`}>{u}</button>
+                      ))}
+                    </div>
+                  </div>
+                  <p className="text-xs text-slate-500">Leave blank to use typical lengths for the size. Fitzii only warns when the gap is clear.</p>
+                  <div className="grid gap-3 sm:grid-cols-2">
+                    {draft.category === 'bottom' ? (
+                      <Field label={`Inseam (${draft.measureUnit})`}><input className="input" type="number" inputMode="decimal" min="0" step="0.1" value={draft.measureInputs?.inseam ?? ''} onChange={(e) => handleDraftChange('measureInputs', { ...draft.measureInputs, inseam: e.target.value })} placeholder={draft.measureUnit === 'cm' ? '81' : '32'} /><span className="text-xs font-normal text-slate-500">Crotch seam to the bottom of the leg.</span></Field>
+                    ) : (
+                      <>
+                        <Field label={`Sleeve length (${draft.measureUnit})`}><input className="input" type="number" inputMode="decimal" min="0" step="0.1" value={draft.measureInputs?.sleeve ?? ''} onChange={(e) => handleDraftChange('measureInputs', { ...draft.measureInputs, sleeve: e.target.value })} placeholder={draft.measureUnit === 'cm' ? '65' : '25.5'} /><span className="text-xs font-normal text-slate-500">Shoulder seam to the cuff. Long sleeves only.</span></Field>
+                        <Field label={`Collar size (${draft.measureUnit})`}><input className="input" type="number" inputMode="decimal" min="0" step="0.1" value={draft.measureInputs?.collar ?? ''} onChange={(e) => handleDraftChange('measureInputs', { ...draft.measureInputs, collar: e.target.value })} placeholder={draft.measureUnit === 'cm' ? '41' : '16'} /><span className="text-xs font-normal text-slate-500">Button-up shirts only. Printed in the neck label.</span></Field>
+                      </>
+                    )}
+                  </div>
+                </div>
+              ) : null}
+
               {mode === 'detailed' ? (
                 <>
                   <Field label="Name (we name it for you if left empty)"><input {...text('name')} placeholder="e.g. Grey heavyweight hoodie" /></Field>
@@ -449,6 +496,8 @@ export default function Wardrobe({ garments, profile, onSelectGarment, onAddGarm
             visual_attributes: garment.visual_attributes || blankDraft.visual_attributes,
             attributes: garment.attributes || blankDraft.attributes,
             fit_and_proportions: garment.fit_and_proportions || blankDraft.fit_and_proportions,
+            measureUnit: 'cm',
+            measureInputs: measureInputsFrom(garment),
           })
           setIsFormOpen(true)
           setMode('detailed')
