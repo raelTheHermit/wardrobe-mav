@@ -81,3 +81,9 @@ alternates must share at most one piece with the best pick and each other, so th
 - It does not see a garment's real length, so tuck and hem advice rests on the size label and the optional taps.
 - Custom user rulesets are not built; rules live in code files.
 - Open-layer styling (a shirt worn open over a tee) is not modelled.
+
+## What your measurements do (and do not do)
+
+- **Neck:** a button-up shirt's collar size comes from its size label (L is about 16.5 in, XL 17.5 in). If the collar has more than 2.5 in of spare room over your neck, it gapes when buttoned, so the outfit loses a little and the app tells you to wear it open or leave the top button undone.
+- **Proportions you pick** (longer torso, shorter legs): tucking in gets a small bonus, because it lengthens the leg line.
+- **Chest, waist and inseam do not change the fit score.** Fit is judged from your usual size, which already reflects how the brands you buy fit you. Comparing a size chart with your tape measure would be less accurate, because brands do not follow the chart. Trouser length needs a length measurement on the garment itself, which the app does not store.

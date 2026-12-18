@@ -1,6 +1,7 @@
 // Explains one outfit in full for the detail screen. Same numbers that ranked it, no new opinions.
 import { getFeatures } from "./garmentFeatures.js";
 import { describeMoves } from "./moves.js";
+import { tuckHelpsProportions } from "./body.js";
 
 const TAGS = {
   good: { tag: "Good fit", tone: "good" },
@@ -28,7 +29,7 @@ export function pieceNotes(entry) {
 }
 
 // Labelled reasons: Colour, Fit and proportion, Occasion, Your style, Detail. Only sections with something to say.
-export function explainSections(entry, { occasion, styleLabel, nudge = 0 } = {}) {
+export function explainSections(entry, { occasion, styleLabel, nudge = 0, profile } = {}) {
   const items = entry.outfit || [];
   const b = entry.breakdown || {};
   const out = [];
@@ -45,6 +46,7 @@ export function explainSections(entry, { occasion, styleLabel, nudge = 0 } = {})
   const how = describeMoves(entry.moves || [], items);
   const off = (entry.fit?.items || []).filter((f) => f.verdict !== "good" && f.verdict !== "unknown");
   const fitBits = [...how];
+  if ((entry.moves || []).some((m) => m === "tuck" || m?.id === "tuck") && tuckHelpsProportions(profile)) fitBits.push("Tucking also makes your legs look longer.");
   if (entry.fit?.items?.length) fitBits.push(off.length ? `${items.find((i) => i.id === off[0].id)?.name || "A piece"} runs ${off[0].verdict.replace("far ", "")} on you, so it is the weak spot.` : "Every piece is close to the fit you want.");
   if (fitBits.length) out.push({ head: "Fit and proportion", body: fitBits.join(" ") });
 

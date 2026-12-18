@@ -1,6 +1,11 @@
 // General outfit-building rules that apply whatever the look. Each rule is a small, explainable
 // check drawn from menswear guides (see README "Looks and craft rules").
 import { clamp01, getFeatures, lc, mean, round } from "./garmentFeatures.js";
+import { scoringConfig } from "../data/scoringConfig.js";
+import { normalizeSize } from "./fitEstimate.js";
+import { measureCm } from "./body.js";
+
+const BUTTON_UP = /button.?up|button.?down|dress.?shirt|oxford shirt/;
 
 const LOUD = new Set(["red", "orange", "yellow", "pink", "purple", "mustard", "terracotta", "teal"]);
 const FORMAL_SHOE = /oxford|derby|loafer|brogue|monk|dress shoe/;
@@ -32,10 +37,21 @@ const lightOf = (f) => {
   return DARK.has(name) ? 0.1 : 0.45;
 };
 
-export function craftDetail(outfit) {
+export function craftDetail(outfit, profile) {
   if (!Array.isArray(outfit) || !outfit.length) return null;
   const feats = outfit.map(getFeatures);
   const checks = [];
+
+  // Collar: a button-up whose collar is much bigger than your neck gapes when buttoned.
+  const neckCm = measureCm(profile, "neckCircumference");
+  const shirt = outfit.find((i) => BUTTON_UP.test(lc(`${i.name} ${i.type} ${i.subtype}`)) && !TRADITIONAL.test(rawText(i)));
+  const size = shirt && normalizeSize(shirt.size);
+  if (neckCm && size && scoringConfig.fit.collarIn[size]) {
+    const room = scoringConfig.fit.collarIn[size] - neckCm / 2.54;
+    if (room > scoringConfig.fit.collarOkIn) {
+      checks.push({ id: "collar", score: clamp01(1 - (room - scoringConfig.fit.collarOkIn) / 5), good: false, text: `the ${shirt.name} collar has about ${round(room, 1)} in of spare room, so it gapes when buttoned (wear it open or leave the top button undone)` });
+    }
+  }
 
   // One statement at a time: two loud things compete, three look chaotic.
   const statements = feats.filter((f, i) => isStatement(f, outfit[i])).length;

@@ -650,6 +650,7 @@ function App() {
         {page === 'detail' ? (
           <OutfitDetail
             entry={detailEntry}
+            profile={profile}
             occasion={picks?.occasion}
             styleLabel={aestheticOptions.find((o) => o.id === style)?.label || null}
             onBack={() => setPage('today')}

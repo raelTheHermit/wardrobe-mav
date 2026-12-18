@@ -382,6 +382,9 @@ export const scoringConfig = {
   fit: {
     // Body chest (cm) each letter size is cut for: midpoints of Nike's men's tops chart (XS-XXL).
     // XXS and XXXL are extrapolated. Brands differ, so a per-garment "feel" tap overrides this.
+    // Typical dress-shirt collar sizes by label, in inches.
+    collarIn: { XS: 14, S: 14.5, M: 15.5, L: 16.5, XL: 17.5, XXL: 18.5, XXXL: 19.5 },
+    collarOkIn: 2.5, // up to this much collar room is fine; beyond it the collar gapes
     sizeChestMid: { XXS: 77, XS: 84.5, S: 92, M: 99.5, L: 108, XL: 117.5, XXL: 129.5, XXXL: 142 },
     // Ease = garment minus body, in cm. Adapted from published chest-ease tables (jackets/knitwear
     // disagree by a few cm). Starting values to calibrate against real feedback, not facts.

@@ -17,7 +17,7 @@ function Thumb({ piece }) {
     : <div aria-hidden="true" className="h-[72px] w-[72px] shrink-0 rounded-xl border border-[#e8e2dc]" style={{ background: piece.hex && piece.hex !== '#d9d9d9' ? piece.hex : '#e8e2dc' }} />
 }
 
-export default function OutfitDetail({ entry, occasion, styleLabel, onBack, onTap, onWear }) {
+export default function OutfitDetail({ entry, occasion, styleLabel, profile, onBack, onTap, onWear }) {
   const [tapped, setTapped] = useState(0)
   if (!entry) {
     return (
@@ -28,7 +28,7 @@ export default function OutfitDetail({ entry, occasion, styleLabel, onBack, onTa
     )
   }
   const pieces = pieceNotes(entry)
-  const sections = explainSections(entry, { occasion, styleLabel, nudge: entry.nudge || 0 })
+  const sections = explainSections(entry, { occasion, styleLabel, nudge: entry.nudge || 0, profile })
   const title = entry.outfit.map((i) => i.name).slice(0, 2).join(', ')
   const tap = (direction) => { setTapped(direction); onTap?.(entry, direction) }
 
